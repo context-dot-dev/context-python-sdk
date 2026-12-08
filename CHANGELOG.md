@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.52.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.52.0...v2.52.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **scrape:** fail and stop billing scrapes whose browser actions did not apply ([#3721](https://github.com/context-dot-dev/context-python-sdk/issues/3721)) ([ca7cc94](https://github.com/context-dot-dev/context-python-sdk/commit/ca7cc943879907fc7957f0f1feeca9c7222a4e4f))
+
 ## [2.52.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.51.0...v2.52.0) (2026-12-07)
 
 
