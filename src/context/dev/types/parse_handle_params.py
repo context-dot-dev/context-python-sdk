@@ -94,6 +94,13 @@ class ParseHandleParams(TypedDict, total=False):
     `Content-Type` header is missing or generic.
     """
 
+    force_ocr: Annotated[bool, PropertyInfo(alias="forceOcr")]
+    """
+    OCR every PDF page in the `pdf` page range, even pages with a readable text
+    layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
+    per page read.
+    """
+
     include_images: Annotated[bool, PropertyInfo(alias="includeImages")]
     """Include image references in the Markdown."""
 

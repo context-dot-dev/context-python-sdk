@@ -139,6 +139,7 @@ class ParseResource(SyncAPIResource):
             "pnm",
         ]
         | Omit = omit,
+        force_ocr: bool | Omit = omit,
         include_images: bool | Omit = omit,
         include_links: bool | Omit = omit,
         include_numbered_pages: bool | Omit = omit,
@@ -167,6 +168,10 @@ class ParseResource(SyncAPIResource):
           extension: File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
               `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
               `Content-Type` header is missing or generic.
+
+          force_ocr: OCR every PDF page in the `pdf` page range, even pages with a readable text
+              layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
+              per page read.
 
           include_images: Include image references in the Markdown.
 
@@ -212,6 +217,7 @@ class ParseResource(SyncAPIResource):
                     {
                         "client": client,
                         "extension": extension,
+                        "force_ocr": force_ocr,
                         "include_images": include_images,
                         "include_links": include_links,
                         "include_numbered_pages": include_numbered_pages,
@@ -331,6 +337,7 @@ class AsyncParseResource(AsyncAPIResource):
             "pnm",
         ]
         | Omit = omit,
+        force_ocr: bool | Omit = omit,
         include_images: bool | Omit = omit,
         include_links: bool | Omit = omit,
         include_numbered_pages: bool | Omit = omit,
@@ -359,6 +366,10 @@ class AsyncParseResource(AsyncAPIResource):
           extension: File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
               `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
               `Content-Type` header is missing or generic.
+
+          force_ocr: OCR every PDF page in the `pdf` page range, even pages with a readable text
+              layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
+              per page read.
 
           include_images: Include image references in the Markdown.
 
@@ -404,6 +415,7 @@ class AsyncParseResource(AsyncAPIResource):
                     {
                         "client": client,
                         "extension": extension,
+                        "force_ocr": force_ocr,
                         "include_images": include_images,
                         "include_links": include_links,
                         "include_numbered_pages": include_numbered_pages,
