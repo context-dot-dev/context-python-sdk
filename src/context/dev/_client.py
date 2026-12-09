@@ -108,9 +108,13 @@ class ContextDev(SyncAPIClient):
         """Construct a new synchronous ContextDev client instance.
 
         This automatically infers the `api_key` argument from the `CONTEXT_DEV_API_KEY` environment variable if it is not provided.
+        Pass `api_key=""` to construct an explicitly keyless client even when `CONTEXT_DEV_API_KEY` is set.
         """
+        explicit_keyless = api_key is not None and not api_key.strip()
         if api_key is None:
             api_key = os.environ.get("CONTEXT_DEV_API_KEY")
+        if api_key is not None and not api_key.strip():
+            api_key = None
         self.api_key = api_key
 
         if base_url is None:
@@ -124,7 +128,10 @@ class ContextDev(SyncAPIClient):
             for line in custom_headers_env.split("\n"):
                 colon = line.find(":")
                 if colon >= 0:
-                    parsed[line[:colon].strip()] = line[colon + 1 :].strip()
+                    key = line[:colon].strip()
+                    if explicit_keyless and key.lower() == "authorization":
+                        continue
+                    parsed[key] = line[colon + 1 :].strip()
             default_headers = {**parsed, **(default_headers if is_mapping_t(default_headers) else {})}
 
         super().__init__(
@@ -256,7 +263,7 @@ class ContextDev(SyncAPIClient):
     @override
     def auth_headers(self) -> dict[str, str]:
         api_key = self.api_key
-        if api_key is None:
+        if not api_key or not api_key.strip():
             return {}
         return {"Authorization": f"Bearer {api_key}"}
 
@@ -292,7 +299,10 @@ class ContextDev(SyncAPIClient):
         if default_query is not None and set_default_query is not None:
             raise ValueError("The `default_query` and `set_default_query` arguments are mutually exclusive")
 
+        explicit_keyless = api_key is not None and not api_key.strip()
         headers = self._custom_headers
+        if explicit_keyless:
+            headers = {k: v for k, v in headers.items() if k.lower() != "authorization"}
         if default_headers is not None:
             headers = {**headers, **default_headers}
         elif set_default_headers is not None:
@@ -304,9 +314,16 @@ class ContextDev(SyncAPIClient):
         elif set_default_query is not None:
             params = set_default_query
 
+        if api_key is None:
+            next_api_key = "" if self.api_key is None else self.api_key
+        elif explicit_keyless:
+            next_api_key = ""
+        else:
+            next_api_key = api_key
+
         http_client = http_client or self._client
         return self.__class__(
-            api_key=api_key or self.api_key,
+            api_key=next_api_key,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
@@ -384,9 +401,13 @@ class AsyncContextDev(AsyncAPIClient):
         """Construct a new async AsyncContextDev client instance.
 
         This automatically infers the `api_key` argument from the `CONTEXT_DEV_API_KEY` environment variable if it is not provided.
+        Pass `api_key=""` to construct an explicitly keyless client even when `CONTEXT_DEV_API_KEY` is set.
         """
+        explicit_keyless = api_key is not None and not api_key.strip()
         if api_key is None:
             api_key = os.environ.get("CONTEXT_DEV_API_KEY")
+        if api_key is not None and not api_key.strip():
+            api_key = None
         self.api_key = api_key
 
         if base_url is None:
@@ -400,7 +421,10 @@ class AsyncContextDev(AsyncAPIClient):
             for line in custom_headers_env.split("\n"):
                 colon = line.find(":")
                 if colon >= 0:
-                    parsed[line[:colon].strip()] = line[colon + 1 :].strip()
+                    key = line[:colon].strip()
+                    if explicit_keyless and key.lower() == "authorization":
+                        continue
+                    parsed[key] = line[colon + 1 :].strip()
             default_headers = {**parsed, **(default_headers if is_mapping_t(default_headers) else {})}
 
         super().__init__(
@@ -532,7 +556,7 @@ class AsyncContextDev(AsyncAPIClient):
     @override
     def auth_headers(self) -> dict[str, str]:
         api_key = self.api_key
-        if api_key is None:
+        if not api_key or not api_key.strip():
             return {}
         return {"Authorization": f"Bearer {api_key}"}
 
@@ -568,7 +592,10 @@ class AsyncContextDev(AsyncAPIClient):
         if default_query is not None and set_default_query is not None:
             raise ValueError("The `default_query` and `set_default_query` arguments are mutually exclusive")
 
+        explicit_keyless = api_key is not None and not api_key.strip()
         headers = self._custom_headers
+        if explicit_keyless:
+            headers = {k: v for k, v in headers.items() if k.lower() != "authorization"}
         if default_headers is not None:
             headers = {**headers, **default_headers}
         elif set_default_headers is not None:
@@ -580,9 +607,16 @@ class AsyncContextDev(AsyncAPIClient):
         elif set_default_query is not None:
             params = set_default_query
 
+        if api_key is None:
+            next_api_key = "" if self.api_key is None else self.api_key
+        elif explicit_keyless:
+            next_api_key = ""
+        else:
+            next_api_key = api_key
+
         http_client = http_client or self._client
         return self.__class__(
-            api_key=api_key or self.api_key,
+            api_key=next_api_key,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,

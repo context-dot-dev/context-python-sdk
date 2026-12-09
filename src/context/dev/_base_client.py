@@ -772,6 +772,52 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         timeout = sleep_seconds * jitter
         return timeout if timeout >= 0 else 0
 
+    def _has_terminal_no_retry_rate_limit_header(self, response: httpx.Response) -> bool:
+        if response.status_code != 429:
+            return False
+        should_retry_header = response.headers.get("x-should-retry")
+        if should_retry_header == "true":
+            return False
+        if should_retry_header == "false":
+            return True
+        retry_after = self._parse_retry_after_header(response.headers)
+        return retry_after is not None and retry_after > 60
+
+    def _needs_rate_limit_body_for_retry(self, response: httpx.Response) -> bool:
+        if response.status_code != 429 or response.is_closed or response.is_stream_consumed:
+            return False
+        if response.headers.get("x-should-retry") in ("true", "false"):
+            return False
+        retry_after = self._parse_retry_after_header(response.headers)
+        if retry_after is not None and retry_after > 60:
+            return False
+        return True
+
+    def _should_retry_rate_limit(self, response: httpx.Response) -> bool:
+        retry_after = self._parse_retry_after_header(response.headers)
+        if retry_after is not None and retry_after > 60:
+            log.debug("Not retrying 429 response because Retry-After (%s s) exceeds 60s", retry_after)
+            return False
+
+        if response.is_closed or response.is_stream_consumed:
+            try:
+                body: object = response.json()
+            except (httpx.ResponseNotRead, ValueError, TypeError, RecursionError):
+                body = None
+
+            if is_mapping(body):
+                error_code = body.get("error_code")
+                if error_code is None:
+                    nested_error = body.get("error")
+                    if is_mapping(nested_error):
+                        error_code = nested_error.get("error_code")
+                if error_code == "KEYLESS_LIMIT_REACHED":
+                    log.debug("Not retrying 429 response with non-retryable error_code `KEYLESS_LIMIT_REACHED`")
+                    return False
+
+        log.debug("Retrying due to status code %i", response.status_code)
+        return True
+
     def _should_retry(self, response: httpx.Response) -> bool:
         # Note: this is not a standard header
         should_retry_header = response.headers.get("x-should-retry")
@@ -794,10 +840,9 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
             log.debug("Retrying due to status code %i", response.status_code)
             return True
 
-        # Retry on rate limits.
+        # Retry on rate limits unless the response indicates a non-retryable keyless limit or a long wait window.
         if response.status_code == 429:
-            log.debug("Retrying due to status code %i", response.status_code)
-            return True
+            return self._should_retry_rate_limit(response)
 
         # Retry internal errors.
         if response.status_code >= 500:
@@ -1052,6 +1097,30 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
             except httpx.HTTPStatusError as err:  # thrown on 4xx and 5xx status code
                 log.debug("Encountered httpx.HTTPStatusError", exc_info=True)
 
+                if remaining_retries > 0 and self._needs_rate_limit_body_for_retry(err.response):
+                    try:
+                        err.response.read()
+                    except httpx.TimeoutException:
+                        err.response.close()
+                        log.debug("Encountered httpx.TimeoutException while reading 429 response body", exc_info=True)
+                        self._sleep_for_retry(
+                            retries_taken=retries_taken,
+                            max_retries=max_retries,
+                            options=input_options,
+                            response=None,
+                        )
+                        continue
+                    except Exception:
+                        err.response.close()
+                        log.debug("Encountered Exception while reading 429 response body", exc_info=True)
+                        self._sleep_for_retry(
+                            retries_taken=retries_taken,
+                            max_retries=max_retries,
+                            options=input_options,
+                            response=None,
+                        )
+                        continue
+
                 if remaining_retries > 0 and self._should_retry(err.response):
                     err.response.close()
                     self._sleep_for_retry(
@@ -1065,7 +1134,26 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
                 # If the response is streamed then we need to explicitly read the response
                 # to completion before attempting to access the response text.
                 if not err.response.is_closed:
-                    err.response.read()
+                    try:
+                        err.response.read()
+                    except httpx.TimeoutException as read_err:
+                        err.response.close()
+                        if self._has_terminal_no_retry_rate_limit_header(err.response):
+                            raise self._make_status_error(
+                                f"Error code: {err.response.status_code}",
+                                body=None,
+                                response=err.response,
+                            ) from read_err
+                        raise APITimeoutError(request=request) from read_err
+                    except Exception as read_err:
+                        err.response.close()
+                        if self._has_terminal_no_retry_rate_limit_header(err.response):
+                            raise self._make_status_error(
+                                f"Error code: {err.response.status_code}",
+                                body=None,
+                                response=err.response,
+                            ) from read_err
+                        raise APIConnectionError(request=request) from read_err
 
                 log.debug("Re-raising status error")
                 raise self._make_status_error_from_response(err.response) from None
@@ -1636,6 +1724,30 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
             except httpx.HTTPStatusError as err:  # thrown on 4xx and 5xx status code
                 log.debug("Encountered httpx.HTTPStatusError", exc_info=True)
 
+                if remaining_retries > 0 and self._needs_rate_limit_body_for_retry(err.response):
+                    try:
+                        await err.response.aread()
+                    except httpx.TimeoutException:
+                        await err.response.aclose()
+                        log.debug("Encountered httpx.TimeoutException while reading 429 response body", exc_info=True)
+                        await self._sleep_for_retry(
+                            retries_taken=retries_taken,
+                            max_retries=max_retries,
+                            options=input_options,
+                            response=None,
+                        )
+                        continue
+                    except Exception:
+                        await err.response.aclose()
+                        log.debug("Encountered Exception while reading 429 response body", exc_info=True)
+                        await self._sleep_for_retry(
+                            retries_taken=retries_taken,
+                            max_retries=max_retries,
+                            options=input_options,
+                            response=None,
+                        )
+                        continue
+
                 if remaining_retries > 0 and self._should_retry(err.response):
                     await err.response.aclose()
                     await self._sleep_for_retry(
@@ -1649,7 +1761,26 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
                 # If the response is streamed then we need to explicitly read the response
                 # to completion before attempting to access the response text.
                 if not err.response.is_closed:
-                    await err.response.aread()
+                    try:
+                        await err.response.aread()
+                    except httpx.TimeoutException as read_err:
+                        await err.response.aclose()
+                        if self._has_terminal_no_retry_rate_limit_header(err.response):
+                            raise self._make_status_error(
+                                f"Error code: {err.response.status_code}",
+                                body=None,
+                                response=err.response,
+                            ) from read_err
+                        raise APITimeoutError(request=request) from read_err
+                    except Exception as read_err:
+                        await err.response.aclose()
+                        if self._has_terminal_no_retry_rate_limit_header(err.response):
+                            raise self._make_status_error(
+                                f"Error code: {err.response.status_code}",
+                                body=None,
+                                response=err.response,
+                            ) from read_err
+                        raise APIConnectionError(request=request) from read_err
 
                 log.debug("Re-raising status error")
                 raise self._make_status_error_from_response(err.response) from None
