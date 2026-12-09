@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.53.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.52.2...v2.53.0) (2026-12-09)
+
+
+### Features
+
+* **parse:** describe pdf charts, diagrams and pictures with a vision model on request ([#3806](https://github.com/context-dot-dev/context-python-sdk/issues/3806)) ([f0eecb0](https://github.com/context-dot-dev/context-python-sdk/commit/f0eecb0ec032bf317382dfccf758065c1b3b03c4))
+
 ## [2.52.2](https://github.com/context-dot-dev/context-python-sdk/compare/v2.52.1...v2.52.2) (2026-12-09)
 
 
