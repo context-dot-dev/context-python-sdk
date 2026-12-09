@@ -14,6 +14,14 @@ class ParseHandleParams(TypedDict, total=False):
     client: str
     """Client identifier for usage attribution."""
 
+    describe_figures: Annotated[bool, PropertyInfo(alias="describeFigures")]
+    """
+    Describe each chart, diagram, map or picture in a PDF in words, so figures are
+    searchable. Each description follows the figure's caption as a
+    `> **[Figure description]**` quote, and states only what the figure shows, never
+    values read off it. Adds 1 credit per page with a described figure.
+    """
+
     extension: Literal[
         "warc",
         "warc.gz",

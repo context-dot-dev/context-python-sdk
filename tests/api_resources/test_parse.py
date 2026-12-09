@@ -31,6 +31,7 @@ class TestParse:
         parse = client.parse.handle(
             body=b"Example data",
             client="x",
+            describe_figures=True,
             extension="warc",
             force_ocr=True,
             include_images=True,
@@ -94,6 +95,7 @@ class TestAsyncParse:
         parse = await async_client.parse.handle(
             body=b"Example data",
             client="x",
+            describe_figures=True,
             extension="warc",
             force_ocr=True,
             include_images=True,

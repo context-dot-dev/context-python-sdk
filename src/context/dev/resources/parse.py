@@ -64,6 +64,7 @@ class ParseResource(SyncAPIResource):
         body: FileContent | BinaryTypes,
         *,
         client: str | Omit = omit,
+        describe_figures: bool | Omit = omit,
         extension: Literal[
             "warc",
             "warc.gz",
@@ -164,6 +165,11 @@ class ParseResource(SyncAPIResource):
 
         Args:
           client: Client identifier for usage attribution.
+
+          describe_figures: Describe each chart, diagram, map or picture in a PDF in words, so figures are
+              searchable. Each description follows the figure's caption as a
+              `> **[Figure description]**` quote, and states only what the figure shows, never
+              values read off it. Adds 1 credit per page with a described figure.
 
           extension: File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
               `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
@@ -216,6 +222,7 @@ class ParseResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "client": client,
+                        "describe_figures": describe_figures,
                         "extension": extension,
                         "force_ocr": force_ocr,
                         "include_images": include_images,
@@ -262,6 +269,7 @@ class AsyncParseResource(AsyncAPIResource):
         body: FileContent | AsyncBinaryTypes,
         *,
         client: str | Omit = omit,
+        describe_figures: bool | Omit = omit,
         extension: Literal[
             "warc",
             "warc.gz",
@@ -363,6 +371,11 @@ class AsyncParseResource(AsyncAPIResource):
         Args:
           client: Client identifier for usage attribution.
 
+          describe_figures: Describe each chart, diagram, map or picture in a PDF in words, so figures are
+              searchable. Each description follows the figure's caption as a
+              `> **[Figure description]**` quote, and states only what the figure shows, never
+              values read off it. Adds 1 credit per page with a described figure.
+
           extension: File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
               `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
               `Content-Type` header is missing or generic.
@@ -414,6 +427,7 @@ class AsyncParseResource(AsyncAPIResource):
                 query=await async_maybe_transform(
                     {
                         "client": client,
+                        "describe_figures": describe_figures,
                         "extension": extension,
                         "force_ocr": force_ocr,
                         "include_images": include_images,
