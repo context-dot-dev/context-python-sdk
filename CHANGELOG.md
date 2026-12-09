@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.52.2](https://github.com/context-dot-dev/context-python-sdk/compare/v2.52.1...v2.52.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **parse:** ocr pdf pages whose text layer is garbage and add forceOcr ([#3766](https://github.com/context-dot-dev/context-python-sdk/issues/3766)) ([655e2b1](https://github.com/context-dot-dev/context-python-sdk/commit/655e2b1dca271b63dfb0941070302184817cbfbe))
+
 ## [2.52.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.52.0...v2.52.1) (2026-12-08)
 
 
