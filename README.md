@@ -20,7 +20,7 @@ pip install context.dev
 
 Set `CONTEXT_DEV_API_KEY` to your API key; the client reads it automatically.
 
-You can also try `client.web.search` and `client.web.scrape` without an API key by leaving `CONTEXT_DEV_API_KEY` unset or passing `api_key=""` (see [`examples/keyless_quickstart.py`](examples/keyless_quickstart.py)).
+You can also try `client.web.search` and `client.web.scrape` without an API key by leaving `CONTEXT_DEV_API_KEY` unset or passing `api_key=""` (see [`examples/keyless_quickstart.py`](examples/keyless_quickstart.py)). `parse_rate_limit_headers` and `parse_api_error` in `context.dev.lib.metadata` read quota headers and structured error fields, including `402 USAGE_EXCEEDED`, without changing response types.
 
 ### Scrape markdown and HTML
 

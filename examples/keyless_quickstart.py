@@ -12,6 +12,7 @@ from __future__ import annotations
 import sys
 
 from context.dev import ContextDev, RateLimitError
+from context.dev.lib.metadata import parse_api_error, parse_rate_limit_headers
 
 
 def main() -> None:
@@ -22,8 +23,8 @@ def main() -> None:
     try:
         raw_search = client.web.with_raw_response.search(query="Context.dev API documentation")
         search = raw_search.parse()
-        remaining = raw_search.headers.get("x-ratelimit-remaining", "unknown")
-        sys.stdout.write(f"Search succeeded (X-RateLimit-Remaining: {remaining})\n")
+        limits = parse_rate_limit_headers(raw_search.headers)
+        sys.stdout.write(f"Search succeeded (remaining={limits.remaining}, request_id={limits.request_id})\n")
         if search.results:
             first = search.results[0]
             sys.stdout.write(f"Top result: {first.title} ({first.url})\n")
@@ -35,10 +36,12 @@ def main() -> None:
         # `KEYLESS_LIMIT_REACHED` and long `Retry-After` (> 60s) responses fail fast
         # (unless the server explicitly overrides via `x-should-retry: true`) so you
         # can prompt the user to configure an API key.
-        retry_after = err.response.headers.get("retry-after")
-        sys.stdout.write(f"Rate limited ({err.status_code}): {err.message}\n")
-        if retry_after:
-            sys.stdout.write(f"Retry-After: {retry_after}\n")
+        info = parse_api_error(err)
+        sys.stdout.write(
+            f"Rate limited ({info.status_code}, {info.error_code}, request_id={info.request_id}): {err.message}\n"
+        )
+        if info.signup_url:
+            sys.stdout.write(f"Signup: {info.signup_url}\n")
     finally:
         client.close()
 
