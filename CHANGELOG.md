@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.55.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.54.0...v2.55.0) (2026-12-11)
+
+
+### Features
+
+* **scrape:** return background network responses matching URL patterns ([#3859](https://github.com/context-dot-dev/context-python-sdk/issues/3859)) ([6ffce28](https://github.com/context-dot-dev/context-python-sdk/commit/6ffce28e723b4f8a4d6ac8a82ae3118e9c9f4584))
+
 ## [2.54.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.53.0...v2.54.0) (2026-12-11)
 
 
