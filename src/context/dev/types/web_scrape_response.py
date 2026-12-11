@@ -216,6 +216,14 @@ class Markdown(BaseModel):
     message: Optional[str] = None
     """Human-readable explanation of the error and how to resolve it."""
 
+    source: Optional[Literal["markdown-direct", "html-conversion"]] = None
+    """
+    Where the Markdown came from: `markdown-direct` when the site published it,
+    `html-conversion` when we converted the page HTML. A page that switches source
+    changes its Markdown without its content changing. Omitted when neither applies,
+    such as for PDFs and other files.
+    """
+
 
 class MetadataAlternate(BaseModel):
     href: str
