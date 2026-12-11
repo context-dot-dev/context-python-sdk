@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.54.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.53.0...v2.54.0) (2026-12-11)
+
+
+### Features
+
+* **scrape:** report whether markdown was published by the site or converted from html ([#3819](https://github.com/context-dot-dev/context-python-sdk/issues/3819)) ([c65e74c](https://github.com/context-dot-dev/context-python-sdk/commit/c65e74cbb403e9e2b10115dc44177a9e8eb7aeda))
+
 ## [2.53.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.52.2...v2.53.0) (2026-12-09)
 
 
