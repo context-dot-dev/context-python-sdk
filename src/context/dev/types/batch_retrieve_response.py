@@ -67,6 +67,14 @@ class Formats(BaseModel):
     markdown: Optional[bool] = None
     """Return the page content, or a video transcript, as Markdown."""
 
+    network: Optional[bool] = None
+    """
+    Return the responses from URLs matching `networkParams.urls` that finished
+    loading before the page was captured, such as the JSON behind prices. Raise
+    `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+    the cache.
+    """
+
     parse: Optional[bool] = None
     """Return fields extracted with custom rules or a prebuilt parser, as `parsed`."""
 

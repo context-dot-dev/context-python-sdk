@@ -21,6 +21,7 @@ __all__ = [
     "InputScrapeDataBatchUnifiedScrapeDataImageParams",
     "InputScrapeDataBatchUnifiedScrapeDataJsonParams",
     "InputScrapeDataBatchUnifiedScrapeDataMarkdownParams",
+    "InputScrapeDataBatchUnifiedScrapeDataNetworkParams",
     "InputScrapeDataBatchUnifiedScrapeDataParseParams",
     "InputScrapeDataBatchUnifiedScrapeDataParseParamsCustomParser",
     "InputScrapeDataBatchUnifiedScrapeDataParseParamsCustomParserRules",
@@ -82,6 +83,7 @@ __all__ = [
     "InputCrawlDataBatchUnifiedCrawlDataImageParams",
     "InputCrawlDataBatchUnifiedCrawlDataJsonParams",
     "InputCrawlDataBatchUnifiedCrawlDataMarkdownParams",
+    "InputCrawlDataBatchUnifiedCrawlDataNetworkParams",
     "InputCrawlDataBatchUnifiedCrawlDataParseParams",
     "InputCrawlDataBatchUnifiedCrawlDataParseParamsCustomParser",
     "InputCrawlDataBatchUnifiedCrawlDataParseParamsCustomParserRules",
@@ -211,6 +213,14 @@ class InputScrapeDataBatchUnifiedScrapeDataFormats(TypedDict, total=False):
     markdown: bool
     """Return the page content, or a video transcript, as Markdown."""
 
+    network: bool
+    """
+    Return the responses from URLs matching `networkParams.urls` that finished
+    loading before the page was captured, such as the JSON behind prices. Raise
+    `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+    the cache.
+    """
+
     parse: bool
     """Return fields extracted with custom rules or a prebuilt parser, as `parsed`."""
 
@@ -302,6 +312,16 @@ class InputScrapeDataBatchUnifiedScrapeDataMarkdownParams(TypedDict, total=False
     Markdown sources in order of preference: `html-conversion` converts the page
     HTML, `markdown-direct` uses Markdown the site publishes.
     """
+
+
+class InputScrapeDataBatchUnifiedScrapeDataNetworkParams(TypedDict, total=False):
+    """URL patterns for the `network` output.
+
+    Required when `formats.network` is `true`, and allowed only then.
+    """
+
+    urls: Required[SequenceNotStr[str]]
+    """Full-URL patterns where `*` matches any characters."""
 
 
 class InputScrapeDataBatchUnifiedScrapeDataParseParamsCustomParserRulesUnionMember1(TypedDict, total=False):
@@ -906,6 +926,12 @@ class InputScrapeDataBatchUnifiedScrapeData(TypedDict, total=False):
 
     `0` always fetches fresh. Defaults to 3 days (259200000 ms). Maximum: 1 year
     (31536000000 ms).
+    """
+
+    network_params: Annotated[InputScrapeDataBatchUnifiedScrapeDataNetworkParams, PropertyInfo(alias="networkParams")]
+    """URL patterns for the `network` output.
+
+    Required when `formats.network` is `true`, and allowed only then.
     """
 
     parse_params: Annotated[InputScrapeDataBatchUnifiedScrapeDataParseParams, PropertyInfo(alias="parseParams")]
@@ -1577,6 +1603,14 @@ class InputCrawlDataBatchUnifiedCrawlDataFormats(TypedDict, total=False):
     markdown: bool
     """Return the page content, or a video transcript, as Markdown."""
 
+    network: bool
+    """
+    Return the responses from URLs matching `networkParams.urls` that finished
+    loading before the page was captured, such as the JSON behind prices. Raise
+    `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+    the cache.
+    """
+
     parse: bool
     """Return fields extracted with custom rules or a prebuilt parser, as `parsed`."""
 
@@ -1955,6 +1989,16 @@ class InputCrawlDataBatchUnifiedCrawlDataMarkdownParams(TypedDict, total=False):
     Markdown sources in order of preference: `html-conversion` converts the page
     HTML, `markdown-direct` uses Markdown the site publishes.
     """
+
+
+class InputCrawlDataBatchUnifiedCrawlDataNetworkParams(TypedDict, total=False):
+    """URL patterns for the `network` output.
+
+    Required when `formats.network` is `true`, and allowed only then.
+    """
+
+    urls: Required[SequenceNotStr[str]]
+    """Full-URL patterns where `*` matches any characters."""
 
 
 class InputCrawlDataBatchUnifiedCrawlDataParseParamsCustomParserRulesUnionMember1(TypedDict, total=False):
@@ -2557,6 +2601,12 @@ class InputCrawlDataBatchUnifiedCrawlData(TypedDict, total=False):
 
     `0` always fetches fresh. Defaults to 3 days (259200000 ms). Maximum: 1 year
     (31536000000 ms).
+    """
+
+    network_params: Annotated[InputCrawlDataBatchUnifiedCrawlDataNetworkParams, PropertyInfo(alias="networkParams")]
+    """URL patterns for the `network` output.
+
+    Required when `formats.network` is `true`, and allowed only then.
     """
 
     parse_params: Annotated[InputCrawlDataBatchUnifiedCrawlDataParseParams, PropertyInfo(alias="parseParams")]

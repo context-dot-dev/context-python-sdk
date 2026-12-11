@@ -25,6 +25,8 @@ __all__ = [
     "DataOkResultMetadata",
     "DataOkResultMetadataAlternate",
     "DataOkResultMetadataHeading",
+    "DataOkResultNetwork",
+    "DataOkResultNetworkData",
     "DataOkResultParsed",
     "DataOkResultProduct",
     "DataOkResultProductData",
@@ -48,6 +50,8 @@ __all__ = [
     "DataErrorResultMetadata",
     "DataErrorResultMetadataAlternate",
     "DataErrorResultMetadataHeading",
+    "DataErrorResultNetwork",
+    "DataErrorResultNetworkData",
     "DataErrorResultParsed",
     "DataErrorResultProduct",
     "DataErrorResultProductData",
@@ -336,6 +340,46 @@ class DataOkResultMetadata(BaseModel):
     """Twitter card tags, with the `twitter:` prefix removed and keys in camelCase."""
 
 
+class DataOkResultNetworkData(BaseModel):
+    body: str
+    """Response body after HTTP decompression, as text or base64 per `encoding`."""
+
+    encoding: Literal["utf8", "base64"]
+    """`utf8` for text, JSON, XML, and HTML bodies; `base64` for others."""
+
+    status: int
+    """HTTP status code."""
+
+    url: str
+    """URL of the request."""
+
+    content_type: Optional[str] = FieldInfo(alias="contentType", default=None)
+    """`Content-Type` of the response. Absent when the response has none."""
+
+
+class DataOkResultNetwork(BaseModel):
+    """
+    Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+    """
+
+    data: Optional[List[DataOkResultNetworkData]] = None
+
+    requested: bool
+    """Whether you requested this output in `formats`."""
+
+    success: Optional[bool] = None
+    """
+    `true` when the output succeeded, `false` when it failed, `null` when it was not
+    requested.
+    """
+
+    error_code: Optional[str] = None
+    """Machine-readable error code. Present only when `success` is `false`."""
+
+    message: Optional[str] = None
+    """Human-readable explanation of the error and how to resolve it."""
+
+
 class DataOkResultParsed(BaseModel):
     """Fields extracted by `parseParams`.
 
@@ -608,6 +652,12 @@ class DataOkResult(BaseModel):
 
     metadata: DataOkResultMetadata
     """Page metadata. Fields are omitted when not found."""
+
+    network: DataOkResultNetwork
+    """
+    Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+    order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+    """
 
     parsed: DataOkResultParsed
     """Fields extracted by `parseParams`.
@@ -961,6 +1011,46 @@ class DataErrorResultMetadata(BaseModel):
     """Twitter card tags, with the `twitter:` prefix removed and keys in camelCase."""
 
 
+class DataErrorResultNetworkData(BaseModel):
+    body: str
+    """Response body after HTTP decompression, as text or base64 per `encoding`."""
+
+    encoding: Literal["utf8", "base64"]
+    """`utf8` for text, JSON, XML, and HTML bodies; `base64` for others."""
+
+    status: int
+    """HTTP status code."""
+
+    url: str
+    """URL of the request."""
+
+    content_type: Optional[str] = FieldInfo(alias="contentType", default=None)
+    """`Content-Type` of the response. Absent when the response has none."""
+
+
+class DataErrorResultNetwork(BaseModel):
+    """
+    Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+    """
+
+    data: Optional[List[DataErrorResultNetworkData]] = None
+
+    requested: bool
+    """Whether you requested this output in `formats`."""
+
+    success: Optional[bool] = None
+    """
+    `true` when the output succeeded, `false` when it failed, `null` when it was not
+    requested.
+    """
+
+    error_code: Optional[str] = None
+    """Machine-readable error code. Present only when `success` is `false`."""
+
+    message: Optional[str] = None
+    """Human-readable explanation of the error and how to resolve it."""
+
+
 class DataErrorResultParsed(BaseModel):
     """Fields extracted by `parseParams`.
 
@@ -1236,6 +1326,12 @@ class DataErrorResult(BaseModel):
 
     metadata: DataErrorResultMetadata
     """Page metadata. Fields are omitted when not found."""
+
+    network: DataErrorResultNetwork
+    """
+    Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+    order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+    """
 
     parsed: DataErrorResultParsed
     """Fields extracted by `parseParams`.

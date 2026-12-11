@@ -261,6 +261,7 @@ class TestWeb:
                 "images": True,
                 "json": True,
                 "markdown": True,
+                "network": True,
                 "parse": True,
                 "product": True,
                 "screenshot": True,
@@ -289,6 +290,7 @@ class TestWeb:
                 "source_preference": ["html-conversion"],
             },
             max_age_ms=0,
+            network_params={"urls": ["https://*/api/events/*/prices*"]},
             parse_params={
                 "rules": {
                     "title": "h1",
@@ -841,6 +843,7 @@ class TestAsyncWeb:
                 "images": True,
                 "json": True,
                 "markdown": True,
+                "network": True,
                 "parse": True,
                 "product": True,
                 "screenshot": True,
@@ -869,6 +872,7 @@ class TestAsyncWeb:
                 "source_preference": ["html-conversion"],
             },
             max_age_ms=0,
+            network_params={"urls": ["https://*/api/events/*/prices*"]},
             parse_params={
                 "rules": {
                     "title": "h1",

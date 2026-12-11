@@ -273,6 +273,7 @@ class TestBatch:
                         "images": True,
                         "json": True,
                         "markdown": True,
+                        "network": True,
                         "parse": True,
                         "product": True,
                         "screenshot": True,
@@ -313,6 +314,7 @@ class TestBatch:
                         "source_preference": ["html-conversion"],
                     },
                     "max_age_ms": 0,
+                    "network_params": {"urls": ["https://*/api/events/*/prices*"]},
                     "parse_params": {
                         "rules": {
                             "title": "h1",
@@ -691,6 +693,7 @@ class TestAsyncBatch:
                         "images": True,
                         "json": True,
                         "markdown": True,
+                        "network": True,
                         "parse": True,
                         "product": True,
                         "screenshot": True,
@@ -731,6 +734,7 @@ class TestAsyncBatch:
                         "source_preference": ["html-conversion"],
                     },
                     "max_age_ms": 0,
+                    "network_params": {"urls": ["https://*/api/events/*/prices*"]},
                     "parse_params": {
                         "rules": {
                             "title": "h1",

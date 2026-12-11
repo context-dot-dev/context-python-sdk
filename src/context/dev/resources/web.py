@@ -387,6 +387,7 @@ class WebResource(SyncAPIResource):
         json_params: web_scrape_params.JsonParams | Omit = omit,
         markdown_params: web_scrape_params.MarkdownParams | Omit = omit,
         max_age_ms: int | Omit = omit,
+        network_params: web_scrape_params.NetworkParams | Omit = omit,
         parse_params: web_scrape_params.ParseParams | Omit = omit,
         policies: SequenceNotStr[str] | Omit = omit,
         product_params: web_scrape_params.ProductParams | Omit = omit,
@@ -430,6 +431,9 @@ class WebResource(SyncAPIResource):
           max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
               Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
 
+          network_params: URL patterns for the `network` output. Required when `formats.network` is
+              `true`, and allowed only then.
+
           parse_params: Custom rules or a prebuilt parser for the `parsed` output. Required when
               `formats.parse` is `true`, and allowed only then.
 
@@ -470,6 +474,7 @@ class WebResource(SyncAPIResource):
                     "json_params": json_params,
                     "markdown_params": markdown_params,
                     "max_age_ms": max_age_ms,
+                    "network_params": network_params,
                     "parse_params": parse_params,
                     "policies": policies,
                     "product_params": product_params,
@@ -1943,6 +1948,7 @@ class AsyncWebResource(AsyncAPIResource):
         json_params: web_scrape_params.JsonParams | Omit = omit,
         markdown_params: web_scrape_params.MarkdownParams | Omit = omit,
         max_age_ms: int | Omit = omit,
+        network_params: web_scrape_params.NetworkParams | Omit = omit,
         parse_params: web_scrape_params.ParseParams | Omit = omit,
         policies: SequenceNotStr[str] | Omit = omit,
         product_params: web_scrape_params.ProductParams | Omit = omit,
@@ -1986,6 +1992,9 @@ class AsyncWebResource(AsyncAPIResource):
           max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
               Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
 
+          network_params: URL patterns for the `network` output. Required when `formats.network` is
+              `true`, and allowed only then.
+
           parse_params: Custom rules or a prebuilt parser for the `parsed` output. Required when
               `formats.parse` is `true`, and allowed only then.
 
@@ -2026,6 +2035,7 @@ class AsyncWebResource(AsyncAPIResource):
                     "json_params": json_params,
                     "markdown_params": markdown_params,
                     "max_age_ms": max_age_ms,
+                    "network_params": network_params,
                     "parse_params": parse_params,
                     "policies": policies,
                     "product_params": product_params,
