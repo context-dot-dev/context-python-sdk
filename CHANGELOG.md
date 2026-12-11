@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.56.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.55.0...v2.56.0) (2026-12-11)
+
+
+### Features
+
+* **scrape:** report whether a page changed since the last scrape ([#3867](https://github.com/context-dot-dev/context-python-sdk/issues/3867)) ([ba2096a](https://github.com/context-dot-dev/context-python-sdk/commit/ba2096abcb06771e65a8d7f3146e7b245e023091))
+
 ## [2.55.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.54.0...v2.55.0) (2026-12-11)
 
 
