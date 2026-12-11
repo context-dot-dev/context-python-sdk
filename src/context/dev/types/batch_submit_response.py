@@ -38,6 +38,13 @@ class Formats(BaseModel):
     bytes: Optional[bool] = None
     """Return the original HTTP response body."""
 
+    changes: Optional[bool] = None
+    """
+    Report whether the page changed since your last scrape of this URL with the same
+    content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+    available with ZDR.
+    """
+
     highlights: Optional[bool] = None
     """Return Markdown excerpts relevant to `highlightsParams.query`."""
 

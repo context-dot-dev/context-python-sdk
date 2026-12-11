@@ -381,6 +381,7 @@ class WebResource(SyncAPIResource):
         self,
         *,
         url: str,
+        changes_params: web_scrape_params.ChangesParams | Omit = omit,
         formats: web_scrape_params.Formats | Omit = omit,
         highlights_params: web_scrape_params.HighlightsParams | Omit = omit,
         image_params: web_scrape_params.ImageParams | Omit = omit,
@@ -406,14 +407,17 @@ class WebResource(SyncAPIResource):
         """
         Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed
         fields, product data, highlights, or schema-matched JSON in one request. Choose
-        the outputs in `formats`; each one succeeds or fails on its own. Handles PDF,
-        Word, Excel, PowerPoint, and 40 other file formats.
+        the outputs in `formats`; each one succeeds or fails on its own. Add
+        `formats.changes` to learn whether a page changed since your last scrape.
+        Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
 
         Basic Markdown and HTML scrapes also work without an API key, with rate limits.
         Other outputs and options need an API key.
 
         Args:
           url: Public HTTP or HTTPS URL to scrape.
+
+          changes_params: Options for the `changes` output. Requires `formats.changes: true`.
 
           formats: Outputs to return. Set at least one to `true`. Defaults to Markdown only
               (`{ "markdown": true }`) when omitted.
@@ -468,6 +472,7 @@ class WebResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "url": url,
+                    "changes_params": changes_params,
                     "formats": formats,
                     "highlights_params": highlights_params,
                     "image_params": image_params,
@@ -1942,6 +1947,7 @@ class AsyncWebResource(AsyncAPIResource):
         self,
         *,
         url: str,
+        changes_params: web_scrape_params.ChangesParams | Omit = omit,
         formats: web_scrape_params.Formats | Omit = omit,
         highlights_params: web_scrape_params.HighlightsParams | Omit = omit,
         image_params: web_scrape_params.ImageParams | Omit = omit,
@@ -1967,14 +1973,17 @@ class AsyncWebResource(AsyncAPIResource):
         """
         Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed
         fields, product data, highlights, or schema-matched JSON in one request. Choose
-        the outputs in `formats`; each one succeeds or fails on its own. Handles PDF,
-        Word, Excel, PowerPoint, and 40 other file formats.
+        the outputs in `formats`; each one succeeds or fails on its own. Add
+        `formats.changes` to learn whether a page changed since your last scrape.
+        Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
 
         Basic Markdown and HTML scrapes also work without an API key, with rate limits.
         Other outputs and options need an API key.
 
         Args:
           url: Public HTTP or HTTPS URL to scrape.
+
+          changes_params: Options for the `changes` output. Requires `formats.changes: true`.
 
           formats: Outputs to return. Set at least one to `true`. Defaults to Markdown only
               (`{ "markdown": true }`) when omitted.
@@ -2029,6 +2038,7 @@ class AsyncWebResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "url": url,
+                    "changes_params": changes_params,
                     "formats": formats,
                     "highlights_params": highlights_params,
                     "image_params": image_params,

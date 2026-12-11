@@ -1,6 +1,7 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 from typing import Dict, List, Union, Optional
+from datetime import datetime
 from typing_extensions import Literal, Annotated, TypeAlias
 
 from pydantic import Field as FieldInfo
@@ -16,6 +17,8 @@ __all__ = [
     "DataOkResultBytes",
     "DataOkResultBytesData",
     "DataOkResultCacheMetadata",
+    "DataOkResultChanges",
+    "DataOkResultChangesData",
     "DataOkResultHighlights",
     "DataOkResultHTML",
     "DataOkResultImages",
@@ -41,6 +44,8 @@ __all__ = [
     "DataErrorResultBytes",
     "DataErrorResultBytesData",
     "DataErrorResultCacheMetadata",
+    "DataErrorResultChanges",
+    "DataErrorResultChangesData",
     "DataErrorResultHighlights",
     "DataErrorResultHTML",
     "DataErrorResultImages",
@@ -105,6 +110,59 @@ class DataOkResultCacheMetadata(BaseModel):
     `hit` when served from cache, `miss` when fetched fresh, `zdr` when zero data
     retention bypassed the cache.
     """
+
+
+class DataOkResultChangesData(BaseModel):
+    """How the page compares with your last scrape of it."""
+
+    content_hash: str = FieldInfo(alias="contentHash")
+    """Fingerprint of the page content.
+
+    Two scrapes with the same value returned the same content.
+    """
+
+    diff: Optional[str] = None
+    """Lines added (`+`) and removed (`-`) since your last scrape.
+
+    `null` unless `changesParams.diff` is set, `status` is `changed`, and the change
+    is small enough to diff: at most 400 changed lines on a page of up to 200,000
+    characters.
+    """
+
+    previous_scrape_at: Optional[datetime] = FieldInfo(alias="previousScrapeAt", default=None)
+    """When you last scraped this page. `null` when `status` is `new`."""
+
+    status: Literal["new", "changed", "unchanged"]
+    """
+    `new` when you have not scraped this page with these content options before,
+    `changed` when its content differs from your last scrape, `unchanged` when it is
+    the same.
+    """
+
+
+class DataOkResultChanges(BaseModel):
+    """Whether the page changed since your last scrape of this URL.
+
+    Compares the page Markdown, ignoring whitespace, with your last successful scrape that had `formats.changes` on and the same content options.
+    """
+
+    data: Optional[DataOkResultChangesData] = None
+    """How the page compares with your last scrape of it."""
+
+    requested: bool
+    """Whether you requested this output in `formats`."""
+
+    success: Optional[bool] = None
+    """
+    `true` when the output succeeded, `false` when it failed, `null` when it was not
+    requested.
+    """
+
+    error_code: Optional[str] = None
+    """Machine-readable error code. Present only when `success` is `false`."""
+
+    message: Optional[str] = None
+    """Human-readable explanation of the error and how to resolve it."""
 
 
 class DataOkResultHighlights(BaseModel):
@@ -632,6 +690,13 @@ class DataOkResult(BaseModel):
     cache_metadata: DataOkResultCacheMetadata
     """Cache status of this response."""
 
+    changes: DataOkResultChanges
+    """Whether the page changed since your last scrape of this URL.
+
+    Compares the page Markdown, ignoring whitespace, with your last successful
+    scrape that had `formats.changes` on and the same content options.
+    """
+
     highlights: DataOkResultHighlights
     """Relevant Markdown excerpts in page order.
 
@@ -776,6 +841,59 @@ class DataErrorResultCacheMetadata(BaseModel):
     `hit` when served from cache, `miss` when fetched fresh, `zdr` when zero data
     retention bypassed the cache.
     """
+
+
+class DataErrorResultChangesData(BaseModel):
+    """How the page compares with your last scrape of it."""
+
+    content_hash: str = FieldInfo(alias="contentHash")
+    """Fingerprint of the page content.
+
+    Two scrapes with the same value returned the same content.
+    """
+
+    diff: Optional[str] = None
+    """Lines added (`+`) and removed (`-`) since your last scrape.
+
+    `null` unless `changesParams.diff` is set, `status` is `changed`, and the change
+    is small enough to diff: at most 400 changed lines on a page of up to 200,000
+    characters.
+    """
+
+    previous_scrape_at: Optional[datetime] = FieldInfo(alias="previousScrapeAt", default=None)
+    """When you last scraped this page. `null` when `status` is `new`."""
+
+    status: Literal["new", "changed", "unchanged"]
+    """
+    `new` when you have not scraped this page with these content options before,
+    `changed` when its content differs from your last scrape, `unchanged` when it is
+    the same.
+    """
+
+
+class DataErrorResultChanges(BaseModel):
+    """Whether the page changed since your last scrape of this URL.
+
+    Compares the page Markdown, ignoring whitespace, with your last successful scrape that had `formats.changes` on and the same content options.
+    """
+
+    data: Optional[DataErrorResultChangesData] = None
+    """How the page compares with your last scrape of it."""
+
+    requested: bool
+    """Whether you requested this output in `formats`."""
+
+    success: Optional[bool] = None
+    """
+    `true` when the output succeeded, `false` when it failed, `null` when it was not
+    requested.
+    """
+
+    error_code: Optional[str] = None
+    """Machine-readable error code. Present only when `success` is `false`."""
+
+    message: Optional[str] = None
+    """Human-readable explanation of the error and how to resolve it."""
 
 
 class DataErrorResultHighlights(BaseModel):
@@ -1305,6 +1423,13 @@ class DataErrorResult(BaseModel):
 
     cache_metadata: DataErrorResultCacheMetadata
     """Cache status of this response."""
+
+    changes: DataErrorResultChanges
+    """Whether the page changed since your last scrape of this URL.
+
+    Compares the page Markdown, ignoring whitespace, with your last successful
+    scrape that had `formats.changes` on and the same content options.
+    """
 
     highlights: DataErrorResultHighlights
     """Relevant Markdown excerpts in page order.

@@ -10,6 +10,7 @@ from .._utils import PropertyInfo
 
 __all__ = [
     "WebScrapeParams",
+    "ChangesParams",
     "Formats",
     "HighlightsParams",
     "ImageParams",
@@ -46,6 +47,9 @@ __all__ = [
 class WebScrapeParams(TypedDict, total=False):
     url: Required[str]
     """Public HTTP or HTTPS URL to scrape."""
+
+    changes_params: Annotated[ChangesParams, PropertyInfo(alias="changesParams")]
+    """Options for the `changes` output. Requires `formats.changes: true`."""
 
     formats: Formats
     """Outputs to return.
@@ -123,6 +127,22 @@ class WebScrapeParams(TypedDict, total=False):
     """
 
 
+class ChangesParams(TypedDict, total=False):
+    """Options for the `changes` output. Requires `formats.changes: true`."""
+
+    diff: bool
+    """
+    Also return the lines added and removed since your last scrape, as
+    `changes.data.diff`.
+    """
+
+    stream_id: Annotated[str, PropertyInfo(alias="streamId")]
+    """Keeps a separate change history for this URL.
+
+    A scrape is compared only with your last scrape that used the same `streamId`.
+    """
+
+
 class Formats(TypedDict, total=False):
     """Outputs to return.
 
@@ -131,6 +151,13 @@ class Formats(TypedDict, total=False):
 
     bytes: bool
     """Return the original HTTP response body."""
+
+    changes: bool
+    """
+    Report whether the page changed since your last scrape of this URL with the same
+    content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+    available with ZDR.
+    """
 
     highlights: bool
     """Return Markdown excerpts relevant to `highlightsParams.query`."""

@@ -254,8 +254,13 @@ class TestWeb:
     def test_method_scrape_with_all_params(self, client: ContextDev) -> None:
         web = client.web.scrape(
             url="https://example.com",
+            changes_params={
+                "diff": True,
+                "stream_id": "x",
+            },
             formats={
                 "bytes": True,
+                "changes": True,
                 "highlights": True,
                 "html": True,
                 "images": True,
@@ -836,8 +841,13 @@ class TestAsyncWeb:
     async def test_method_scrape_with_all_params(self, async_client: AsyncContextDev) -> None:
         web = await async_client.web.scrape(
             url="https://example.com",
+            changes_params={
+                "diff": True,
+                "stream_id": "x",
+            },
             formats={
                 "bytes": True,
+                "changes": True,
                 "highlights": True,
                 "html": True,
                 "images": True,

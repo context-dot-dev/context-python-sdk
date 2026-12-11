@@ -268,6 +268,7 @@ class TestBatch:
                 "data": {
                     "formats": {
                         "bytes": True,
+                        "changes": True,
                         "highlights": True,
                         "html": True,
                         "images": True,
@@ -290,6 +291,10 @@ class TestBatch:
                             "meta": {"foo": "bar"},
                         },
                     ],
+                    "changes_params": {
+                        "diff": True,
+                        "stream_id": "x",
+                    },
                     "highlights_params": {
                         "query": "x",
                         "max_characters": 100,
@@ -688,6 +693,7 @@ class TestAsyncBatch:
                 "data": {
                     "formats": {
                         "bytes": True,
+                        "changes": True,
                         "highlights": True,
                         "html": True,
                         "images": True,
@@ -710,6 +716,10 @@ class TestAsyncBatch:
                             "meta": {"foo": "bar"},
                         },
                     ],
+                    "changes_params": {
+                        "diff": True,
+                        "stream_id": "x",
+                    },
                     "highlights_params": {
                         "query": "x",
                         "max_characters": 100,

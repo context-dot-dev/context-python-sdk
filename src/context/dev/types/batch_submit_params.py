@@ -17,6 +17,7 @@ __all__ = [
     "InputScrapeDataBatchUnifiedScrapeData",
     "InputScrapeDataBatchUnifiedScrapeDataFormats",
     "InputScrapeDataBatchUnifiedScrapeDataURL",
+    "InputScrapeDataBatchUnifiedScrapeDataChangesParams",
     "InputScrapeDataBatchUnifiedScrapeDataHighlightsParams",
     "InputScrapeDataBatchUnifiedScrapeDataImageParams",
     "InputScrapeDataBatchUnifiedScrapeDataJsonParams",
@@ -79,6 +80,7 @@ __all__ = [
     "InputCrawlDataBatchUnifiedCrawlDataSourceSitemapControlsScrape",
     "InputCrawlDataBatchUnifiedCrawlDataSourceSitemapControlsScrapeCrawlRegexMatcher",
     "InputCrawlDataBatchUnifiedCrawlDataSourceSitemapControlsScrapeCrawlProductMatcher",
+    "InputCrawlDataBatchUnifiedCrawlDataChangesParams",
     "InputCrawlDataBatchUnifiedCrawlDataHighlightsParams",
     "InputCrawlDataBatchUnifiedCrawlDataImageParams",
     "InputCrawlDataBatchUnifiedCrawlDataJsonParams",
@@ -195,6 +197,13 @@ class InputScrapeDataBatchUnifiedScrapeDataFormats(TypedDict, total=False):
     bytes: bool
     """Return the original HTTP response body."""
 
+    changes: bool
+    """
+    Report whether the page changed since your last scrape of this URL with the same
+    content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+    available with ZDR.
+    """
+
     highlights: bool
     """Return Markdown excerpts relevant to `highlightsParams.query`."""
 
@@ -245,6 +254,22 @@ class InputScrapeDataBatchUnifiedScrapeDataURL(TypedDict, total=False):
 
     meta: Dict[str, object]
     """Custom JSON returned unchanged with this page's result."""
+
+
+class InputScrapeDataBatchUnifiedScrapeDataChangesParams(TypedDict, total=False):
+    """Options for the `changes` output. Requires `formats.changes: true`."""
+
+    diff: bool
+    """
+    Also return the lines added and removed since your last scrape, as
+    `changes.data.diff`.
+    """
+
+    stream_id: Annotated[str, PropertyInfo(alias="streamId")]
+    """Keeps a separate change history for this URL.
+
+    A scrape is compared only with your last scrape that used the same `streamId`.
+    """
 
 
 class InputScrapeDataBatchUnifiedScrapeDataHighlightsParams(TypedDict, total=False):
@@ -898,6 +923,9 @@ class InputScrapeDataBatchUnifiedScrapeData(TypedDict, total=False):
 
     urls: Required[Iterable[InputScrapeDataBatchUnifiedScrapeDataURL]]
     """Pages to scrape, up to 100,000."""
+
+    changes_params: Annotated[InputScrapeDataBatchUnifiedScrapeDataChangesParams, PropertyInfo(alias="changesParams")]
+    """Options for the `changes` output. Requires `formats.changes: true`."""
 
     highlights_params: Annotated[
         InputScrapeDataBatchUnifiedScrapeDataHighlightsParams, PropertyInfo(alias="highlightsParams")
@@ -1585,6 +1613,13 @@ class InputCrawlDataBatchUnifiedCrawlDataFormats(TypedDict, total=False):
     bytes: bool
     """Return the original HTTP response body."""
 
+    changes: bool
+    """
+    Report whether the page changed since your last scrape of this URL with the same
+    content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+    available with ZDR.
+    """
+
     highlights: bool
     """Return Markdown excerpts relevant to `highlightsParams.query`."""
 
@@ -1922,6 +1957,22 @@ class InputCrawlDataBatchUnifiedCrawlDataSourceSitemap(TypedDict, total=False):
 InputCrawlDataBatchUnifiedCrawlDataSource: TypeAlias = Union[
     InputCrawlDataBatchUnifiedCrawlDataSourceStartURL, InputCrawlDataBatchUnifiedCrawlDataSourceSitemap
 ]
+
+
+class InputCrawlDataBatchUnifiedCrawlDataChangesParams(TypedDict, total=False):
+    """Options for the `changes` output. Requires `formats.changes: true`."""
+
+    diff: bool
+    """
+    Also return the lines added and removed since your last scrape, as
+    `changes.data.diff`.
+    """
+
+    stream_id: Annotated[str, PropertyInfo(alias="streamId")]
+    """Keeps a separate change history for this URL.
+
+    A scrape is compared only with your last scrape that used the same `streamId`.
+    """
 
 
 class InputCrawlDataBatchUnifiedCrawlDataHighlightsParams(TypedDict, total=False):
@@ -2575,6 +2626,9 @@ class InputCrawlDataBatchUnifiedCrawlData(TypedDict, total=False):
 
     source: Required[InputCrawlDataBatchUnifiedCrawlDataSource]
     """How to find pages to crawl."""
+
+    changes_params: Annotated[InputCrawlDataBatchUnifiedCrawlDataChangesParams, PropertyInfo(alias="changesParams")]
+    """Options for the `changes` output. Requires `formats.changes: true`."""
 
     highlights_params: Annotated[
         InputCrawlDataBatchUnifiedCrawlDataHighlightsParams, PropertyInfo(alias="highlightsParams")
