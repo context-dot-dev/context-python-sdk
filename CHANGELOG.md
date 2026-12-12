@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.57.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.57.0...v2.57.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **web-extract:** fetch crawled pages with their trailing slash and default to return-partial ([#3901](https://github.com/context-dot-dev/context-python-sdk/issues/3901)) ([b55c892](https://github.com/context-dot-dev/context-python-sdk/commit/b55c89207360592ff5d50aeb151f1bee2e7dd07f))
+
 ## [2.57.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.56.0...v2.57.0) (2026-12-12)
 
 
