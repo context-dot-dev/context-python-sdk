@@ -255,6 +255,7 @@ class TestWeb:
         web = client.web.scrape(
             url="https://example.com",
             changes_params={
+                "compare_by": ["content"],
                 "diff": True,
                 "stream_id": "x",
             },
@@ -842,6 +843,7 @@ class TestAsyncWeb:
         web = await async_client.web.scrape(
             url="https://example.com",
             changes_params={
+                "compare_by": ["content"],
                 "diff": True,
                 "stream_id": "x",
             },

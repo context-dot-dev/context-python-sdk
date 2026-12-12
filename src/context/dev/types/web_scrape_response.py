@@ -15,6 +15,7 @@ __all__ = [
     "CacheMetadata",
     "Changes",
     "ChangesData",
+    "ChangesDataChecks",
     "Highlights",
     "HTML",
     "Images",
@@ -80,8 +81,27 @@ class CacheMetadata(BaseModel):
     """
 
 
+class ChangesDataChecks(BaseModel):
+    """Each check on its own, whichever ones `changesParams.compareBy` used."""
+
+    content: Optional[Literal["changed", "unchanged"]] = None
+    """Whether the page content changed since your last scrape.
+
+    `null` when `status` is `new`.
+    """
+
+    etag: Optional[Literal["changed", "unchanged"]] = None
+    """Whether the page's `ETag` header changed since your last scrape.
+
+    `null` when this scrape or the last one had no `ETag`.
+    """
+
+
 class ChangesData(BaseModel):
     """How the page compares with your last scrape of it."""
+
+    checks: ChangesDataChecks
+    """Each check on its own, whichever ones `changesParams.compareBy` used."""
 
     content_hash: str = FieldInfo(alias="contentHash")
     """Fingerprint of the page content.
@@ -103,8 +123,8 @@ class ChangesData(BaseModel):
     status: Literal["new", "changed", "unchanged"]
     """
     `new` when you have not scraped this page with these content options before,
-    `changed` when its content differs from your last scrape, `unchanged` when it is
-    the same.
+    `changed` when any check in `changesParams.compareBy` changed since your last
+    scrape, `unchanged` otherwise.
     """
 
 

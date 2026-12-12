@@ -292,6 +292,7 @@ class TestBatch:
                         },
                     ],
                     "changes_params": {
+                        "compare_by": ["content"],
                         "diff": True,
                         "stream_id": "x",
                     },
@@ -717,6 +718,7 @@ class TestAsyncBatch:
                         },
                     ],
                     "changes_params": {
+                        "compare_by": ["content"],
                         "diff": True,
                         "stream_id": "x",
                     },

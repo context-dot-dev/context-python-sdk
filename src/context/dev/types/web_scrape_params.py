@@ -130,6 +130,13 @@ class WebScrapeParams(TypedDict, total=False):
 class ChangesParams(TypedDict, total=False):
     """Options for the `changes` output. Requires `formats.changes: true`."""
 
+    compare_by: Annotated[List[Literal["content", "etag"]], PropertyInfo(alias="compareBy")]
+    """
+    Checks that decide `changes.data.status`: `content` compares the page content,
+    `etag` compares its `ETag` header. The page is `changed` when any listed check
+    changed. An `etag` check falls back to `content` when the page has no `ETag`.
+    """
+
     diff: bool
     """
     Also return the lines added and removed since your last scrape, as
