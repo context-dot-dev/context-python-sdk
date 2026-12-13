@@ -1185,8 +1185,9 @@ class WebResource(SyncAPIResource):
 
           freshness: Restrict results to content published within this window.
 
-          highlights_options: Return passages from each result page that are relevant to the query. Pages are
-              read with the `markdownOptions` settings.
+          highlights_options: Return passages from each result page relevant to the top-level `query`; this
+              object only configures the output. Pages are read with the `markdownOptions`
+              settings.
 
           include_domains: Only return results from these domains, such as `arxiv.org`.
 
@@ -2751,8 +2752,9 @@ class AsyncWebResource(AsyncAPIResource):
 
           freshness: Restrict results to content published within this window.
 
-          highlights_options: Return passages from each result page that are relevant to the query. Pages are
-              read with the `markdownOptions` settings.
+          highlights_options: Return passages from each result page relevant to the top-level `query`; this
+              object only configures the output. Pages are read with the `markdownOptions`
+              settings.
 
           include_domains: Only return results from these domains, such as `arxiv.org`.
 

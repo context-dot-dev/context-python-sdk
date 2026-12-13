@@ -282,9 +282,10 @@ class WebSearchParams(TypedDict, total=False):
     """Restrict results to content published within this window."""
 
     highlights_options: Annotated[Optional[HighlightsOptions], PropertyInfo(alias="highlightsOptions")]
-    """Return passages from each result page that are relevant to the query.
-
-    Pages are read with the `markdownOptions` settings.
+    """
+    Return passages from each result page relevant to the top-level `query`; this
+    object only configures the output. Pages are read with the `markdownOptions`
+    settings.
     """
 
     include_domains: Annotated[SequenceNotStr[str], PropertyInfo(alias="includeDomains")]
@@ -406,9 +407,8 @@ class WebSearchParams(TypedDict, total=False):
 
 
 class HighlightsOptions(TypedDict, total=False):
-    """Return passages from each result page that are relevant to the query.
-
-    Pages are read with the `markdownOptions` settings.
+    """
+    Return passages from each result page relevant to the top-level `query`; this object only configures the output. Pages are read with the `markdownOptions` settings.
     """
 
     enabled: bool
