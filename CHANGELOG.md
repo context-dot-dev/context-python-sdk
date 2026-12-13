@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.57.2](https://github.com/context-dot-dev/context-python-sdk/compare/v2.57.1...v2.57.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **news:** reject probable epoch-second date filters ([#3912](https://github.com/context-dot-dev/context-python-sdk/issues/3912)) ([c215edb](https://github.com/context-dot-dev/context-python-sdk/commit/c215edb5aa2dbba75f5f149215ada47717ee1320))
+
+
+### Documentation
+
+* **web-search:** clarify highlights use the search query ([#3925](https://github.com/context-dot-dev/context-python-sdk/issues/3925)) ([e1669de](https://github.com/context-dot-dev/context-python-sdk/commit/e1669de8faebadff32da962d70f4ce74bf754de5))
+
 ## [2.57.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.57.0...v2.57.1) (2026-12-12)
 
 
