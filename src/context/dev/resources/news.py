@@ -75,7 +75,8 @@ class NewsResource(SyncAPIResource):
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
 
           filter_by: Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-              `articleLanguage`, or `articleType`, optionally combined with `date`.
+              `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
+              milliseconds).
 
           limit: Maximum number of articles to return per page.
 
@@ -170,7 +171,8 @@ class AsyncNewsResource(AsyncAPIResource):
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
 
           filter_by: Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-              `articleLanguage`, or `articleType`, optionally combined with `date`.
+              `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
+              milliseconds).
 
           limit: Maximum number of articles to return per page.
 

@@ -38,7 +38,7 @@ class NewsSearchParams(TypedDict, total=False):
     """Filters for the results.
 
     Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
-    `articleType`, optionally combined with `date`.
+    `articleType`, optionally combined with `date` (epoch milliseconds).
     """
 
     limit: int
@@ -242,7 +242,7 @@ class FilterByDate(_FilterByDateReservedKeywords, total=False):
 class FilterBy(TypedDict, total=False):
     """Filters for the results.
 
-    Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date`.
+    Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date` (epoch milliseconds).
     """
 
     article_language: Annotated[
