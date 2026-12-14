@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.58.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.57.2...v2.58.0) (2026-12-14)
+
+
+### Features
+
+* **web-urls:** serve a site's URL list from a shared cache with maxAgeMs ([#3965](https://github.com/context-dot-dev/context-python-sdk/issues/3965)) ([e756136](https://github.com/context-dot-dev/context-python-sdk/commit/e756136b33521987cc51257ea0c1ec1dcaf630fa))
+
 ## [2.57.2](https://github.com/context-dot-dev/context-python-sdk/compare/v2.57.1...v2.57.2) (2026-12-13)
 
 
