@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict
+from typing import Dict, Optional
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
 from .._types import SequenceNotStr
@@ -22,10 +22,21 @@ class WebMapURLsParams(TypedDict, total=False):
     """Leave out URLs matching this regex, even when they match `urlRegex`."""
 
     headers: Dict[str, str]
-    """HTTP headers to send to the target site. Requests with headers skip the cache."""
+    """HTTP headers to send to the target site.
+
+    Headers that carry credentials, such as `Cookie` or `Authorization`, skip the
+    cache.
+    """
 
     include_subdomains: Annotated[bool, PropertyInfo(alias="includeSubdomains")]
     """Include URLs on subdomains."""
+
+    max_age_ms: Annotated[Optional[int], PropertyInfo(alias="maxAgeMs")]
+    """Maximum cache age in milliseconds.
+
+    Defaults to 2 days (172800000 ms). Maximum: 1 year (31536000000 ms). `0` fetches
+    fresh.
+    """
 
     max_links: Annotated[int, PropertyInfo(alias="maxLinks")]
     """Maximum number of URLs to return."""

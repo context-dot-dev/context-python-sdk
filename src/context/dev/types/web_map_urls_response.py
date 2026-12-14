@@ -5,7 +5,20 @@ from typing_extensions import Literal
 
 from .._models import BaseModel
 
-__all__ = ["WebMapURLsResponse", "URL", "KeyMetadata"]
+__all__ = ["WebMapURLsResponse", "CacheMetadata", "URL", "KeyMetadata"]
+
+
+class CacheMetadata(BaseModel):
+    """Cache status of this response."""
+
+    age_ms: int
+    """Age of the cached data, in milliseconds. `0` for `miss` and `zdr`."""
+
+    status: Literal["hit", "miss", "zdr"]
+    """
+    `hit` when served from cache, `miss` when fetched fresh, `zdr` when zero data
+    retention bypassed the cache.
+    """
 
 
 class URL(BaseModel):
@@ -36,6 +49,9 @@ class KeyMetadata(BaseModel):
 
 
 class WebMapURLsResponse(BaseModel):
+    cache_metadata: CacheMetadata
+    """Cache status of this response."""
+
     domain: str
     """Normalized domain that was mapped."""
 
