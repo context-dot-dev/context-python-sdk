@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.59.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.58.1...v2.59.0) (2026-12-15)
+
+
+### Features
+
+* **search:** add POST /search for web, news, scholar, people and companies ([#4024](https://github.com/context-dot-dev/context-python-sdk/issues/4024)) ([10fcedc](https://github.com/context-dot-dev/context-python-sdk/commit/10fcedcf595ff842c612074935dc792d1e8bf5f6))
+
 ## [2.58.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.58.0...v2.58.1) (2026-12-15)
 
 
