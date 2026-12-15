@@ -7,6 +7,7 @@ from .failure import Failure as Failure
 from .retry_config import RetryConfig as RetryConfig
 from .crawl_controls import CrawlControls as CrawlControls
 from .log_list_params import LogListParams as LogListParams
+from .search_response import SearchResponse as SearchResponse
 from .page_error_count import PageErrorCount as PageErrorCount
 from .webhook_delivery import WebhookDelivery as WebhookDelivery
 from .batch_list_params import BatchListParams as BatchListParams
@@ -24,6 +25,7 @@ from .parse_handle_params import ParseHandleParams as ParseHandleParams
 from .web_map_urls_params import WebMapURLsParams as WebMapURLsParams
 from .web_scrape_response import WebScrapeResponse as WebScrapeResponse
 from .web_search_response import WebSearchResponse as WebSearchResponse
+from .client_search_params import ClientSearchParams as ClientSearchParams
 from .monitor_run_response import MonitorRunResponse as MonitorRunResponse
 from .news_search_response import NewsSearchResponse as NewsSearchResponse
 from .person_enrich_params import PersonEnrichParams as PersonEnrichParams

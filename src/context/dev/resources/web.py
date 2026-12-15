@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import typing_extensions
 from typing import Dict, List, Union, Optional
 from typing_extensions import Literal
 
@@ -824,6 +825,7 @@ class WebResource(SyncAPIResource):
             cast_to=WebScreenshotResponse,
         )
 
+    @typing_extensions.deprecated("Use client.search() instead.")
     def search(
         self,
         *,
@@ -2397,6 +2399,7 @@ class AsyncWebResource(AsyncAPIResource):
             cast_to=WebScreenshotResponse,
         )
 
+    @typing_extensions.deprecated("Use client.search() instead.")
     async def search(
         self,
         *,
@@ -3208,8 +3211,10 @@ class WebResourceWithRawResponse:
         self.screenshot = to_raw_response_wrapper(
             web.screenshot,
         )
-        self.search = to_raw_response_wrapper(
-            web.search,
+        self.search = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                web.search,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.web_crawl_md = to_raw_response_wrapper(
             web.web_crawl_md,
@@ -3238,8 +3243,10 @@ class AsyncWebResourceWithRawResponse:
         self.screenshot = async_to_raw_response_wrapper(
             web.screenshot,
         )
-        self.search = async_to_raw_response_wrapper(
-            web.search,
+        self.search = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                web.search,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.web_crawl_md = async_to_raw_response_wrapper(
             web.web_crawl_md,
@@ -3268,8 +3275,10 @@ class WebResourceWithStreamingResponse:
         self.screenshot = to_streamed_response_wrapper(
             web.screenshot,
         )
-        self.search = to_streamed_response_wrapper(
-            web.search,
+        self.search = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                web.search,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.web_crawl_md = to_streamed_response_wrapper(
             web.web_crawl_md,
@@ -3298,8 +3307,10 @@ class AsyncWebResourceWithStreamingResponse:
         self.screenshot = async_to_streamed_response_wrapper(
             web.screenshot,
         )
-        self.search = async_to_streamed_response_wrapper(
-            web.search,
+        self.search = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                web.search,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.web_crawl_md = async_to_streamed_response_wrapper(
             web.web_crawl_md,

@@ -20,6 +20,8 @@ from context.dev.types import (
     WebExtractCompetitorsResponse,
 )
 
+# pyright: reportDeprecated=false
+
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
 
@@ -454,62 +456,67 @@ class TestWeb:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_method_search(self, client: ContextDev) -> None:
-        web = client.web.search(
-            query="Stripe API authentication",
-        )
+        with pytest.warns(DeprecationWarning):
+            web = client.web.search(
+                query="Stripe API authentication",
+            )
+
         assert_matches_type(WebSearchResponse, web, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_method_search_with_all_params(self, client: ContextDev) -> None:
-        web = client.web.search(
-            query="Stripe API authentication",
-            country="af",
-            description_max_characters=0,
-            exclude_domains=["xxx"],
-            freshness="last_24_hours",
-            highlights_options={
-                "enabled": True,
-                "max_characters": 100,
-            },
-            include_domains=["xxx"],
-            languages="all",
-            markdown_options={
-                "enabled": True,
-                "include_frames": "auto",
-                "include_images": True,
-                "include_links": True,
-                "max_age_ms": 0,
-                "pdf": {
-                    "end": 1,
-                    "should_parse": True,
-                    "start": 1,
+        with pytest.warns(DeprecationWarning):
+            web = client.web.search(
+                query="Stripe API authentication",
+                country="af",
+                description_max_characters=0,
+                exclude_domains=["xxx"],
+                freshness="last_24_hours",
+                highlights_options={
+                    "enabled": True,
+                    "max_characters": 100,
                 },
-                "shorten_base64_images": True,
-                "timeout_opts": {
-                    "milliseconds": 1,
+                include_domains=["xxx"],
+                languages="all",
+                markdown_options={
+                    "enabled": True,
+                    "include_frames": "auto",
+                    "include_images": True,
+                    "include_links": True,
+                    "max_age_ms": 0,
+                    "pdf": {
+                        "end": 1,
+                        "should_parse": True,
+                        "start": 1,
+                    },
+                    "shorten_base64_images": True,
+                    "timeout_opts": {
+                        "milliseconds": 1,
+                        "behavior": "fail",
+                    },
+                    "use_main_content_only": True,
+                    "wait_for_ms": 0,
+                },
+                num_results=10,
+                policies=["pol_3f9c2a7e5b8d4c1f9a6e0b2d7c4f8a1e"],
+                tags=["production", "team-alpha"],
+                timeout_opts={
+                    "milliseconds": 1000,
                     "behavior": "fail",
                 },
-                "use_main_content_only": True,
-                "wait_for_ms": 0,
-            },
-            num_results=10,
-            policies=["pol_3f9c2a7e5b8d4c1f9a6e0b2d7c4f8a1e"],
-            tags=["production", "team-alpha"],
-            timeout_opts={
-                "milliseconds": 1000,
-                "behavior": "fail",
-            },
-            zdr="enabled",
-        )
+                zdr="enabled",
+            )
+
         assert_matches_type(WebSearchResponse, web, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_search(self, client: ContextDev) -> None:
-        response = client.web.with_raw_response.search(
-            query="Stripe API authentication",
-        )
+        with pytest.warns(DeprecationWarning):
+            response = client.web.with_raw_response.search(
+                query="Stripe API authentication",
+            )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -519,14 +526,15 @@ class TestWeb:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_streaming_response_search(self, client: ContextDev) -> None:
-        with client.web.with_streaming_response.search(
-            query="Stripe API authentication",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        with pytest.warns(DeprecationWarning):
+            with client.web.with_streaming_response.search(
+                query="Stripe API authentication",
+            ) as response:
+                assert not response.is_closed
+                assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
-            web = response.parse()
-            assert_matches_type(WebSearchResponse, web, path=["response"])
+                web = response.parse()
+                assert_matches_type(WebSearchResponse, web, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -1043,62 +1051,67 @@ class TestAsyncWeb:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_method_search(self, async_client: AsyncContextDev) -> None:
-        web = await async_client.web.search(
-            query="Stripe API authentication",
-        )
+        with pytest.warns(DeprecationWarning):
+            web = await async_client.web.search(
+                query="Stripe API authentication",
+            )
+
         assert_matches_type(WebSearchResponse, web, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_method_search_with_all_params(self, async_client: AsyncContextDev) -> None:
-        web = await async_client.web.search(
-            query="Stripe API authentication",
-            country="af",
-            description_max_characters=0,
-            exclude_domains=["xxx"],
-            freshness="last_24_hours",
-            highlights_options={
-                "enabled": True,
-                "max_characters": 100,
-            },
-            include_domains=["xxx"],
-            languages="all",
-            markdown_options={
-                "enabled": True,
-                "include_frames": "auto",
-                "include_images": True,
-                "include_links": True,
-                "max_age_ms": 0,
-                "pdf": {
-                    "end": 1,
-                    "should_parse": True,
-                    "start": 1,
+        with pytest.warns(DeprecationWarning):
+            web = await async_client.web.search(
+                query="Stripe API authentication",
+                country="af",
+                description_max_characters=0,
+                exclude_domains=["xxx"],
+                freshness="last_24_hours",
+                highlights_options={
+                    "enabled": True,
+                    "max_characters": 100,
                 },
-                "shorten_base64_images": True,
-                "timeout_opts": {
-                    "milliseconds": 1,
+                include_domains=["xxx"],
+                languages="all",
+                markdown_options={
+                    "enabled": True,
+                    "include_frames": "auto",
+                    "include_images": True,
+                    "include_links": True,
+                    "max_age_ms": 0,
+                    "pdf": {
+                        "end": 1,
+                        "should_parse": True,
+                        "start": 1,
+                    },
+                    "shorten_base64_images": True,
+                    "timeout_opts": {
+                        "milliseconds": 1,
+                        "behavior": "fail",
+                    },
+                    "use_main_content_only": True,
+                    "wait_for_ms": 0,
+                },
+                num_results=10,
+                policies=["pol_3f9c2a7e5b8d4c1f9a6e0b2d7c4f8a1e"],
+                tags=["production", "team-alpha"],
+                timeout_opts={
+                    "milliseconds": 1000,
                     "behavior": "fail",
                 },
-                "use_main_content_only": True,
-                "wait_for_ms": 0,
-            },
-            num_results=10,
-            policies=["pol_3f9c2a7e5b8d4c1f9a6e0b2d7c4f8a1e"],
-            tags=["production", "team-alpha"],
-            timeout_opts={
-                "milliseconds": 1000,
-                "behavior": "fail",
-            },
-            zdr="enabled",
-        )
+                zdr="enabled",
+            )
+
         assert_matches_type(WebSearchResponse, web, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_search(self, async_client: AsyncContextDev) -> None:
-        response = await async_client.web.with_raw_response.search(
-            query="Stripe API authentication",
-        )
+        with pytest.warns(DeprecationWarning):
+            response = await async_client.web.with_raw_response.search(
+                query="Stripe API authentication",
+            )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -1108,14 +1121,15 @@ class TestAsyncWeb:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_streaming_response_search(self, async_client: AsyncContextDev) -> None:
-        async with async_client.web.with_streaming_response.search(
-            query="Stripe API authentication",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        with pytest.warns(DeprecationWarning):
+            async with async_client.web.with_streaming_response.search(
+                query="Stripe API authentication",
+            ) as response:
+                assert not response.is_closed
+                assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
-            web = await response.parse()
-            assert_matches_type(WebSearchResponse, web, path=["response"])
+                web = await response.parse()
+                assert_matches_type(WebSearchResponse, web, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

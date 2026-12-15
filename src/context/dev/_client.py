@@ -4,35 +4,51 @@ from __future__ import annotations
 
 import os
 from typing import TYPE_CHECKING, Any, Mapping
-from typing_extensions import Self, override
+from typing_extensions import Self, Literal, override
 
 import httpx
 
 from . import _exceptions
 from ._qs import Querystring
+from .types import client_search_params
 from ._types import (
+    Body,
     Omit,
+    Query,
+    Headers,
     Timeout,
     NotGiven,
     Transport,
     ProxiesTypes,
     RequestOptions,
+    SequenceNotStr,
+    omit,
     not_given,
 )
 from ._utils import (
     is_given,
     is_mapping_t,
+    maybe_transform,
     get_async_library,
+    async_maybe_transform,
 )
 from ._compat import cached_property
 from ._version import __version__
+from ._response import (
+    to_raw_response_wrapper,
+    to_streamed_response_wrapper,
+    async_to_raw_response_wrapper,
+    async_to_streamed_response_wrapper,
+)
 from ._streaming import Stream as Stream, AsyncStream as AsyncStream
 from ._exceptions import APIStatusError
 from ._base_client import (
     DEFAULT_MAX_RETRIES,
     SyncAPIClient,
     AsyncAPIClient,
+    make_request_options,
 )
+from .types.search_response import SearchResponse
 
 if TYPE_CHECKING:
     from .resources import (
@@ -320,6 +336,94 @@ class ContextDev(SyncAPIClient):
     # client.with_options(timeout=10).foo.create(...)
     with_options = copy
 
+    def search(
+        self,
+        *,
+        query: str,
+        cursor: str | Omit = omit,
+        index: client_search_params.Index | Omit = omit,
+        limit: int | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: client_search_params.TimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SearchResponse:
+        """One endpoint for the web, news, research papers, people, and companies.
+
+        Pick
+        where to search with `index.id`, add that index's filters, and get ranked links
+        back. Each result can include company, person, and paper records. A `self`
+        record describes the result. A `mention` describes a person, company, or paper
+        it references.
+
+        Each 10 results cost 1 credit on `web`, `news`, and `scholar`, 10 on `people`
+        (50 in `ultra` mode), and 2 on `companies` (10 in `ultra` mode). Highlights add
+        1 credit per 10 results.
+
+        Page with `cursor` and `next_cursor` on every index but `web`, which returns up
+        to 100 results in one page.
+
+        Basic `web` searches, up to 10 results without highlights, also work without an
+        API key, with rate limits. The other indexes and highlights need an API key.
+
+        Args:
+          query: What to search for, in plain language.
+
+          cursor: Send the previous page's `next_cursor` with the same `query`, `index`, and
+              `limit` to fetch the next page.
+
+          index: Where to search. `id` picks the index; the other fields are that index's
+              filters. Defaults to `{ "id": "web" }`.
+
+          limit: Results per page.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline. The request fails with 408 when it passes.
+
+          zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
+              your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self.post(
+            "/search",
+            body=maybe_transform(
+                {
+                    "query": query,
+                    "cursor": cursor,
+                    "index": index,
+                    "limit": limit,
+                    "policies": policies,
+                    "tags": tags,
+                    "timeout_opts": timeout_opts,
+                    "zdr": zdr,
+                },
+                client_search_params.ClientSearchParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=SearchResponse,
+        )
+
     @override
     def _make_status_error(
         self,
@@ -596,6 +700,94 @@ class AsyncContextDev(AsyncAPIClient):
     # client.with_options(timeout=10).foo.create(...)
     with_options = copy
 
+    async def search(
+        self,
+        *,
+        query: str,
+        cursor: str | Omit = omit,
+        index: client_search_params.Index | Omit = omit,
+        limit: int | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: client_search_params.TimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SearchResponse:
+        """One endpoint for the web, news, research papers, people, and companies.
+
+        Pick
+        where to search with `index.id`, add that index's filters, and get ranked links
+        back. Each result can include company, person, and paper records. A `self`
+        record describes the result. A `mention` describes a person, company, or paper
+        it references.
+
+        Each 10 results cost 1 credit on `web`, `news`, and `scholar`, 10 on `people`
+        (50 in `ultra` mode), and 2 on `companies` (10 in `ultra` mode). Highlights add
+        1 credit per 10 results.
+
+        Page with `cursor` and `next_cursor` on every index but `web`, which returns up
+        to 100 results in one page.
+
+        Basic `web` searches, up to 10 results without highlights, also work without an
+        API key, with rate limits. The other indexes and highlights need an API key.
+
+        Args:
+          query: What to search for, in plain language.
+
+          cursor: Send the previous page's `next_cursor` with the same `query`, `index`, and
+              `limit` to fetch the next page.
+
+          index: Where to search. `id` picks the index; the other fields are that index's
+              filters. Defaults to `{ "id": "web" }`.
+
+          limit: Results per page.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline. The request fails with 408 when it passes.
+
+          zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
+              your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self.post(
+            "/search",
+            body=await async_maybe_transform(
+                {
+                    "query": query,
+                    "cursor": cursor,
+                    "index": index,
+                    "limit": limit,
+                    "policies": policies,
+                    "tags": tags,
+                    "timeout_opts": timeout_opts,
+                    "zdr": zdr,
+                },
+                client_search_params.ClientSearchParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=SearchResponse,
+        )
+
     @override
     def _make_status_error(
         self,
@@ -635,6 +827,10 @@ class ContextDevWithRawResponse:
 
     def __init__(self, client: ContextDev) -> None:
         self._client = client
+
+        self.search = to_raw_response_wrapper(
+            client.search,
+        )
 
     @cached_property
     def parse(self) -> parse.ParseResourceWithRawResponse:
@@ -744,6 +940,10 @@ class AsyncContextDevWithRawResponse:
     def __init__(self, client: AsyncContextDev) -> None:
         self._client = client
 
+        self.search = async_to_raw_response_wrapper(
+            client.search,
+        )
+
     @cached_property
     def parse(self) -> parse.AsyncParseResourceWithRawResponse:
         """Convert uploaded files, such as PDFs and Office documents, into Markdown."""
@@ -852,6 +1052,10 @@ class ContextDevWithStreamedResponse:
     def __init__(self, client: ContextDev) -> None:
         self._client = client
 
+        self.search = to_streamed_response_wrapper(
+            client.search,
+        )
+
     @cached_property
     def parse(self) -> parse.ParseResourceWithStreamingResponse:
         """Convert uploaded files, such as PDFs and Office documents, into Markdown."""
@@ -959,6 +1163,10 @@ class AsyncContextDevWithStreamedResponse:
 
     def __init__(self, client: AsyncContextDev) -> None:
         self._client = client
+
+        self.search = async_to_streamed_response_wrapper(
+            client.search,
+        )
 
     @cached_property
     def parse(self) -> parse.AsyncParseResourceWithStreamingResponse:

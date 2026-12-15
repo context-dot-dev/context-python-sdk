@@ -1,3 +1,15 @@
+# ContextDev
+
+Types:
+
+```python
+from context.dev.types import SearchResponse
+```
+
+Methods:
+
+- <code title="post /search">client.<a href="./src/context/dev/_client.py">search</a>(\*\*<a href="src/context/dev/types/client_search_params.py">params</a>) -> <a href="./src/context/dev/types/search_response.py">SearchResponse</a></code>
+
 # Parse
 
 Types:
