@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.58.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.58.0...v2.58.1) (2026-12-15)
+
+
+### Refactors
+
+* **parse:** declare each parse format once and derive the extension, MIME and response-type tables from it ([#4007](https://github.com/context-dot-dev/context-python-sdk/issues/4007)) ([bad46a2](https://github.com/context-dot-dev/context-python-sdk/commit/bad46a24f33ff1e46fc52da26df98992d95343e6))
+
 ## [2.58.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.57.2...v2.58.0) (2026-12-14)
 
 
