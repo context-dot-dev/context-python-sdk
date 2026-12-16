@@ -20,6 +20,8 @@ pip install context.dev
 
 Set `CONTEXT_DEV_API_KEY` to your API key; the client reads it automatically.
 
+You can also try `client.web.search` and `client.web.scrape` without an API key by leaving `CONTEXT_DEV_API_KEY` unset or passing `api_key=""` (see [`examples/keyless_quickstart.py`](examples/keyless_quickstart.py)).
+
 ### Scrape markdown and HTML
 
 The full API of this library can be found in [api.md](api.md).
