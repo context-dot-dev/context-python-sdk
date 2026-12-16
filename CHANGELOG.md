@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.60.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.59.0...v2.60.0) (2026-12-16)
+
+
+### Features
+
+* **brand:** add POST /brand returning a brand with its styleguide ([#4038](https://github.com/context-dot-dev/context-python-sdk/issues/4038)) ([1bc42d2](https://github.com/context-dot-dev/context-python-sdk/commit/1bc42d266a56d3b0dbf70627b885f70a2f9a35a4))
+
 ## [2.59.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.58.1...v2.59.0) (2026-12-15)
 
 
