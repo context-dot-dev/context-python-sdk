@@ -201,6 +201,7 @@ class WebResource(SyncAPIResource):
             cast_to=WebExtractCompetitorsResponse,
         )
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     def extract_styleguide(
         self,
         *,
@@ -1775,6 +1776,7 @@ class AsyncWebResource(AsyncAPIResource):
             cast_to=WebExtractCompetitorsResponse,
         )
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     async def extract_styleguide(
         self,
         *,
@@ -3199,8 +3201,10 @@ class WebResourceWithRawResponse:
         self.extract_competitors = to_raw_response_wrapper(
             web.extract_competitors,
         )
-        self.extract_styleguide = to_raw_response_wrapper(
-            web.extract_styleguide,
+        self.extract_styleguide = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                web.extract_styleguide,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.map_urls = to_raw_response_wrapper(
             web.map_urls,
@@ -3231,8 +3235,10 @@ class AsyncWebResourceWithRawResponse:
         self.extract_competitors = async_to_raw_response_wrapper(
             web.extract_competitors,
         )
-        self.extract_styleguide = async_to_raw_response_wrapper(
-            web.extract_styleguide,
+        self.extract_styleguide = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                web.extract_styleguide,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.map_urls = async_to_raw_response_wrapper(
             web.map_urls,
@@ -3263,8 +3269,10 @@ class WebResourceWithStreamingResponse:
         self.extract_competitors = to_streamed_response_wrapper(
             web.extract_competitors,
         )
-        self.extract_styleguide = to_streamed_response_wrapper(
-            web.extract_styleguide,
+        self.extract_styleguide = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                web.extract_styleguide,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.map_urls = to_streamed_response_wrapper(
             web.map_urls,
@@ -3295,8 +3303,10 @@ class AsyncWebResourceWithStreamingResponse:
         self.extract_competitors = async_to_streamed_response_wrapper(
             web.extract_competitors,
         )
-        self.extract_styleguide = async_to_streamed_response_wrapper(
-            web.extract_styleguide,
+        self.extract_styleguide = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                web.extract_styleguide,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.map_urls = async_to_streamed_response_wrapper(
             web.map_urls,

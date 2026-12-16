@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from .intake import Intake as Intake
 from .failure import Failure as Failure
+from .logo_asset import LogoAsset as LogoAsset
 from .retry_config import RetryConfig as RetryConfig
 from .crawl_controls import CrawlControls as CrawlControls
 from .log_list_params import LogListParams as LogListParams
@@ -19,6 +20,7 @@ from .retry_config_param import RetryConfigParam as RetryConfigParam
 from .web_answers_params import WebAnswersParams as WebAnswersParams
 from .batch_list_response import BatchListResponse as BatchListResponse
 from .batch_submit_params import BatchSubmitParams as BatchSubmitParams
+from .brand_lookup_params import BrandLookupParams as BrandLookupParams
 from .brand_search_params import BrandSearchParams as BrandSearchParams
 from .monitor_list_params import MonitorListParams as MonitorListParams
 from .parse_handle_params import ParseHandleParams as ParseHandleParams
@@ -34,6 +36,7 @@ from .web_answers_response import WebAnswersResponse as WebAnswersResponse
 from .batch_cancel_response import BatchCancelResponse as BatchCancelResponse
 from .batch_delete_response import BatchDeleteResponse as BatchDeleteResponse
 from .batch_submit_response import BatchSubmitResponse as BatchSubmitResponse
+from .brand_lookup_response import BrandLookupResponse as BrandLookupResponse
 from .brand_retrieve_params import BrandRetrieveParams as BrandRetrieveParams
 from .brand_search_response import BrandSearchResponse as BrandSearchResponse
 from .log_retrieve_response import LogRetrieveResponse as LogRetrieveResponse

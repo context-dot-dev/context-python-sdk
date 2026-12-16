@@ -55,12 +55,18 @@ Methods:
 Types:
 
 ```python
-from context.dev.types import BrandRetrieveResponse, BrandSearchResponse
+from context.dev.types import (
+    LogoAsset,
+    BrandRetrieveResponse,
+    BrandLookupResponse,
+    BrandSearchResponse,
+)
 ```
 
 Methods:
 
 - <code title="post /brand/retrieve">client.brand.<a href="./src/context/dev/resources/brand.py">retrieve</a>(\*\*<a href="src/context/dev/types/brand_retrieve_params.py">params</a>) -> <a href="./src/context/dev/types/brand_retrieve_response.py">BrandRetrieveResponse</a></code>
+- <code title="post /brand">client.brand.<a href="./src/context/dev/resources/brand.py">lookup</a>(\*\*<a href="src/context/dev/types/brand_lookup_params.py">params</a>) -> <a href="./src/context/dev/types/brand_lookup_response.py">BrandLookupResponse</a></code>
 - <code title="get /brand/search">client.brand.<a href="./src/context/dev/resources/brand.py">search</a>(\*\*<a href="src/context/dev/types/brand_search_params.py">params</a>) -> <a href="./src/context/dev/types/brand_search_response.py">BrandSearchResponse</a></code>
 
 # Industry

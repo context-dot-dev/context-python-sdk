@@ -170,7 +170,7 @@ class ContextDev(SyncAPIClient):
     @cached_property
     def brand(self) -> BrandResource:
         """
-        Retrieve a brand's logos, colors, company details, and social links, or find brands by name or domain.
+        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
         """
         from .resources.brand import BrandResource
 
@@ -178,7 +178,7 @@ class ContextDev(SyncAPIClient):
 
     @cached_property
     def industry(self) -> IndustryResource:
-        """Extract structured data, competitors, styleguides, and fonts from any website."""
+        """Extract structured data, competitors, and fonts from any website."""
         from .resources.industry import IndustryResource
 
         return IndustryResource(self)
@@ -534,7 +534,7 @@ class AsyncContextDev(AsyncAPIClient):
     @cached_property
     def brand(self) -> AsyncBrandResource:
         """
-        Retrieve a brand's logos, colors, company details, and social links, or find brands by name or domain.
+        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
         """
         from .resources.brand import AsyncBrandResource
 
@@ -542,7 +542,7 @@ class AsyncContextDev(AsyncAPIClient):
 
     @cached_property
     def industry(self) -> AsyncIndustryResource:
-        """Extract structured data, competitors, styleguides, and fonts from any website."""
+        """Extract structured data, competitors, and fonts from any website."""
         from .resources.industry import AsyncIndustryResource
 
         return AsyncIndustryResource(self)
@@ -848,7 +848,7 @@ class ContextDevWithRawResponse:
     @cached_property
     def brand(self) -> brand.BrandResourceWithRawResponse:
         """
-        Retrieve a brand's logos, colors, company details, and social links, or find brands by name or domain.
+        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
         """
         from .resources.brand import BrandResourceWithRawResponse
 
@@ -856,7 +856,7 @@ class ContextDevWithRawResponse:
 
     @cached_property
     def industry(self) -> industry.IndustryResourceWithRawResponse:
-        """Extract structured data, competitors, styleguides, and fonts from any website."""
+        """Extract structured data, competitors, and fonts from any website."""
         from .resources.industry import IndustryResourceWithRawResponse
 
         return IndustryResourceWithRawResponse(self._client.industry)
@@ -960,7 +960,7 @@ class AsyncContextDevWithRawResponse:
     @cached_property
     def brand(self) -> brand.AsyncBrandResourceWithRawResponse:
         """
-        Retrieve a brand's logos, colors, company details, and social links, or find brands by name or domain.
+        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
         """
         from .resources.brand import AsyncBrandResourceWithRawResponse
 
@@ -968,7 +968,7 @@ class AsyncContextDevWithRawResponse:
 
     @cached_property
     def industry(self) -> industry.AsyncIndustryResourceWithRawResponse:
-        """Extract structured data, competitors, styleguides, and fonts from any website."""
+        """Extract structured data, competitors, and fonts from any website."""
         from .resources.industry import AsyncIndustryResourceWithRawResponse
 
         return AsyncIndustryResourceWithRawResponse(self._client.industry)
@@ -1072,7 +1072,7 @@ class ContextDevWithStreamedResponse:
     @cached_property
     def brand(self) -> brand.BrandResourceWithStreamingResponse:
         """
-        Retrieve a brand's logos, colors, company details, and social links, or find brands by name or domain.
+        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
         """
         from .resources.brand import BrandResourceWithStreamingResponse
 
@@ -1080,7 +1080,7 @@ class ContextDevWithStreamedResponse:
 
     @cached_property
     def industry(self) -> industry.IndustryResourceWithStreamingResponse:
-        """Extract structured data, competitors, styleguides, and fonts from any website."""
+        """Extract structured data, competitors, and fonts from any website."""
         from .resources.industry import IndustryResourceWithStreamingResponse
 
         return IndustryResourceWithStreamingResponse(self._client.industry)
@@ -1184,7 +1184,7 @@ class AsyncContextDevWithStreamedResponse:
     @cached_property
     def brand(self) -> brand.AsyncBrandResourceWithStreamingResponse:
         """
-        Retrieve a brand's logos, colors, company details, and social links, or find brands by name or domain.
+        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
         """
         from .resources.brand import AsyncBrandResourceWithStreamingResponse
 
@@ -1192,7 +1192,7 @@ class AsyncContextDevWithStreamedResponse:
 
     @cached_property
     def industry(self) -> industry.AsyncIndustryResourceWithStreamingResponse:
-        """Extract structured data, competitors, styleguides, and fonts from any website."""
+        """Extract structured data, competitors, and fonts from any website."""
         from .resources.industry import AsyncIndustryResourceWithStreamingResponse
 
         return AsyncIndustryResourceWithStreamingResponse(self._client.industry)

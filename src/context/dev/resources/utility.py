@@ -61,13 +61,14 @@ class UtilityResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UtilityPrefetchResponse:
         """
-        Start fetching a domain's brand or styleguide data in the background so a later
-        lookup returns faster. Accepts a domain or a work email.
+        Start fetching a domain's brand data in the background so a later lookup returns
+        faster. Accepts a domain or a work email.
 
         Args:
           identifier: Domain or work email to prefetch. Provide exactly one.
 
-          type: Data to prefetch.
+          type: Data to prefetch. `brand` prepares everything `POST /brand` returns;
+              `styleguide` prepares only the styleguide.
 
           policies: Access policy IDs to apply; each URL must pass all of them. Requires access
               policies enabled for your organization; otherwise returns
@@ -143,13 +144,14 @@ class AsyncUtilityResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UtilityPrefetchResponse:
         """
-        Start fetching a domain's brand or styleguide data in the background so a later
-        lookup returns faster. Accepts a domain or a work email.
+        Start fetching a domain's brand data in the background so a later lookup returns
+        faster. Accepts a domain or a work email.
 
         Args:
           identifier: Domain or work email to prefetch. Provide exactly one.
 
-          type: Data to prefetch.
+          type: Data to prefetch. `brand` prepares everything `POST /brand` returns;
+              `styleguide` prepares only the styleguide.
 
           policies: Access policy IDs to apply; each URL must pass all of them. Requires access
               policies enabled for your organization; otherwise returns

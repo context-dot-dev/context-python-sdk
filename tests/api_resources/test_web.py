@@ -138,31 +138,36 @@ class TestWeb:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_method_extract_styleguide(self, client: ContextDev) -> None:
-        web = client.web.extract_styleguide()
+        with pytest.warns(DeprecationWarning):
+            web = client.web.extract_styleguide()
+
         assert_matches_type(WebExtractStyleguideResponse, web, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_method_extract_styleguide_with_all_params(self, client: ContextDev) -> None:
-        web = client.web.extract_styleguide(
-            color_scheme="light",
-            direct_url="https://example.com",
-            domain="xxx",
-            max_age_ms=0,
-            policies=["string"],
-            tags=["production", "team-alpha"],
-            timeout_opts={
-                "milliseconds": 1,
-                "behavior": "fail",
-            },
-            zdr="enabled",
-        )
+        with pytest.warns(DeprecationWarning):
+            web = client.web.extract_styleguide(
+                color_scheme="light",
+                direct_url="https://example.com",
+                domain="xxx",
+                max_age_ms=0,
+                policies=["string"],
+                tags=["production", "team-alpha"],
+                timeout_opts={
+                    "milliseconds": 1,
+                    "behavior": "fail",
+                },
+                zdr="enabled",
+            )
+
         assert_matches_type(WebExtractStyleguideResponse, web, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_extract_styleguide(self, client: ContextDev) -> None:
-        response = client.web.with_raw_response.extract_styleguide()
+        with pytest.warns(DeprecationWarning):
+            response = client.web.with_raw_response.extract_styleguide()
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -172,12 +177,13 @@ class TestWeb:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_streaming_response_extract_styleguide(self, client: ContextDev) -> None:
-        with client.web.with_streaming_response.extract_styleguide() as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        with pytest.warns(DeprecationWarning):
+            with client.web.with_streaming_response.extract_styleguide() as response:
+                assert not response.is_closed
+                assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
-            web = response.parse()
-            assert_matches_type(WebExtractStyleguideResponse, web, path=["response"])
+                web = response.parse()
+                assert_matches_type(WebExtractStyleguideResponse, web, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -733,31 +739,36 @@ class TestAsyncWeb:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_method_extract_styleguide(self, async_client: AsyncContextDev) -> None:
-        web = await async_client.web.extract_styleguide()
+        with pytest.warns(DeprecationWarning):
+            web = await async_client.web.extract_styleguide()
+
         assert_matches_type(WebExtractStyleguideResponse, web, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_method_extract_styleguide_with_all_params(self, async_client: AsyncContextDev) -> None:
-        web = await async_client.web.extract_styleguide(
-            color_scheme="light",
-            direct_url="https://example.com",
-            domain="xxx",
-            max_age_ms=0,
-            policies=["string"],
-            tags=["production", "team-alpha"],
-            timeout_opts={
-                "milliseconds": 1,
-                "behavior": "fail",
-            },
-            zdr="enabled",
-        )
+        with pytest.warns(DeprecationWarning):
+            web = await async_client.web.extract_styleguide(
+                color_scheme="light",
+                direct_url="https://example.com",
+                domain="xxx",
+                max_age_ms=0,
+                policies=["string"],
+                tags=["production", "team-alpha"],
+                timeout_opts={
+                    "milliseconds": 1,
+                    "behavior": "fail",
+                },
+                zdr="enabled",
+            )
+
         assert_matches_type(WebExtractStyleguideResponse, web, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_extract_styleguide(self, async_client: AsyncContextDev) -> None:
-        response = await async_client.web.with_raw_response.extract_styleguide()
+        with pytest.warns(DeprecationWarning):
+            response = await async_client.web.with_raw_response.extract_styleguide()
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -767,12 +778,13 @@ class TestAsyncWeb:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_streaming_response_extract_styleguide(self, async_client: AsyncContextDev) -> None:
-        async with async_client.web.with_streaming_response.extract_styleguide() as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        with pytest.warns(DeprecationWarning):
+            async with async_client.web.with_streaming_response.extract_styleguide() as response:
+                assert not response.is_closed
+                assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
-            web = await response.parse()
-            assert_matches_type(WebExtractStyleguideResponse, web, path=["response"])
+                web = await response.parse()
+                assert_matches_type(WebExtractStyleguideResponse, web, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

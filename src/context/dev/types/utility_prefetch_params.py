@@ -22,7 +22,11 @@ class UtilityPrefetchParams(TypedDict, total=False):
     """Domain or work email to prefetch. Provide exactly one."""
 
     type: Required[Literal["brand", "styleguide"]]
-    """Data to prefetch."""
+    """Data to prefetch.
+
+    `brand` prepares everything `POST /brand` returns; `styleguide` prepares only
+    the styleguide.
+    """
 
     policies: SequenceNotStr[str]
     """Access policy IDs to apply; each URL must pass all of them.

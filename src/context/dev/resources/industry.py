@@ -26,7 +26,7 @@ __all__ = ["IndustryResource", "AsyncIndustryResource"]
 
 
 class IndustryResource(SyncAPIResource):
-    """Extract structured data, competitors, styleguides, and fonts from any website."""
+    """Extract structured data, competitors, and fonts from any website."""
 
     @cached_property
     def with_raw_response(self) -> IndustryResourceWithRawResponse:
@@ -188,7 +188,7 @@ class IndustryResource(SyncAPIResource):
 
 
 class AsyncIndustryResource(AsyncAPIResource):
-    """Extract structured data, competitors, styleguides, and fonts from any website."""
+    """Extract structured data, competitors, and fonts from any website."""
 
     @cached_property
     def with_raw_response(self) -> AsyncIndustryResourceWithRawResponse:

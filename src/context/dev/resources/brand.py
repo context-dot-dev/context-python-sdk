@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import typing_extensions
 from typing import List, Union, Optional
 from typing_extensions import Literal, overload
 
 import httpx
 
-from ..types import brand_search_params, brand_retrieve_params
+from ..types import brand_lookup_params, brand_search_params, brand_retrieve_params
 from .._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from .._utils import required_args, maybe_transform, async_maybe_transform
 from .._compat import cached_property
@@ -19,6 +20,7 @@ from .._response import (
     async_to_streamed_response_wrapper,
 )
 from .._base_client import make_request_options
+from ..types.brand_lookup_response import BrandLookupResponse
 from ..types.brand_search_response import BrandSearchResponse
 from ..types.brand_retrieve_response import BrandRetrieveResponse
 
@@ -27,7 +29,7 @@ __all__ = ["BrandResource", "AsyncBrandResource"]
 
 class BrandResource(SyncAPIResource):
     """
-    Retrieve a brand's logos, colors, company details, and social links, or find brands by name or domain.
+    Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
     """
 
     @cached_property
@@ -49,6 +51,7 @@ class BrandResource(SyncAPIResource):
         """
         return BrandResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     def retrieve(
         self,
@@ -235,6 +238,7 @@ class BrandResource(SyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     def retrieve(
         self,
@@ -665,6 +669,7 @@ class BrandResource(SyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     def retrieve(
         self,
@@ -852,6 +857,7 @@ class BrandResource(SyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     def retrieve(
         self,
@@ -1115,6 +1121,7 @@ class BrandResource(SyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     def retrieve(
         self,
@@ -1167,6 +1174,7 @@ class BrandResource(SyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     def retrieve(
         self,
@@ -1607,6 +1615,7 @@ class BrandResource(SyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @required_args(
         ["domain", "type"],
         ["name", "type"],
@@ -2128,6 +2137,2091 @@ class BrandResource(SyncAPIResource):
             cast_to=BrandRetrieveResponse,
         )
 
+    @overload
+    def lookup(
+        self,
+        *,
+        domain: str,
+        type: Literal["by_domain"],
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        max_age_ms: int | Omit = omit,
+        max_speed: bool | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByDomainRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          domain: Domain of the brand, such as `stripe.com`.
+
+          type: Set to `by_domain` to look up a brand by domain.
+
+          force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
+
+          max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
+              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
+              capped at 1 year.
+
+          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    def lookup(
+        self,
+        *,
+        name: str,
+        type: Literal["by_name"],
+        country: Literal[
+            "af",
+            "al",
+            "dz",
+            "as",
+            "ad",
+            "ao",
+            "ai",
+            "aq",
+            "ag",
+            "ar",
+            "am",
+            "aw",
+            "au",
+            "at",
+            "az",
+            "bs",
+            "bh",
+            "bd",
+            "bb",
+            "by",
+            "be",
+            "bz",
+            "bj",
+            "bm",
+            "bt",
+            "bo",
+            "ba",
+            "bw",
+            "bv",
+            "br",
+            "io",
+            "bn",
+            "bg",
+            "bf",
+            "bi",
+            "kh",
+            "cm",
+            "ca",
+            "cv",
+            "ky",
+            "cf",
+            "td",
+            "cl",
+            "cn",
+            "cx",
+            "cc",
+            "co",
+            "km",
+            "cg",
+            "cd",
+            "ck",
+            "cr",
+            "ci",
+            "hr",
+            "cu",
+            "cy",
+            "cz",
+            "dk",
+            "dj",
+            "dm",
+            "do",
+            "ec",
+            "eg",
+            "sv",
+            "gq",
+            "er",
+            "ee",
+            "et",
+            "fk",
+            "fo",
+            "fj",
+            "fi",
+            "fr",
+            "gf",
+            "pf",
+            "tf",
+            "ga",
+            "gm",
+            "ge",
+            "de",
+            "gh",
+            "gi",
+            "gr",
+            "gl",
+            "gd",
+            "gp",
+            "gu",
+            "gt",
+            "gn",
+            "gw",
+            "gy",
+            "ht",
+            "hm",
+            "va",
+            "hn",
+            "hk",
+            "hu",
+            "is",
+            "in",
+            "id",
+            "ir",
+            "iq",
+            "ie",
+            "il",
+            "it",
+            "jm",
+            "jp",
+            "jo",
+            "kz",
+            "ke",
+            "ki",
+            "kp",
+            "kr",
+            "kw",
+            "kg",
+            "la",
+            "lv",
+            "lb",
+            "ls",
+            "lr",
+            "ly",
+            "li",
+            "lt",
+            "lu",
+            "mo",
+            "mk",
+            "mg",
+            "mw",
+            "my",
+            "mv",
+            "ml",
+            "mt",
+            "mh",
+            "mq",
+            "mr",
+            "mu",
+            "yt",
+            "mx",
+            "fm",
+            "md",
+            "mc",
+            "mn",
+            "ms",
+            "ma",
+            "mz",
+            "mm",
+            "na",
+            "nr",
+            "np",
+            "nl",
+            "an",
+            "nc",
+            "nz",
+            "ni",
+            "ne",
+            "ng",
+            "nu",
+            "nf",
+            "mp",
+            "no",
+            "om",
+            "pk",
+            "pw",
+            "ps",
+            "pa",
+            "pg",
+            "py",
+            "pe",
+            "ph",
+            "pn",
+            "pl",
+            "pt",
+            "pr",
+            "qa",
+            "re",
+            "ro",
+            "ru",
+            "rw",
+            "sh",
+            "kn",
+            "lc",
+            "pm",
+            "vc",
+            "ws",
+            "sm",
+            "st",
+            "sa",
+            "sn",
+            "rs",
+            "sc",
+            "sl",
+            "sg",
+            "sk",
+            "si",
+            "sb",
+            "so",
+            "za",
+            "gs",
+            "es",
+            "lk",
+            "sd",
+            "sr",
+            "sj",
+            "sz",
+            "se",
+            "ch",
+            "sy",
+            "tw",
+            "tj",
+            "tz",
+            "th",
+            "tl",
+            "tg",
+            "tk",
+            "to",
+            "tt",
+            "tn",
+            "tr",
+            "tm",
+            "tc",
+            "tv",
+            "ug",
+            "ua",
+            "ae",
+            "gb",
+            "us",
+            "um",
+            "uy",
+            "uz",
+            "vu",
+            "ve",
+            "vn",
+            "vg",
+            "vi",
+            "wf",
+            "eh",
+            "ye",
+            "zm",
+            "zw",
+        ]
+        | Omit = omit,
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        max_age_ms: int | Omit = omit,
+        max_speed: bool | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByNameRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          name: Company name, such as `Apple Inc`.
+
+          type: Set to `by_name` to look up a brand by company name.
+
+          country: Lowercase ISO 3166-1 alpha-2 country code, such as `us`.
+
+          force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
+
+          max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
+              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
+              capped at 1 year.
+
+          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    def lookup(
+        self,
+        *,
+        email: str,
+        type: Literal["by_email"],
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        max_age_ms: int | Omit = omit,
+        max_speed: bool | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByEmailRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          email: Work email address, such as `jane@stripe.com`. The brand is looked up from its
+              domain.
+
+          type: Set to `by_email` to look up a brand from a work email address.
+
+          force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
+
+          max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
+              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
+              capped at 1 year.
+
+          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    def lookup(
+        self,
+        *,
+        ticker: str,
+        type: Literal["by_ticker"],
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        max_age_ms: int | Omit = omit,
+        max_speed: bool | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        ticker_exchange: Literal[
+            "AMEX",
+            "AMS",
+            "AQS",
+            "ASX",
+            "ATH",
+            "BER",
+            "BME",
+            "BRU",
+            "BSE",
+            "BUD",
+            "BUE",
+            "BVC",
+            "CBOE",
+            "CNQ",
+            "CPH",
+            "DFM",
+            "DOH",
+            "DUB",
+            "DUS",
+            "DXE",
+            "EGX",
+            "FSX",
+            "HAM",
+            "HEL",
+            "HKSE",
+            "HOSE",
+            "ICE",
+            "IOB",
+            "IST",
+            "JKT",
+            "JNB",
+            "JPX",
+            "KLS",
+            "KOE",
+            "KSC",
+            "KUW",
+            "LIS",
+            "LSE",
+            "MCX",
+            "MEX",
+            "MIL",
+            "MUN",
+            "NASDAQ",
+            "NEO",
+            "NSE",
+            "NYSE",
+            "NZE",
+            "OSL",
+            "OTC",
+            "PAR",
+            "PNK",
+            "PRA",
+            "RIS",
+            "SAO",
+            "SAU",
+            "SES",
+            "SET",
+            "SGO",
+            "SHH",
+            "SHZ",
+            "SIX",
+            "STO",
+            "STU",
+            "TAI",
+            "TAL",
+            "TLV",
+            "TSX",
+            "TSXV",
+            "TWO",
+            "VIE",
+            "WSE",
+            "XETRA",
+        ]
+        | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByTickerRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          ticker: Stock ticker symbol, such as `AAPL`.
+
+          type: Set to `by_ticker` to look up a brand by stock ticker.
+
+          force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
+
+          max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
+              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
+              capped at 1 year.
+
+          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          ticker_exchange: Stock exchange code, such as `NASDAQ` or `LSE`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    def lookup(
+        self,
+        *,
+        direct_url: str,
+        type: Literal["by_direct_url"],
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByDirectURLRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          direct_url: Full `http` or `https` URL of the page to read, such as
+              `https://stripe.com/enterprise`. Only this page is fetched.
+
+          type: Set to `by_direct_url` to extract brand data from a single page.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    def lookup(
+        self,
+        *,
+        transaction_info: str,
+        type: Literal["by_transaction"],
+        city: str | Omit = omit,
+        country: Literal[
+            "af",
+            "al",
+            "dz",
+            "as",
+            "ad",
+            "ao",
+            "ai",
+            "aq",
+            "ag",
+            "ar",
+            "am",
+            "aw",
+            "au",
+            "at",
+            "az",
+            "bs",
+            "bh",
+            "bd",
+            "bb",
+            "by",
+            "be",
+            "bz",
+            "bj",
+            "bm",
+            "bt",
+            "bo",
+            "ba",
+            "bw",
+            "bv",
+            "br",
+            "io",
+            "bn",
+            "bg",
+            "bf",
+            "bi",
+            "kh",
+            "cm",
+            "ca",
+            "cv",
+            "ky",
+            "cf",
+            "td",
+            "cl",
+            "cn",
+            "cx",
+            "cc",
+            "co",
+            "km",
+            "cg",
+            "cd",
+            "ck",
+            "cr",
+            "ci",
+            "hr",
+            "cu",
+            "cy",
+            "cz",
+            "dk",
+            "dj",
+            "dm",
+            "do",
+            "ec",
+            "eg",
+            "sv",
+            "gq",
+            "er",
+            "ee",
+            "et",
+            "fk",
+            "fo",
+            "fj",
+            "fi",
+            "fr",
+            "gf",
+            "pf",
+            "tf",
+            "ga",
+            "gm",
+            "ge",
+            "de",
+            "gh",
+            "gi",
+            "gr",
+            "gl",
+            "gd",
+            "gp",
+            "gu",
+            "gt",
+            "gn",
+            "gw",
+            "gy",
+            "ht",
+            "hm",
+            "va",
+            "hn",
+            "hk",
+            "hu",
+            "is",
+            "in",
+            "id",
+            "ir",
+            "iq",
+            "ie",
+            "il",
+            "it",
+            "jm",
+            "jp",
+            "jo",
+            "kz",
+            "ke",
+            "ki",
+            "kp",
+            "kr",
+            "kw",
+            "kg",
+            "la",
+            "lv",
+            "lb",
+            "ls",
+            "lr",
+            "ly",
+            "li",
+            "lt",
+            "lu",
+            "mo",
+            "mk",
+            "mg",
+            "mw",
+            "my",
+            "mv",
+            "ml",
+            "mt",
+            "mh",
+            "mq",
+            "mr",
+            "mu",
+            "yt",
+            "mx",
+            "fm",
+            "md",
+            "mc",
+            "mn",
+            "ms",
+            "ma",
+            "mz",
+            "mm",
+            "na",
+            "nr",
+            "np",
+            "nl",
+            "an",
+            "nc",
+            "nz",
+            "ni",
+            "ne",
+            "ng",
+            "nu",
+            "nf",
+            "mp",
+            "no",
+            "om",
+            "pk",
+            "pw",
+            "ps",
+            "pa",
+            "pg",
+            "py",
+            "pe",
+            "ph",
+            "pn",
+            "pl",
+            "pt",
+            "pr",
+            "qa",
+            "re",
+            "ro",
+            "ru",
+            "rw",
+            "sh",
+            "kn",
+            "lc",
+            "pm",
+            "vc",
+            "ws",
+            "sm",
+            "st",
+            "sa",
+            "sn",
+            "rs",
+            "sc",
+            "sl",
+            "sg",
+            "sk",
+            "si",
+            "sb",
+            "so",
+            "za",
+            "gs",
+            "es",
+            "lk",
+            "sd",
+            "sr",
+            "sj",
+            "sz",
+            "se",
+            "ch",
+            "sy",
+            "tw",
+            "tj",
+            "tz",
+            "th",
+            "tl",
+            "tg",
+            "tk",
+            "to",
+            "tt",
+            "tn",
+            "tr",
+            "tm",
+            "tc",
+            "tv",
+            "ug",
+            "ua",
+            "ae",
+            "gb",
+            "us",
+            "um",
+            "uy",
+            "uz",
+            "vu",
+            "ve",
+            "vn",
+            "vg",
+            "vi",
+            "wf",
+            "eh",
+            "ye",
+            "zm",
+            "zw",
+        ]
+        | Omit = omit,
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        high_confidence_only: bool | Omit = omit,
+        max_speed: bool | Omit = omit,
+        mcc: Union[str, float] | Omit = omit,
+        phone: Union[str, float] | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveFromTransactionRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          transaction_info: Transaction descriptor from a card or bank statement, such as `SQ *COFFEE SHOP`.
+
+          type: Set to `by_transaction` to identify the merchant behind a transaction
+              descriptor.
+
+          city: City where the transaction took place. Brands in this city are preferred.
+
+          country: Lowercase ISO 3166-1 alpha-2 country code, such as `us`.
+
+          force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
+
+          high_confidence_only: Run extra verification so the returned brand matches the transaction with high
+              confidence.
+
+          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+
+          mcc: Merchant Category Code (MCC) from the transaction. Helps identify the type of
+              business.
+
+          phone: Merchant phone number from the transaction. Helps confirm the match.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @required_args(
+        ["domain", "type"],
+        ["name", "type"],
+        ["email", "type"],
+        ["ticker", "type"],
+        ["direct_url", "type"],
+        ["transaction_info", "type"],
+    )
+    def lookup(
+        self,
+        *,
+        domain: str | Omit = omit,
+        type: Literal["by_domain"]
+        | Literal["by_name"]
+        | Literal["by_email"]
+        | Literal["by_ticker"]
+        | Literal["by_direct_url"]
+        | Literal["by_transaction"],
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        max_age_ms: int | Omit = omit,
+        max_speed: bool | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByDomainRequestTimeoutOpts
+        | brand_lookup_params.BrandRetrieveByNameRequestTimeoutOpts
+        | brand_lookup_params.BrandRetrieveByEmailRequestTimeoutOpts
+        | brand_lookup_params.BrandRetrieveByTickerRequestTimeoutOpts
+        | brand_lookup_params.BrandRetrieveByDirectURLRequestTimeoutOpts
+        | brand_lookup_params.BrandRetrieveFromTransactionRequestTimeoutOpts
+        | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        name: str | Omit = omit,
+        country: Literal[
+            "af",
+            "al",
+            "dz",
+            "as",
+            "ad",
+            "ao",
+            "ai",
+            "aq",
+            "ag",
+            "ar",
+            "am",
+            "aw",
+            "au",
+            "at",
+            "az",
+            "bs",
+            "bh",
+            "bd",
+            "bb",
+            "by",
+            "be",
+            "bz",
+            "bj",
+            "bm",
+            "bt",
+            "bo",
+            "ba",
+            "bw",
+            "bv",
+            "br",
+            "io",
+            "bn",
+            "bg",
+            "bf",
+            "bi",
+            "kh",
+            "cm",
+            "ca",
+            "cv",
+            "ky",
+            "cf",
+            "td",
+            "cl",
+            "cn",
+            "cx",
+            "cc",
+            "co",
+            "km",
+            "cg",
+            "cd",
+            "ck",
+            "cr",
+            "ci",
+            "hr",
+            "cu",
+            "cy",
+            "cz",
+            "dk",
+            "dj",
+            "dm",
+            "do",
+            "ec",
+            "eg",
+            "sv",
+            "gq",
+            "er",
+            "ee",
+            "et",
+            "fk",
+            "fo",
+            "fj",
+            "fi",
+            "fr",
+            "gf",
+            "pf",
+            "tf",
+            "ga",
+            "gm",
+            "ge",
+            "de",
+            "gh",
+            "gi",
+            "gr",
+            "gl",
+            "gd",
+            "gp",
+            "gu",
+            "gt",
+            "gn",
+            "gw",
+            "gy",
+            "ht",
+            "hm",
+            "va",
+            "hn",
+            "hk",
+            "hu",
+            "is",
+            "in",
+            "id",
+            "ir",
+            "iq",
+            "ie",
+            "il",
+            "it",
+            "jm",
+            "jp",
+            "jo",
+            "kz",
+            "ke",
+            "ki",
+            "kp",
+            "kr",
+            "kw",
+            "kg",
+            "la",
+            "lv",
+            "lb",
+            "ls",
+            "lr",
+            "ly",
+            "li",
+            "lt",
+            "lu",
+            "mo",
+            "mk",
+            "mg",
+            "mw",
+            "my",
+            "mv",
+            "ml",
+            "mt",
+            "mh",
+            "mq",
+            "mr",
+            "mu",
+            "yt",
+            "mx",
+            "fm",
+            "md",
+            "mc",
+            "mn",
+            "ms",
+            "ma",
+            "mz",
+            "mm",
+            "na",
+            "nr",
+            "np",
+            "nl",
+            "an",
+            "nc",
+            "nz",
+            "ni",
+            "ne",
+            "ng",
+            "nu",
+            "nf",
+            "mp",
+            "no",
+            "om",
+            "pk",
+            "pw",
+            "ps",
+            "pa",
+            "pg",
+            "py",
+            "pe",
+            "ph",
+            "pn",
+            "pl",
+            "pt",
+            "pr",
+            "qa",
+            "re",
+            "ro",
+            "ru",
+            "rw",
+            "sh",
+            "kn",
+            "lc",
+            "pm",
+            "vc",
+            "ws",
+            "sm",
+            "st",
+            "sa",
+            "sn",
+            "rs",
+            "sc",
+            "sl",
+            "sg",
+            "sk",
+            "si",
+            "sb",
+            "so",
+            "za",
+            "gs",
+            "es",
+            "lk",
+            "sd",
+            "sr",
+            "sj",
+            "sz",
+            "se",
+            "ch",
+            "sy",
+            "tw",
+            "tj",
+            "tz",
+            "th",
+            "tl",
+            "tg",
+            "tk",
+            "to",
+            "tt",
+            "tn",
+            "tr",
+            "tm",
+            "tc",
+            "tv",
+            "ug",
+            "ua",
+            "ae",
+            "gb",
+            "us",
+            "um",
+            "uy",
+            "uz",
+            "vu",
+            "ve",
+            "vn",
+            "vg",
+            "vi",
+            "wf",
+            "eh",
+            "ye",
+            "zm",
+            "zw",
+        ]
+        | Omit = omit,
+        email: str | Omit = omit,
+        ticker: str | Omit = omit,
+        ticker_exchange: Literal[
+            "AMEX",
+            "AMS",
+            "AQS",
+            "ASX",
+            "ATH",
+            "BER",
+            "BME",
+            "BRU",
+            "BSE",
+            "BUD",
+            "BUE",
+            "BVC",
+            "CBOE",
+            "CNQ",
+            "CPH",
+            "DFM",
+            "DOH",
+            "DUB",
+            "DUS",
+            "DXE",
+            "EGX",
+            "FSX",
+            "HAM",
+            "HEL",
+            "HKSE",
+            "HOSE",
+            "ICE",
+            "IOB",
+            "IST",
+            "JKT",
+            "JNB",
+            "JPX",
+            "KLS",
+            "KOE",
+            "KSC",
+            "KUW",
+            "LIS",
+            "LSE",
+            "MCX",
+            "MEX",
+            "MIL",
+            "MUN",
+            "NASDAQ",
+            "NEO",
+            "NSE",
+            "NYSE",
+            "NZE",
+            "OSL",
+            "OTC",
+            "PAR",
+            "PNK",
+            "PRA",
+            "RIS",
+            "SAO",
+            "SAU",
+            "SES",
+            "SET",
+            "SGO",
+            "SHH",
+            "SHZ",
+            "SIX",
+            "STO",
+            "STU",
+            "TAI",
+            "TAL",
+            "TLV",
+            "TSX",
+            "TSXV",
+            "TWO",
+            "VIE",
+            "WSE",
+            "XETRA",
+        ]
+        | Omit = omit,
+        direct_url: str | Omit = omit,
+        transaction_info: str | Omit = omit,
+        city: str | Omit = omit,
+        high_confidence_only: bool | Omit = omit,
+        mcc: Union[str, float] | Omit = omit,
+        phone: Union[str, float] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        return self._post(
+            "/brand",
+            body=maybe_transform(
+                {
+                    "domain": domain,
+                    "type": type,
+                    "force_language": force_language,
+                    "max_age_ms": max_age_ms,
+                    "max_speed": max_speed,
+                    "policies": policies,
+                    "tags": tags,
+                    "timeout_opts": timeout_opts,
+                    "zdr": zdr,
+                    "name": name,
+                    "country": country,
+                    "email": email,
+                    "ticker": ticker,
+                    "ticker_exchange": ticker_exchange,
+                    "direct_url": direct_url,
+                    "transaction_info": transaction_info,
+                    "city": city,
+                    "high_confidence_only": high_confidence_only,
+                    "mcc": mcc,
+                    "phone": phone,
+                },
+                brand_lookup_params.BrandLookupParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=BrandLookupResponse,
+        )
+
     def search(
         self,
         *,
@@ -2521,8 +4615,8 @@ class BrandResource(SyncAPIResource):
         """
         Autocomplete brand names and domains as a user types, with up to 10 brands
         ranked by popularity and a ready-to-use logo URL for each. Filter by country and
-        primary language. Pass a returned `domain` to `POST /brand/retrieve` for the
-        full brand profile.
+        primary language. Pass a returned `domain` to `POST /brand` for the full brand
+        profile.
 
         Args:
           query: Search term, matched against the fields in `queryBy`, such as `nike`,
@@ -2578,7 +4672,7 @@ class BrandResource(SyncAPIResource):
 
 class AsyncBrandResource(AsyncAPIResource):
     """
-    Retrieve a brand's logos, colors, company details, and social links, or find brands by name or domain.
+    Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
     """
 
     @cached_property
@@ -2600,6 +4694,7 @@ class AsyncBrandResource(AsyncAPIResource):
         """
         return AsyncBrandResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     async def retrieve(
         self,
@@ -2786,6 +4881,7 @@ class AsyncBrandResource(AsyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     async def retrieve(
         self,
@@ -3216,6 +5312,7 @@ class AsyncBrandResource(AsyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     async def retrieve(
         self,
@@ -3403,6 +5500,7 @@ class AsyncBrandResource(AsyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     async def retrieve(
         self,
@@ -3666,6 +5764,7 @@ class AsyncBrandResource(AsyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     async def retrieve(
         self,
@@ -3718,6 +5817,7 @@ class AsyncBrandResource(AsyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @overload
     async def retrieve(
         self,
@@ -4158,6 +6258,7 @@ class AsyncBrandResource(AsyncAPIResource):
         """
         ...
 
+    @typing_extensions.deprecated("Use client.brand.lookup() instead.")
     @required_args(
         ["domain", "type"],
         ["name", "type"],
@@ -4679,6 +6780,2091 @@ class AsyncBrandResource(AsyncAPIResource):
             cast_to=BrandRetrieveResponse,
         )
 
+    @overload
+    async def lookup(
+        self,
+        *,
+        domain: str,
+        type: Literal["by_domain"],
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        max_age_ms: int | Omit = omit,
+        max_speed: bool | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByDomainRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          domain: Domain of the brand, such as `stripe.com`.
+
+          type: Set to `by_domain` to look up a brand by domain.
+
+          force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
+
+          max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
+              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
+              capped at 1 year.
+
+          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    async def lookup(
+        self,
+        *,
+        name: str,
+        type: Literal["by_name"],
+        country: Literal[
+            "af",
+            "al",
+            "dz",
+            "as",
+            "ad",
+            "ao",
+            "ai",
+            "aq",
+            "ag",
+            "ar",
+            "am",
+            "aw",
+            "au",
+            "at",
+            "az",
+            "bs",
+            "bh",
+            "bd",
+            "bb",
+            "by",
+            "be",
+            "bz",
+            "bj",
+            "bm",
+            "bt",
+            "bo",
+            "ba",
+            "bw",
+            "bv",
+            "br",
+            "io",
+            "bn",
+            "bg",
+            "bf",
+            "bi",
+            "kh",
+            "cm",
+            "ca",
+            "cv",
+            "ky",
+            "cf",
+            "td",
+            "cl",
+            "cn",
+            "cx",
+            "cc",
+            "co",
+            "km",
+            "cg",
+            "cd",
+            "ck",
+            "cr",
+            "ci",
+            "hr",
+            "cu",
+            "cy",
+            "cz",
+            "dk",
+            "dj",
+            "dm",
+            "do",
+            "ec",
+            "eg",
+            "sv",
+            "gq",
+            "er",
+            "ee",
+            "et",
+            "fk",
+            "fo",
+            "fj",
+            "fi",
+            "fr",
+            "gf",
+            "pf",
+            "tf",
+            "ga",
+            "gm",
+            "ge",
+            "de",
+            "gh",
+            "gi",
+            "gr",
+            "gl",
+            "gd",
+            "gp",
+            "gu",
+            "gt",
+            "gn",
+            "gw",
+            "gy",
+            "ht",
+            "hm",
+            "va",
+            "hn",
+            "hk",
+            "hu",
+            "is",
+            "in",
+            "id",
+            "ir",
+            "iq",
+            "ie",
+            "il",
+            "it",
+            "jm",
+            "jp",
+            "jo",
+            "kz",
+            "ke",
+            "ki",
+            "kp",
+            "kr",
+            "kw",
+            "kg",
+            "la",
+            "lv",
+            "lb",
+            "ls",
+            "lr",
+            "ly",
+            "li",
+            "lt",
+            "lu",
+            "mo",
+            "mk",
+            "mg",
+            "mw",
+            "my",
+            "mv",
+            "ml",
+            "mt",
+            "mh",
+            "mq",
+            "mr",
+            "mu",
+            "yt",
+            "mx",
+            "fm",
+            "md",
+            "mc",
+            "mn",
+            "ms",
+            "ma",
+            "mz",
+            "mm",
+            "na",
+            "nr",
+            "np",
+            "nl",
+            "an",
+            "nc",
+            "nz",
+            "ni",
+            "ne",
+            "ng",
+            "nu",
+            "nf",
+            "mp",
+            "no",
+            "om",
+            "pk",
+            "pw",
+            "ps",
+            "pa",
+            "pg",
+            "py",
+            "pe",
+            "ph",
+            "pn",
+            "pl",
+            "pt",
+            "pr",
+            "qa",
+            "re",
+            "ro",
+            "ru",
+            "rw",
+            "sh",
+            "kn",
+            "lc",
+            "pm",
+            "vc",
+            "ws",
+            "sm",
+            "st",
+            "sa",
+            "sn",
+            "rs",
+            "sc",
+            "sl",
+            "sg",
+            "sk",
+            "si",
+            "sb",
+            "so",
+            "za",
+            "gs",
+            "es",
+            "lk",
+            "sd",
+            "sr",
+            "sj",
+            "sz",
+            "se",
+            "ch",
+            "sy",
+            "tw",
+            "tj",
+            "tz",
+            "th",
+            "tl",
+            "tg",
+            "tk",
+            "to",
+            "tt",
+            "tn",
+            "tr",
+            "tm",
+            "tc",
+            "tv",
+            "ug",
+            "ua",
+            "ae",
+            "gb",
+            "us",
+            "um",
+            "uy",
+            "uz",
+            "vu",
+            "ve",
+            "vn",
+            "vg",
+            "vi",
+            "wf",
+            "eh",
+            "ye",
+            "zm",
+            "zw",
+        ]
+        | Omit = omit,
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        max_age_ms: int | Omit = omit,
+        max_speed: bool | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByNameRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          name: Company name, such as `Apple Inc`.
+
+          type: Set to `by_name` to look up a brand by company name.
+
+          country: Lowercase ISO 3166-1 alpha-2 country code, such as `us`.
+
+          force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
+
+          max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
+              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
+              capped at 1 year.
+
+          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    async def lookup(
+        self,
+        *,
+        email: str,
+        type: Literal["by_email"],
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        max_age_ms: int | Omit = omit,
+        max_speed: bool | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByEmailRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          email: Work email address, such as `jane@stripe.com`. The brand is looked up from its
+              domain.
+
+          type: Set to `by_email` to look up a brand from a work email address.
+
+          force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
+
+          max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
+              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
+              capped at 1 year.
+
+          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    async def lookup(
+        self,
+        *,
+        ticker: str,
+        type: Literal["by_ticker"],
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        max_age_ms: int | Omit = omit,
+        max_speed: bool | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        ticker_exchange: Literal[
+            "AMEX",
+            "AMS",
+            "AQS",
+            "ASX",
+            "ATH",
+            "BER",
+            "BME",
+            "BRU",
+            "BSE",
+            "BUD",
+            "BUE",
+            "BVC",
+            "CBOE",
+            "CNQ",
+            "CPH",
+            "DFM",
+            "DOH",
+            "DUB",
+            "DUS",
+            "DXE",
+            "EGX",
+            "FSX",
+            "HAM",
+            "HEL",
+            "HKSE",
+            "HOSE",
+            "ICE",
+            "IOB",
+            "IST",
+            "JKT",
+            "JNB",
+            "JPX",
+            "KLS",
+            "KOE",
+            "KSC",
+            "KUW",
+            "LIS",
+            "LSE",
+            "MCX",
+            "MEX",
+            "MIL",
+            "MUN",
+            "NASDAQ",
+            "NEO",
+            "NSE",
+            "NYSE",
+            "NZE",
+            "OSL",
+            "OTC",
+            "PAR",
+            "PNK",
+            "PRA",
+            "RIS",
+            "SAO",
+            "SAU",
+            "SES",
+            "SET",
+            "SGO",
+            "SHH",
+            "SHZ",
+            "SIX",
+            "STO",
+            "STU",
+            "TAI",
+            "TAL",
+            "TLV",
+            "TSX",
+            "TSXV",
+            "TWO",
+            "VIE",
+            "WSE",
+            "XETRA",
+        ]
+        | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByTickerRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          ticker: Stock ticker symbol, such as `AAPL`.
+
+          type: Set to `by_ticker` to look up a brand by stock ticker.
+
+          force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
+
+          max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
+              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
+              capped at 1 year.
+
+          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          ticker_exchange: Stock exchange code, such as `NASDAQ` or `LSE`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    async def lookup(
+        self,
+        *,
+        direct_url: str,
+        type: Literal["by_direct_url"],
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByDirectURLRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          direct_url: Full `http` or `https` URL of the page to read, such as
+              `https://stripe.com/enterprise`. Only this page is fetched.
+
+          type: Set to `by_direct_url` to extract brand data from a single page.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    async def lookup(
+        self,
+        *,
+        transaction_info: str,
+        type: Literal["by_transaction"],
+        city: str | Omit = omit,
+        country: Literal[
+            "af",
+            "al",
+            "dz",
+            "as",
+            "ad",
+            "ao",
+            "ai",
+            "aq",
+            "ag",
+            "ar",
+            "am",
+            "aw",
+            "au",
+            "at",
+            "az",
+            "bs",
+            "bh",
+            "bd",
+            "bb",
+            "by",
+            "be",
+            "bz",
+            "bj",
+            "bm",
+            "bt",
+            "bo",
+            "ba",
+            "bw",
+            "bv",
+            "br",
+            "io",
+            "bn",
+            "bg",
+            "bf",
+            "bi",
+            "kh",
+            "cm",
+            "ca",
+            "cv",
+            "ky",
+            "cf",
+            "td",
+            "cl",
+            "cn",
+            "cx",
+            "cc",
+            "co",
+            "km",
+            "cg",
+            "cd",
+            "ck",
+            "cr",
+            "ci",
+            "hr",
+            "cu",
+            "cy",
+            "cz",
+            "dk",
+            "dj",
+            "dm",
+            "do",
+            "ec",
+            "eg",
+            "sv",
+            "gq",
+            "er",
+            "ee",
+            "et",
+            "fk",
+            "fo",
+            "fj",
+            "fi",
+            "fr",
+            "gf",
+            "pf",
+            "tf",
+            "ga",
+            "gm",
+            "ge",
+            "de",
+            "gh",
+            "gi",
+            "gr",
+            "gl",
+            "gd",
+            "gp",
+            "gu",
+            "gt",
+            "gn",
+            "gw",
+            "gy",
+            "ht",
+            "hm",
+            "va",
+            "hn",
+            "hk",
+            "hu",
+            "is",
+            "in",
+            "id",
+            "ir",
+            "iq",
+            "ie",
+            "il",
+            "it",
+            "jm",
+            "jp",
+            "jo",
+            "kz",
+            "ke",
+            "ki",
+            "kp",
+            "kr",
+            "kw",
+            "kg",
+            "la",
+            "lv",
+            "lb",
+            "ls",
+            "lr",
+            "ly",
+            "li",
+            "lt",
+            "lu",
+            "mo",
+            "mk",
+            "mg",
+            "mw",
+            "my",
+            "mv",
+            "ml",
+            "mt",
+            "mh",
+            "mq",
+            "mr",
+            "mu",
+            "yt",
+            "mx",
+            "fm",
+            "md",
+            "mc",
+            "mn",
+            "ms",
+            "ma",
+            "mz",
+            "mm",
+            "na",
+            "nr",
+            "np",
+            "nl",
+            "an",
+            "nc",
+            "nz",
+            "ni",
+            "ne",
+            "ng",
+            "nu",
+            "nf",
+            "mp",
+            "no",
+            "om",
+            "pk",
+            "pw",
+            "ps",
+            "pa",
+            "pg",
+            "py",
+            "pe",
+            "ph",
+            "pn",
+            "pl",
+            "pt",
+            "pr",
+            "qa",
+            "re",
+            "ro",
+            "ru",
+            "rw",
+            "sh",
+            "kn",
+            "lc",
+            "pm",
+            "vc",
+            "ws",
+            "sm",
+            "st",
+            "sa",
+            "sn",
+            "rs",
+            "sc",
+            "sl",
+            "sg",
+            "sk",
+            "si",
+            "sb",
+            "so",
+            "za",
+            "gs",
+            "es",
+            "lk",
+            "sd",
+            "sr",
+            "sj",
+            "sz",
+            "se",
+            "ch",
+            "sy",
+            "tw",
+            "tj",
+            "tz",
+            "th",
+            "tl",
+            "tg",
+            "tk",
+            "to",
+            "tt",
+            "tn",
+            "tr",
+            "tm",
+            "tc",
+            "tv",
+            "ug",
+            "ua",
+            "ae",
+            "gb",
+            "us",
+            "um",
+            "uy",
+            "uz",
+            "vu",
+            "ve",
+            "vn",
+            "vg",
+            "vi",
+            "wf",
+            "eh",
+            "ye",
+            "zm",
+            "zw",
+        ]
+        | Omit = omit,
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        high_confidence_only: bool | Omit = omit,
+        max_speed: bool | Omit = omit,
+        mcc: Union[str, float] | Omit = omit,
+        phone: Union[str, float] | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveFromTransactionRequestTimeoutOpts | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        """
+        Look up a brand by domain, company name, work email, stock ticker, page URL, or
+        card transaction descriptor. Returns logos, colors, fonts, backdrops,
+        description, industries, address, stock listing, and social links, plus the
+        website's styleguide: typography, spacing, shadows, and button and card styles.
+        A `by_direct_url` lookup reads only that page.
+
+        Args:
+          transaction_info: Transaction descriptor from a card or bank statement, such as `SQ *COFFEE SHOP`.
+
+          type: Set to `by_transaction` to identify the merchant behind a transaction
+              descriptor.
+
+          city: City where the transaction took place. Brands in this city are preferred.
+
+          country: Lowercase ISO 3166-1 alpha-2 country code, such as `us`.
+
+          force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
+
+          high_confidence_only: Run extra verification so the returned brand matches the transaction with high
+              confidence.
+
+          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+
+          mcc: Merchant Category Code (MCC) from the transaction. Helps identify the type of
+              business.
+
+          phone: Merchant phone number from the transaction. Helps confirm the match.
+
+          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
+              policies enabled for your organization; otherwise returns
+              `ACCESS_POLICIES_NOT_ENABLED`.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          timeout_opts: Request deadline and what to return when it passes.
+
+          zdr: `enabled` turns off request logs and traces and keeps request and response
+              content out of usage logs. Brand data and hosted assets may still be stored.
+              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @required_args(
+        ["domain", "type"],
+        ["name", "type"],
+        ["email", "type"],
+        ["ticker", "type"],
+        ["direct_url", "type"],
+        ["transaction_info", "type"],
+    )
+    async def lookup(
+        self,
+        *,
+        domain: str | Omit = omit,
+        type: Literal["by_domain"]
+        | Literal["by_name"]
+        | Literal["by_email"]
+        | Literal["by_ticker"]
+        | Literal["by_direct_url"]
+        | Literal["by_transaction"],
+        force_language: Optional[
+            Literal[
+                "afrikaans",
+                "albanian",
+                "amharic",
+                "arabic",
+                "armenian",
+                "assamese",
+                "aymara",
+                "azeri",
+                "basque",
+                "belarusian",
+                "bengali",
+                "bosnian",
+                "bulgarian",
+                "burmese",
+                "cantonese",
+                "catalan",
+                "cebuano",
+                "chinese",
+                "corsican",
+                "croatian",
+                "czech",
+                "danish",
+                "dutch",
+                "english",
+                "esperanto",
+                "estonian",
+                "farsi",
+                "fijian",
+                "finnish",
+                "french",
+                "galician",
+                "georgian",
+                "german",
+                "greek",
+                "guarani",
+                "gujarati",
+                "haitian-creole",
+                "hausa",
+                "hawaiian",
+                "hebrew",
+                "hindi",
+                "hmong",
+                "hungarian",
+                "icelandic",
+                "igbo",
+                "indonesian",
+                "irish",
+                "italian",
+                "japanese",
+                "javanese",
+                "kannada",
+                "kazakh",
+                "khmer",
+                "kinyarwanda",
+                "korean",
+                "kurdish",
+                "kyrgyz",
+                "lao",
+                "latin",
+                "latvian",
+                "lingala",
+                "lithuanian",
+                "luxembourgish",
+                "macedonian",
+                "malagasy",
+                "malay",
+                "malayalam",
+                "maltese",
+                "maori",
+                "marathi",
+                "mongolian",
+                "nepali",
+                "norwegian",
+                "odia",
+                "oromo",
+                "pashto",
+                "pidgin",
+                "polish",
+                "portuguese",
+                "punjabi",
+                "quechua",
+                "romanian",
+                "russian",
+                "samoan",
+                "scottish-gaelic",
+                "serbian",
+                "sesotho",
+                "shona",
+                "sindhi",
+                "sinhala",
+                "slovak",
+                "slovene",
+                "somali",
+                "spanish",
+                "sundanese",
+                "swahili",
+                "swedish",
+                "tagalog",
+                "tajik",
+                "tamil",
+                "tatar",
+                "telugu",
+                "thai",
+                "tibetan",
+                "tigrinya",
+                "tongan",
+                "tswana",
+                "turkish",
+                "turkmen",
+                "ukrainian",
+                "urdu",
+                "uyghur",
+                "uzbek",
+                "vietnamese",
+                "welsh",
+                "wolof",
+                "xhosa",
+                "yiddish",
+                "yoruba",
+                "zulu",
+            ]
+        ]
+        | Omit = omit,
+        max_age_ms: int | Omit = omit,
+        max_speed: bool | Omit = omit,
+        policies: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        timeout_opts: brand_lookup_params.BrandRetrieveByDomainRequestTimeoutOpts
+        | brand_lookup_params.BrandRetrieveByNameRequestTimeoutOpts
+        | brand_lookup_params.BrandRetrieveByEmailRequestTimeoutOpts
+        | brand_lookup_params.BrandRetrieveByTickerRequestTimeoutOpts
+        | brand_lookup_params.BrandRetrieveByDirectURLRequestTimeoutOpts
+        | brand_lookup_params.BrandRetrieveFromTransactionRequestTimeoutOpts
+        | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        name: str | Omit = omit,
+        country: Literal[
+            "af",
+            "al",
+            "dz",
+            "as",
+            "ad",
+            "ao",
+            "ai",
+            "aq",
+            "ag",
+            "ar",
+            "am",
+            "aw",
+            "au",
+            "at",
+            "az",
+            "bs",
+            "bh",
+            "bd",
+            "bb",
+            "by",
+            "be",
+            "bz",
+            "bj",
+            "bm",
+            "bt",
+            "bo",
+            "ba",
+            "bw",
+            "bv",
+            "br",
+            "io",
+            "bn",
+            "bg",
+            "bf",
+            "bi",
+            "kh",
+            "cm",
+            "ca",
+            "cv",
+            "ky",
+            "cf",
+            "td",
+            "cl",
+            "cn",
+            "cx",
+            "cc",
+            "co",
+            "km",
+            "cg",
+            "cd",
+            "ck",
+            "cr",
+            "ci",
+            "hr",
+            "cu",
+            "cy",
+            "cz",
+            "dk",
+            "dj",
+            "dm",
+            "do",
+            "ec",
+            "eg",
+            "sv",
+            "gq",
+            "er",
+            "ee",
+            "et",
+            "fk",
+            "fo",
+            "fj",
+            "fi",
+            "fr",
+            "gf",
+            "pf",
+            "tf",
+            "ga",
+            "gm",
+            "ge",
+            "de",
+            "gh",
+            "gi",
+            "gr",
+            "gl",
+            "gd",
+            "gp",
+            "gu",
+            "gt",
+            "gn",
+            "gw",
+            "gy",
+            "ht",
+            "hm",
+            "va",
+            "hn",
+            "hk",
+            "hu",
+            "is",
+            "in",
+            "id",
+            "ir",
+            "iq",
+            "ie",
+            "il",
+            "it",
+            "jm",
+            "jp",
+            "jo",
+            "kz",
+            "ke",
+            "ki",
+            "kp",
+            "kr",
+            "kw",
+            "kg",
+            "la",
+            "lv",
+            "lb",
+            "ls",
+            "lr",
+            "ly",
+            "li",
+            "lt",
+            "lu",
+            "mo",
+            "mk",
+            "mg",
+            "mw",
+            "my",
+            "mv",
+            "ml",
+            "mt",
+            "mh",
+            "mq",
+            "mr",
+            "mu",
+            "yt",
+            "mx",
+            "fm",
+            "md",
+            "mc",
+            "mn",
+            "ms",
+            "ma",
+            "mz",
+            "mm",
+            "na",
+            "nr",
+            "np",
+            "nl",
+            "an",
+            "nc",
+            "nz",
+            "ni",
+            "ne",
+            "ng",
+            "nu",
+            "nf",
+            "mp",
+            "no",
+            "om",
+            "pk",
+            "pw",
+            "ps",
+            "pa",
+            "pg",
+            "py",
+            "pe",
+            "ph",
+            "pn",
+            "pl",
+            "pt",
+            "pr",
+            "qa",
+            "re",
+            "ro",
+            "ru",
+            "rw",
+            "sh",
+            "kn",
+            "lc",
+            "pm",
+            "vc",
+            "ws",
+            "sm",
+            "st",
+            "sa",
+            "sn",
+            "rs",
+            "sc",
+            "sl",
+            "sg",
+            "sk",
+            "si",
+            "sb",
+            "so",
+            "za",
+            "gs",
+            "es",
+            "lk",
+            "sd",
+            "sr",
+            "sj",
+            "sz",
+            "se",
+            "ch",
+            "sy",
+            "tw",
+            "tj",
+            "tz",
+            "th",
+            "tl",
+            "tg",
+            "tk",
+            "to",
+            "tt",
+            "tn",
+            "tr",
+            "tm",
+            "tc",
+            "tv",
+            "ug",
+            "ua",
+            "ae",
+            "gb",
+            "us",
+            "um",
+            "uy",
+            "uz",
+            "vu",
+            "ve",
+            "vn",
+            "vg",
+            "vi",
+            "wf",
+            "eh",
+            "ye",
+            "zm",
+            "zw",
+        ]
+        | Omit = omit,
+        email: str | Omit = omit,
+        ticker: str | Omit = omit,
+        ticker_exchange: Literal[
+            "AMEX",
+            "AMS",
+            "AQS",
+            "ASX",
+            "ATH",
+            "BER",
+            "BME",
+            "BRU",
+            "BSE",
+            "BUD",
+            "BUE",
+            "BVC",
+            "CBOE",
+            "CNQ",
+            "CPH",
+            "DFM",
+            "DOH",
+            "DUB",
+            "DUS",
+            "DXE",
+            "EGX",
+            "FSX",
+            "HAM",
+            "HEL",
+            "HKSE",
+            "HOSE",
+            "ICE",
+            "IOB",
+            "IST",
+            "JKT",
+            "JNB",
+            "JPX",
+            "KLS",
+            "KOE",
+            "KSC",
+            "KUW",
+            "LIS",
+            "LSE",
+            "MCX",
+            "MEX",
+            "MIL",
+            "MUN",
+            "NASDAQ",
+            "NEO",
+            "NSE",
+            "NYSE",
+            "NZE",
+            "OSL",
+            "OTC",
+            "PAR",
+            "PNK",
+            "PRA",
+            "RIS",
+            "SAO",
+            "SAU",
+            "SES",
+            "SET",
+            "SGO",
+            "SHH",
+            "SHZ",
+            "SIX",
+            "STO",
+            "STU",
+            "TAI",
+            "TAL",
+            "TLV",
+            "TSX",
+            "TSXV",
+            "TWO",
+            "VIE",
+            "WSE",
+            "XETRA",
+        ]
+        | Omit = omit,
+        direct_url: str | Omit = omit,
+        transaction_info: str | Omit = omit,
+        city: str | Omit = omit,
+        high_confidence_only: bool | Omit = omit,
+        mcc: Union[str, float] | Omit = omit,
+        phone: Union[str, float] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BrandLookupResponse:
+        return await self._post(
+            "/brand",
+            body=await async_maybe_transform(
+                {
+                    "domain": domain,
+                    "type": type,
+                    "force_language": force_language,
+                    "max_age_ms": max_age_ms,
+                    "max_speed": max_speed,
+                    "policies": policies,
+                    "tags": tags,
+                    "timeout_opts": timeout_opts,
+                    "zdr": zdr,
+                    "name": name,
+                    "country": country,
+                    "email": email,
+                    "ticker": ticker,
+                    "ticker_exchange": ticker_exchange,
+                    "direct_url": direct_url,
+                    "transaction_info": transaction_info,
+                    "city": city,
+                    "high_confidence_only": high_confidence_only,
+                    "mcc": mcc,
+                    "phone": phone,
+                },
+                brand_lookup_params.BrandLookupParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=BrandLookupResponse,
+        )
+
     async def search(
         self,
         *,
@@ -5072,8 +9258,8 @@ class AsyncBrandResource(AsyncAPIResource):
         """
         Autocomplete brand names and domains as a user types, with up to 10 brands
         ranked by popularity and a ready-to-use logo URL for each. Filter by country and
-        primary language. Pass a returned `domain` to `POST /brand/retrieve` for the
-        full brand profile.
+        primary language. Pass a returned `domain` to `POST /brand` for the full brand
+        profile.
 
         Args:
           query: Search term, matched against the fields in `queryBy`, such as `nike`,
@@ -5131,8 +9317,13 @@ class BrandResourceWithRawResponse:
     def __init__(self, brand: BrandResource) -> None:
         self._brand = brand
 
-        self.retrieve = to_raw_response_wrapper(
-            brand.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                brand.retrieve,  # pyright: ignore[reportDeprecated],
+            )
+        )
+        self.lookup = to_raw_response_wrapper(
+            brand.lookup,
         )
         self.search = to_raw_response_wrapper(
             brand.search,
@@ -5143,8 +9334,13 @@ class AsyncBrandResourceWithRawResponse:
     def __init__(self, brand: AsyncBrandResource) -> None:
         self._brand = brand
 
-        self.retrieve = async_to_raw_response_wrapper(
-            brand.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                brand.retrieve,  # pyright: ignore[reportDeprecated],
+            )
+        )
+        self.lookup = async_to_raw_response_wrapper(
+            brand.lookup,
         )
         self.search = async_to_raw_response_wrapper(
             brand.search,
@@ -5155,8 +9351,13 @@ class BrandResourceWithStreamingResponse:
     def __init__(self, brand: BrandResource) -> None:
         self._brand = brand
 
-        self.retrieve = to_streamed_response_wrapper(
-            brand.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                brand.retrieve,  # pyright: ignore[reportDeprecated],
+            )
+        )
+        self.lookup = to_streamed_response_wrapper(
+            brand.lookup,
         )
         self.search = to_streamed_response_wrapper(
             brand.search,
@@ -5167,8 +9368,13 @@ class AsyncBrandResourceWithStreamingResponse:
     def __init__(self, brand: AsyncBrandResource) -> None:
         self._brand = brand
 
-        self.retrieve = async_to_streamed_response_wrapper(
-            brand.retrieve,
+        self.retrieve = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                brand.retrieve,  # pyright: ignore[reportDeprecated],
+            )
+        )
+        self.lookup = async_to_streamed_response_wrapper(
+            brand.lookup,
         )
         self.search = async_to_streamed_response_wrapper(
             brand.search,
