@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.62.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.62.0...v2.62.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **scrape:** compare short Doxygen pages beside large menus ([#4126](https://github.com/context-dot-dev/context-python-sdk/issues/4126)) ([875aa1f](https://github.com/context-dot-dev/context-python-sdk/commit/875aa1ff5f3819dd775dbea530259a25c192b1d8))
+
 ## [2.62.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.61.0...v2.62.0) (2026-12-17)
 
 
