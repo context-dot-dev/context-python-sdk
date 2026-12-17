@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.61.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.60.0...v2.61.0) (2026-12-17)
+
+
+### Features
+
+* **brand:** return the site's favicon from POST /v1/brand ([#4088](https://github.com/context-dot-dev/context-python-sdk/issues/4088)) ([1ace2d8](https://github.com/context-dot-dev/context-python-sdk/commit/1ace2d88e1907e57dbf9b669f8bb3997ff926663))
+
+
+### Documentation
+
+* **openapi:** rewrite public API descriptions for customers ([#4092](https://github.com/context-dot-dev/context-python-sdk/issues/4092)) ([7464d2e](https://github.com/context-dot-dev/context-python-sdk/commit/7464d2efe99987aa5a3982031a4bf89172baae13))
+
 ## [2.60.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.59.0...v2.60.0) (2026-12-16)
 
 
