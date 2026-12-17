@@ -13,7 +13,7 @@ class Result(BaseModel):
     """Domain of the brand."""
 
     logo: str
-    """Logo Link URL that serves the brand's logo with your organization's client ID.
+    """Ready-to-use logo URL, tied to your organization.
 
     Use it directly as an image source.
     """
@@ -428,8 +428,8 @@ class BrandSearchResponse(BaseModel):
 
     results: List[Result]
     """
-    Up to 10 matching brands: name matches first, then domain matches, each group
-    ordered by popularity. Empty when nothing matches.
+    Up to 10 matching brands: name matches first, then domain matches, most popular
+    first. Empty when nothing matches.
     """
 
     key_metadata: Optional[KeyMetadata] = None

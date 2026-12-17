@@ -18,22 +18,17 @@ class BatchListParams(TypedDict, total=False):
     """Maximum number of batches to return per page."""
 
     q: str
-    """
-    Search term matched against batch IDs, crawl sources (start URL or sitemap
-    domain), and tags.
-    """
+    """Text to search for in batch IDs, start URLs, sitemap domains, and tags."""
 
     search_type: Literal["exact", "prefix"]
-    """
-    How `q` matches: `prefix` matches the start of a term, for search-as-you-type,
-    and `exact` matches whole terms. Defaults to `prefix`.
+    """How `q` matches.
+
+    `prefix` (default) matches the start of a term, for search as you type. `exact`
+    matches whole terms.
     """
 
     status: Literal["pending", "queued", "running", "cancelling", "completed", "cancelled", "failed"]
     """Filter by batch status."""
 
     tags: Union[str, SequenceNotStr[str]]
-    """Comma-separated tags.
-
-    Returns batches that have any of them. You can also repeat the `tags` parameter.
-    """
+    """Comma-separated tags. Returns batches that have any of them."""

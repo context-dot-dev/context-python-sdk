@@ -24,7 +24,7 @@ class Data(BaseModel):
 
     snippet: str
     """
-    Passage that matches the query, or the opening passage when the query is only a
+    Passage that matches your query, or the opening passage when you send only a
     paper ID.
     """
 

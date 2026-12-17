@@ -11,11 +11,7 @@ class Intake(BaseModel):
     """Page counts from your submission."""
 
     duplicates: int
-    """URLs dropped because another entry resolved to the same page.
-
-    Sitemap crawls report duplicates too, since sitemaps often list a page more than
-    once.
-    """
+    """URLs dropped because they point to the same page as another entry."""
 
     invalid: Optional[int] = None
     """URLs rejected as invalid. `null` for a crawl."""
@@ -25,8 +21,8 @@ class Intake(BaseModel):
 
     reserved_is_ceiling: bool
     """
-    `true` when `reserved` is a crawl ceiling, `false` when it is an exact URL
-    count.
+    `true` when `reserved` is the crawl's page limit, `false` when it is an exact
+    URL count.
     """
 
     submitted: Optional[int] = None

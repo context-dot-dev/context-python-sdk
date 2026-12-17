@@ -50,7 +50,7 @@ class ResultEntitySearchCompanyEntityFundingRound(BaseModel):
     """Round type, such as `seed` or `series_b`."""
 
     amount_usd: Optional[int] = None
-    """Round size in US dollars. `null` when unavailable in search, even if disclosed."""
+    """Round size in US dollars. `null` when not available."""
 
     phase: Optional[Literal["initial", "extension"]] = None
     """Whether the round is the `initial` financing or an `extension`.
@@ -60,7 +60,7 @@ class ResultEntitySearchCompanyEntityFundingRound(BaseModel):
 
 
 class ResultEntitySearchCompanyEntityFundingLatestRound(BaseModel):
-    """Most recent round with a known type. `null` when no such round is known."""
+    """Most recent round of known type. `null` when unknown."""
 
     date: str
     """Announcement date, as `YYYY-MM-DD`."""
@@ -69,23 +69,20 @@ class ResultEntitySearchCompanyEntityFundingLatestRound(BaseModel):
     """Round type, such as `seed` or `series_b`."""
 
     amount_usd: Optional[int] = None
-    """Round size in US dollars. `null` when unavailable in search, even if disclosed."""
+    """Round size in US dollars. `null` when not available."""
 
 
 class ResultEntitySearchCompanyEntityFunding(BaseModel):
     """Funding history."""
 
     round_count: int
-    """Count including rounds of unknown type. Can exceed the length of `rounds`."""
+    """Number of rounds, including those of unknown type."""
 
     rounds: List[ResultEntitySearchCompanyEntityFundingRound]
-    """Rounds of known type.
-
-    Only a uniquely matched latest round can include an amount.
-    """
+    """Rounds of known type. Only the latest round can include an amount."""
 
     latest_round: Optional[ResultEntitySearchCompanyEntityFundingLatestRound] = None
-    """Most recent round with a known type. `null` when no such round is known."""
+    """Most recent round of known type. `null` when unknown."""
 
     stage: Optional[str] = None
     """Current funding stage, such as `series_b`. `null` when unknown."""
@@ -152,7 +149,7 @@ class ResultEntitySearchCompanyEntitySocials(BaseModel):
 
 
 class ResultEntitySearchCompanyEntity(BaseModel):
-    """A company with its name and any available business details."""
+    """A company, with any business details available."""
 
     name: str
     """Company name or, if unavailable, its domain."""
@@ -160,16 +157,16 @@ class ResultEntitySearchCompanyEntity(BaseModel):
     relation: Literal["self", "mention"]
     """`self` describes the result itself.
 
-    A `mention` is a record referenced by the result.
+    `mention` is something the result references.
     """
 
     type: Literal["company"]
     """Always `company`."""
 
     id: Optional[str] = None
-    """Stable identifier for the record.
+    """Stable ID of the record.
 
-    Always present for `self`. An unresolved mention has no ID.
+    Always present for `self`; missing for mentions that couldn't be matched.
     """
 
     description: Optional[str] = None
@@ -259,7 +256,7 @@ class ResultEntitySearchPersonEntityRole(BaseModel):
 
 
 class ResultEntitySearchPersonEntity(BaseModel):
-    """A person with their name and any available professional details."""
+    """A person, with any professional details available."""
 
     name: str
     """Full name."""
@@ -267,16 +264,16 @@ class ResultEntitySearchPersonEntity(BaseModel):
     relation: Literal["self", "mention"]
     """`self` describes the result itself.
 
-    A `mention` is a record referenced by the result.
+    `mention` is something the result references.
     """
 
     type: Literal["person"]
     """Always `person`."""
 
     id: Optional[str] = None
-    """Stable identifier for the record.
+    """Stable ID of the record.
 
-    Always present for `self`. An unresolved mention has no ID.
+    Always present for `self`; missing for mentions that couldn't be matched.
     """
 
     description: Optional[str] = None
@@ -292,7 +289,7 @@ class ResultEntitySearchPersonEntity(BaseModel):
     """How well the person matches the query. Returned only in `ultra` mode."""
 
     profiles: Optional[List[str]] = None
-    """Public professional profile URLs.
+    """Public profile URLs.
 
     Send one to `POST /people/enrich` as `social_urls` for the full profile.
     """
@@ -311,15 +308,12 @@ class ResultEntitySearchPersonEntity(BaseModel):
 
 
 class ResultEntitySearchPaperEntity(BaseModel):
-    """A paper with its title and any available metadata.
-
-    The full text URL and format are included together when available.
-    """
+    """A research paper, with any details available."""
 
     relation: Literal["self", "mention"]
     """`self` describes the result itself.
 
-    A `mention` is a record referenced by the result.
+    `mention` is something the result references.
     """
 
     title: str
@@ -329,9 +323,9 @@ class ResultEntitySearchPaperEntity(BaseModel):
     """Always `paper`."""
 
     id: Optional[str] = None
-    """Stable identifier for the record.
+    """Stable ID of the record.
 
-    Always present for `self`. An unresolved mention has no ID.
+    Always present for `self`; missing for mentions that couldn't be matched.
     """
 
     full_text_format: Optional[Literal["pdf", "html", "jats"]] = None
@@ -345,7 +339,7 @@ class ResultEntitySearchPaperEntity(BaseModel):
 
     snippet: Optional[str] = None
     """
-    Passage that matches the query, or the opening passage when the query is only a
+    Passage that matches your query, or the opening passage when you send only a
     paper ID.
     """
 
@@ -364,11 +358,9 @@ class Result(BaseModel):
     """Short summary of the result."""
 
     entities: List[ResultEntity]
-    """Records describing the result (`self`) or referenced by it (`mention`).
-
-    Multiple records can share a type. Omitted details were not provided, `null`
-    means unknown, and an empty list means no known entries. Skip types you do not
-    recognize.
+    """
+    Company, person, and paper details: for the result itself (`self`) or anything
+    it references (`mention`). `null` means unknown. Skip types you don't recognize.
     """
 
     published_at: Optional[datetime] = None

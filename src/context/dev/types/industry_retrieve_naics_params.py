@@ -12,29 +12,22 @@ __all__ = ["IndustryRetrieveNaicsParams", "TimeoutOpts"]
 
 class IndustryRetrieveNaicsParams(TypedDict, total=False):
     input: Required[str]
-    """Brand domain or title to retrieve NAICS code for.
-
-    If a valid domain is provided, it will be used for classification, otherwise, we
-    will search for the brand using the provided title.
-    """
+    """Domain or name of the company to classify."""
 
     max_results: Annotated[int, PropertyInfo(alias="maxResults")]
-    """Maximum number of NAICS codes to return.
-
-    Must be between 1 and 10. Defaults to 5.
-    """
+    """Maximum number of codes to return, from 1 to 10. Defaults to 5."""
 
     min_results: Annotated[int, PropertyInfo(alias="minResults")]
-    """Minimum number of NAICS codes to return. Must be at least 1. Defaults to 1."""
+    """Minimum number of codes to return. Defaults to 1."""
 
     tags: SequenceNotStr[str]
-    """Comma-separated labels for this request, such as `production,team-alpha`.
+    """Comma-separated labels, such as `production,team-alpha`.
 
-    Filter usage and request logs by them.
+    Filter usage and logs by them.
     """
 
     timeout_opts: Annotated[TimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """`enabled` turns on zero data retention.
@@ -44,14 +37,13 @@ class IndustryRetrieveNaicsParams(TypedDict, total=False):
 
 
 class TimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """

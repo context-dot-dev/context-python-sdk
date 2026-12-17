@@ -24,7 +24,7 @@ __all__ = ["UtilityResource", "AsyncUtilityResource"]
 
 
 class UtilityResource(SyncAPIResource):
-    """Prefetch brand and styleguide data so later lookups return sooner."""
+    """Warm up brand data before you need it, so lookups return faster."""
 
     @cached_property
     def with_raw_response(self) -> UtilityResourceWithRawResponse:
@@ -60,24 +60,24 @@ class UtilityResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UtilityPrefetchResponse:
-        """
-        Start fetching a domain's brand data in the background so a later lookup returns
-        faster. Accepts a domain or a work email.
+        """Warm up a brand before you need it.
+
+        Send a domain or work email, and the next
+        lookup returns faster.
 
         Args:
           identifier: Domain or work email to prefetch. Provide exactly one.
 
-          type: Data to prefetch. `brand` prepares everything `POST /brand` returns;
-              `styleguide` prepares only the styleguide.
+          type: What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide`
+              covers only the styleguide.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline. The request fails with 408 when it passes.
+          timeout_opts: Time limit for the request. It fails with 408 when time runs out.
 
           extra_headers: Send extra headers
 
@@ -107,7 +107,7 @@ class UtilityResource(SyncAPIResource):
 
 
 class AsyncUtilityResource(AsyncAPIResource):
-    """Prefetch brand and styleguide data so later lookups return sooner."""
+    """Warm up brand data before you need it, so lookups return faster."""
 
     @cached_property
     def with_raw_response(self) -> AsyncUtilityResourceWithRawResponse:
@@ -143,24 +143,24 @@ class AsyncUtilityResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UtilityPrefetchResponse:
-        """
-        Start fetching a domain's brand data in the background so a later lookup returns
-        faster. Accepts a domain or a work email.
+        """Warm up a brand before you need it.
+
+        Send a domain or work email, and the next
+        lookup returns faster.
 
         Args:
           identifier: Domain or work email to prefetch. Provide exactly one.
 
-          type: Data to prefetch. `brand` prepares everything `POST /brand` returns;
-              `styleguide` prepares only the styleguide.
+          type: What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide`
+              covers only the styleguide.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline. The request fails with 408 when it passes.
+          timeout_opts: Time limit for the request. It fails with 408 when time runs out.
 
           extra_headers: Send extra headers
 

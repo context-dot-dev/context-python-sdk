@@ -10,13 +10,13 @@ __all__ = ["IndustryRetrieveNaicsResponse", "Code", "KeyMetadata"]
 
 class Code(BaseModel):
     code: str
-    """NAICS code"""
+    """NAICS code."""
 
     confidence: Literal["high", "medium", "low"]
-    """Confidence level for how well this NAICS code matches the company description"""
+    """How well this code fits the company."""
 
     name: str
-    """NAICS title"""
+    """Title of the NAICS code."""
 
 
 class KeyMetadata(BaseModel):
@@ -37,22 +37,19 @@ class IndustryRetrieveNaicsResponse(BaseModel):
     """
 
     codes: Optional[List[Code]] = None
-    """Array of NAICS codes and titles."""
+    """NAICS codes for the company."""
 
     domain: Optional[str] = None
-    """Domain found for the brand"""
+    """Domain of the company."""
 
     key_metadata: Optional[KeyMetadata] = None
     """Credits this request used and your remaining balance."""
 
     partial: Optional[bool] = None
-    """
-    True when the timeout ended processing and this response contains only usable
-    results completed so far. Unfinished results are omitted.
-    """
+    """`true` when time ran out, so only the results that finished are included."""
 
     status: Optional[str] = None
     """Always `ok` on success."""
 
     type: Optional[str] = None
-    """Industry classification type, for naics api it will be `naics`"""
+    """Always `naics`."""

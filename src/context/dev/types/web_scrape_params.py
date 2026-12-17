@@ -49,76 +49,69 @@ class WebScrapeParams(TypedDict, total=False):
     """Public HTTP or HTTPS URL to scrape."""
 
     changes_params: Annotated[ChangesParams, PropertyInfo(alias="changesParams")]
-    """Options for the `changes` output. Requires `formats.changes: true`."""
+    """Options for the `changes` output. Use with `formats.changes: true`."""
 
     formats: Formats
     """Outputs to return.
 
-    Set at least one to `true`. Defaults to Markdown only (`{ "markdown": true }`)
-    when omitted.
+    Turn on as many as you need in one request. Defaults to Markdown
+    (`{ "markdown": true }`).
     """
 
     highlights_params: Annotated[HighlightsParams, PropertyInfo(alias="highlightsParams")]
-    """Query for the `highlights` output.
-
-    Required when `formats.highlights` is `true`, and allowed only then.
-    """
+    """Query for the `highlights` output. Required with `formats.highlights: true`."""
 
     image_params: Annotated[ImageParams, PropertyInfo(alias="imageParams")]
-    """Options for the `images` output. Requires `formats.images: true`."""
+    """Options for the `images` output. Use with `formats.images: true`."""
 
     json_params: Annotated[JsonParams, PropertyInfo(alias="jsonParams")]
     """Schema and instructions for the `json` output.
 
-    Required when `formats.json` is `true`, and allowed only then.
+    Required with `formats.json: true`.
     """
 
     markdown_params: Annotated[MarkdownParams, PropertyInfo(alias="markdownParams")]
-    """Options for the `markdown` output. Requires `formats.markdown: true`."""
+    """Options for the `markdown` output. Use with `formats.markdown: true`."""
 
     max_age_ms: Annotated[int, PropertyInfo(alias="maxAgeMs")]
     """Maximum age of a cached result, in milliseconds.
 
-    `0` always fetches fresh. Defaults to 3 days (259200000 ms). Maximum: 1 year
-    (31536000000 ms).
+    `0` always fetches fresh. Defaults to 3 days.
     """
 
     network_params: Annotated[NetworkParams, PropertyInfo(alias="networkParams")]
-    """URL patterns for the `network` output.
-
-    Required when `formats.network` is `true`, and allowed only then.
-    """
+    """URL patterns for the `network` output. Required with `formats.network: true`."""
 
     parse_params: Annotated[ParseParams, PropertyInfo(alias="parseParams")]
-    """Custom rules or a prebuilt parser for the `parsed` output.
+    """Your own CSS rules or a prebuilt parser, for the `parsed` output.
 
-    Required when `formats.parse` is `true`, and allowed only then.
+    Required with `formats.parse: true`.
     """
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     product_params: Annotated[ProductParams, PropertyInfo(alias="productParams")]
-    """Options for the `product` output. Requires `formats.product: true`."""
+    """Options for the `product` output. Use with `formats.product: true`."""
 
     screenshot_params: Annotated[ScreenshotParams, PropertyInfo(alias="screenshotParams")]
-    """Options for the `screenshot` output. Requires `formats.screenshot: true`."""
+    """Options for the `screenshot` output. Use with `formats.screenshot: true`."""
 
     shared_params: Annotated[SharedParams, PropertyInfo(alias="sharedParams")]
-    """Browser and content settings shared by all outputs."""
+    """Browser and content settings for every output."""
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[TimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """`enabled` turns on zero data retention.
@@ -128,13 +121,13 @@ class WebScrapeParams(TypedDict, total=False):
 
 
 class ChangesParams(TypedDict, total=False):
-    """Options for the `changes` output. Requires `formats.changes: true`."""
+    """Options for the `changes` output. Use with `formats.changes: true`."""
 
     compare_by: Annotated[List[Literal["content", "etag"]], PropertyInfo(alias="compareBy")]
     """
-    Checks that decide `changes.data.status`: `content` compares the page content,
-    `etag` compares its `ETag` header. The page is `changed` when any listed check
-    changed. An `etag` check falls back to `content` when the page has no `ETag`.
+    What counts as a change: `content` compares the page content, `etag` compares
+    its `ETag` header. Any one can trigger it. `etag` falls back to `content` when
+    the page has none.
     """
 
     diff: bool
@@ -144,26 +137,25 @@ class ChangesParams(TypedDict, total=False):
     """
 
     stream_id: Annotated[str, PropertyInfo(alias="streamId")]
-    """Keeps a separate change history for this URL.
+    """Name for a separate change history.
 
-    A scrape is compared only with your last scrape that used the same `streamId`.
+    Scrapes are compared only with others that use the same `streamId`.
     """
 
 
 class Formats(TypedDict, total=False):
     """Outputs to return.
 
-    Set at least one to `true`. Defaults to Markdown only (`{ "markdown": true }`) when omitted.
+    Turn on as many as you need in one request. Defaults to Markdown (`{ "markdown": true }`).
     """
 
     bytes: bool
-    """Return the original HTTP response body."""
+    """Return the original file or response body, untouched."""
 
     changes: bool
-    """
-    Report whether the page changed since your last scrape of this URL with the same
-    content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-    available with ZDR.
+    """Report whether the page changed since your last scrape.
+
+    Always reads the live page, so `maxAgeMs` is ignored. Not available with ZDR.
     """
 
     highlights: bool
@@ -176,24 +168,20 @@ class Formats(TypedDict, total=False):
     """Return the images found on the page."""
 
     json: bool
-    """
-    Return an object matching `jsonParams.schema`, extracted from the page text and
-    embedded data such as JSON-LD, meta tags, and framework state.
-    """
+    """Return structured data that matches your own schema (`jsonParams.schema`)."""
 
     markdown: bool
-    """Return the page content, or a video transcript, as Markdown."""
+    """Return clean Markdown of the page, or a video's transcript."""
 
     network: bool
     """
-    Return the responses from URLs matching `networkParams.urls` that finished
-    loading before the page was captured, such as the JSON behind prices. Raise
-    `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-    the cache.
+    Return the API responses a page loads, such as the JSON behind prices, from URLs
+    matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+    1 credit and skips the cache.
     """
 
     parse: bool
-    """Return fields extracted with custom rules or a prebuilt parser, as `parsed`."""
+    """Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`."""
 
     product: bool
     """Return product details such as name, price, and availability."""
@@ -203,10 +191,7 @@ class Formats(TypedDict, total=False):
 
 
 class HighlightsParams(TypedDict, total=False):
-    """Query for the `highlights` output.
-
-    Required when `formats.highlights` is `true`, and allowed only then.
-    """
+    """Query for the `highlights` output. Required with `formats.highlights: true`."""
 
     query: Required[str]
     """Question or topic to find relevant passages for."""
@@ -216,37 +201,37 @@ class HighlightsParams(TypedDict, total=False):
 
 
 class ImageParams(TypedDict, total=False):
-    """Options for the `images` output. Requires `formats.images: true`."""
+    """Options for the `images` output. Use with `formats.images: true`."""
 
     dedupe: Literal["none", "visual"]
-    """Set to `visual` to drop visually duplicate images, keeping the largest copy."""
+    """`visual` drops duplicate images and keeps the largest copy."""
 
     enrich: List[Literal["dimensions", "classification", "file"]]
     """
-    Extra data to add to each image: `dimensions` adds `width` and `height`,
-    `classification` adds `classification`, and `file` adds a hosted `fileUrl`.
+    Extra details for each image: `dimensions` adds `width` and `height`,
+    `classification` says what it shows, and `file` adds a hosted `fileUrl`.
     """
 
 
 class JsonParams(TypedDict, total=False):
     """Schema and instructions for the `json` output.
 
-    Required when `formats.json` is `true`, and allowed only then.
+    Required with `formats.json: true`.
     """
 
     schema: Required[Dict[str, object]]
-    """JSON Schema for the object to extract, not an example object.
+    """JSON Schema for the object you want back, not an example.
 
-    Must describe a top-level object, up to 50 KB. Make fields optional or nullable
-    when the page may not state them.
+    Must describe a top-level object, up to 50 KB. Make fields nullable when a page
+    may not state them.
     """
 
     instructions: str
-    """Extra guidance, such as which facts to prefer or how to read a field."""
+    """Extra guidance, such as which facts to prefer."""
 
 
 class MarkdownParams(TypedDict, total=False):
-    """Options for the `markdown` output. Requires `formats.markdown: true`."""
+    """Options for the `markdown` output. Use with `formats.markdown: true`."""
 
     include_images: Annotated[bool, PropertyInfo(alias="includeImages")]
     """Include image references in the Markdown (`html-conversion` only)."""
@@ -256,24 +241,22 @@ class MarkdownParams(TypedDict, total=False):
 
     inline_images: Annotated[Literal["placeholder", "preserve"], PropertyInfo(alias="inlineImages")]
     """
-    How to write base64 images when `includeImages` is `true`: `placeholder`
-    shortens the data, `preserve` keeps it in full (`html-conversion` only).
+    How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+    in full. Needs `includeImages` (`html-conversion` only).
     """
 
     source_preference: Annotated[
         List[Literal["html-conversion", "markdown-direct"]], PropertyInfo(alias="sourcePreference")
     ]
-    """
-    Markdown sources in order of preference: `html-conversion` converts the page
-    HTML, `markdown-direct` uses Markdown the site publishes.
+    """Where to get the Markdown, in order of preference.
+
+    `html-conversion` converts the page; `markdown-direct` uses Markdown the site
+    publishes.
     """
 
 
 class NetworkParams(TypedDict, total=False):
-    """URL patterns for the `network` output.
-
-    Required when `formats.network` is `true`, and allowed only then.
-    """
+    """URL patterns for the `network` output. Required with `formats.network: true`."""
 
     urls: Required[SequenceNotStr[str]]
     """Full-URL patterns where `*` matches any characters."""
@@ -299,7 +282,7 @@ ParseParamsCustomParserRules: TypeAlias = Union[str, ParseParamsCustomParserRule
 class ParseParamsCustomParser(TypedDict, total=False):
     rules: Required[Dict[str, ParseParamsCustomParserRules]]
     """
-    Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule
+    Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule
     object. Up to 100 fields, nested up to 5 levels.
     """
 
@@ -521,17 +504,15 @@ class ParseParamsPrebuiltParser(TypedDict, total=False):
     """Use a prebuilt parser instead of custom rules."""
 
     limit: int
-    """
-    Maximum number of reviews (`google-maps-reviews`, default 100), comments
-    (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`,
-    and `reddit-user`, default 100) to return. Only these parsers accept it.
+    """Maximum number of reviews, comments, or posts to return.
+
+    Defaults to 100. Works with `google-maps-reviews` and the Reddit parsers.
     """
 
     sort: Literal["newest", "oldest", "relevant", "highest", "lowest"]
-    """Order of `data.reviews` for `google-maps-reviews`, default `newest`.
-
-    `newest`, `relevant`, `highest`, and `lowest` use the same orders as Google
-    Maps; `oldest` returns the earliest reviews first. Only this parser accepts it.
+    """
+    Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+    `relevant`, `highest`, or `lowest`. Only this parser accepts it.
     """
 
 
@@ -539,10 +520,10 @@ ParseParams: TypeAlias = Union[ParseParamsCustomParser, ParseParamsPrebuiltParse
 
 
 class ProductParams(TypedDict, total=False):
-    """Options for the `product` output. Requires `formats.product: true`."""
+    """Options for the `product` output. Use with `formats.product: true`."""
 
     dedupe_images: Annotated[bool, PropertyInfo(alias="dedupeImages")]
-    """Drop visually duplicate product images, keeping the largest copy."""
+    """Drop duplicate product images and keep the largest copy."""
 
     use_ai_fallback: Annotated[bool, PropertyInfo(alias="useAIFallback")]
     """Ignored. The AI fallback runs automatically."""
@@ -575,7 +556,7 @@ ScreenshotParamsArea: TypeAlias = Union[
 
 
 class ScreenshotParams(TypedDict, total=False):
-    """Options for the `screenshot` output. Requires `formats.screenshot: true`."""
+    """Options for the `screenshot` output. Use with `formats.screenshot: true`."""
 
     area: ScreenshotParamsArea
     """What to capture: `viewport`, `fullPage`, one element, or a rectangle.
@@ -639,7 +620,7 @@ SharedParamsAction: TypeAlias = Union[
 class SharedParamsCustomProxy(TypedDict, total=False):
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+    The page is fetched only through it, uncached. Can't be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
     """
 
     host: Required[str]
@@ -659,16 +640,16 @@ class SharedParamsParsersPdf(TypedDict, total=False):
     """Page range, OCR, and page markers for PDFs."""
 
     end_page: Annotated[int, PropertyInfo(alias="endPage")]
-    """Last page to parse. Defaults to the last page. Must be at least `startPage`."""
+    """Last page to parse. Defaults to the end of the document."""
 
     include_numbered_pages: Annotated[bool, PropertyInfo(alias="includeNumberedPages")]
     """
-    Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-    the original 1-based page number. These responses are never served from cache.
+    Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+    page number. Skips the cache.
     """
 
     ocr: Literal["off", "auto"]
-    """Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read."""
+    """`auto` reads scanned pages with OCR. Adds 1 credit per page read."""
 
     start_page: Annotated[int, PropertyInfo(alias="startPage")]
     """First page to parse, starting at 1."""
@@ -707,9 +688,9 @@ SharedParamsProfile: TypeAlias = Union[SharedParamsProfileExisting, SharedParams
 
 
 class SharedParamsViewport(TypedDict, total=False):
-    """Browser viewport in pixels.
+    """Browser window size in pixels.
 
-    Defaults to 1920 × 1080. If you pass `viewport`, a missing `width` defaults to 1440 and a missing `height` to 900.
+    Defaults to 1920 × 1080. If you set only one side, `width` defaults to 1440 and `height` to 900.
     """
 
     height: int
@@ -720,26 +701,23 @@ class SharedParamsViewport(TypedDict, total=False):
 
 
 class SharedParams(TypedDict, total=False):
-    """Browser and content settings shared by all outputs."""
+    """Browser and content settings for every output."""
 
     actions: Iterable[SharedParamsAction]
-    """Browser steps to run in order before capture.
+    """Browser steps to run, in order, before capture.
 
     Requires a paid plan. Skips the cache.
     """
 
     country: str
-    """Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`.
-
-    Case-insensitive.
-    """
+    """Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`."""
 
     custom_proxy: Annotated[SharedParamsCustomProxy, PropertyInfo(alias="customProxy")]
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Cannot be combined with
-    `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other
-    than `emails`, `phone-numbers`, and `links`.
+    The page is fetched only through it, uncached. Can't be combined with `country`,
+    `profile`, `productParams.dedupeImages`, or prebuilt parsers other than
+    `emails`, `phone-numbers`, and `links`.
     """
 
     dismiss_cookies: Annotated[bool, PropertyInfo(alias="dismissCookies")]
@@ -752,15 +730,13 @@ class SharedParams(TypedDict, total=False):
     """Remove elements matching these CSS selectors. Overrides `includeSelectors`."""
 
     headers: Dict[str, str]
-    """HTTP headers to send to the target site. Requests with headers skip the cache."""
+    """HTTP headers to send to the site. Skips the cache."""
 
     include_frames: Annotated[Union[bool, Literal["auto"]], PropertyInfo(alias="includeFrames")]
-    """Which iframes to inline in HTML and text outputs.
+    """Which iframes to include in HTML and text outputs.
 
-    Screenshots always show visible frames. `auto` inlines only iframes that hold
-    page content, such as same-site documents, framesets, job boards, forms, and
-    embedded documents, and skips ads and widgets. `true` inlines every iframe;
-    `false` inlines none.
+    `auto` includes the ones that hold page content and skips ads and widgets.
+    `true` includes every iframe; `false` includes none.
     """
 
     include_selectors: Annotated[SequenceNotStr[str], PropertyInfo(alias="includeSelectors")]
@@ -779,30 +755,26 @@ class SharedParams(TypedDict, total=False):
     """Scrape as a signed-in user.
 
     Create a profile with `type: "new"` and your credentials, then reuse it with
-    `type: "existing"`. Requires a paid plan and an HTTPS URL. Profiles keep their
-    session between requests, skip the cache, and cannot be combined with ZDR,
-    custom headers, `formats.bytes`, or prebuilt parsers other than `emails`,
-    `phone-numbers`, and `links`.
+    `type: "existing"`. Requires a paid plan and an HTTPS URL. Can't be combined
+    with ZDR, custom headers, `formats.bytes`, or prebuilt parsers other than
+    `emails`, `phone-numbers`, and `links`.
     """
 
     settle_animations: Annotated[bool, PropertyInfo(alias="settleAnimations")]
-    """Wait for CSS animations to finish before capture.
-
-    Defaults to `true` when `formats.screenshot` is `true`.
-    """
+    """Let CSS animations finish before capture. Defaults to `true` for screenshots."""
 
     theme: Literal["light", "dark"]
-    """Emulate a light or dark color scheme."""
+    """View the page in light or dark mode."""
 
     viewport: SharedParamsViewport
-    """Browser viewport in pixels.
+    """Browser window size in pixels.
 
-    Defaults to 1920 × 1080. If you pass `viewport`, a missing `width` defaults to
-    1440 and a missing `height` to 900.
+    Defaults to 1920 × 1080. If you set only one side, `width` defaults to 1440 and
+    `height` to 900.
     """
 
     wait_for: Annotated[Union[int, str], PropertyInfo(alias="waitFor")]
-    """Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+    """Time to wait before capture, in milliseconds, or a CSS selector to wait for.
 
     Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
     `.xml`.
@@ -810,17 +782,15 @@ class SharedParams(TypedDict, total=False):
 
 
 class TimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, an
-    output that is not ready in time fails with `REQUEST_TIMEOUT` inside a 200
-    response under either behavior; 408 means the whole request could not respond by
-    the deadline.
+    `return-partial` returns whatever finished in time. `return-partial` requires at
+    least 5000 ms. On `POST /web/scrape`, a single late output fails with
+    `REQUEST_TIMEOUT` inside a 200 response either way.
     """

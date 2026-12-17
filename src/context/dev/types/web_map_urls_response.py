@@ -72,6 +72,6 @@ class WebMapURLsResponse(BaseModel):
 
     partial: Optional[bool] = None
     """
-    `true` when the deadline passed with `timeoutOpts.behavior` set to
-    `return-partial`. Only results finished in time are included.
+    `true` when time ran out with `return-partial`, so only the results that
+    finished are included.
     """

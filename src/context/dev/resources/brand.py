@@ -29,7 +29,7 @@ __all__ = ["BrandResource", "AsyncBrandResource"]
 
 class BrandResource(SyncAPIResource):
     """
-    Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
+    Get a company's logos, colors, fonts, website styles, and social links from a single identifier.
     """
 
     @cached_property
@@ -197,10 +197,8 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           domain: Domain of the brand, such as `stripe.com`.
@@ -210,23 +208,21 @@ class BrandResource(SyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -626,10 +622,8 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           name: Company name, such as `Apple Inc`.
@@ -641,23 +635,21 @@ class BrandResource(SyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -815,10 +807,8 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           email: Work email address, such as `jane@stripe.com`. The brand is looked up from its
@@ -829,23 +819,21 @@ class BrandResource(SyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -1078,10 +1066,8 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           ticker: Stock ticker symbol, such as `AAPL`.
@@ -1091,25 +1077,23 @@ class BrandResource(SyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           ticker_exchange: Stock exchange code, such as `NASDAQ` or `LSE`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -1140,29 +1124,26 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           direct_url: Full `http` or `https` URL of the page to read, such as
-              `https://stripe.com/enterprise`. Only this page is fetched.
+              `https://stripe.com/enterprise`.
 
           type: Set to `by_direct_url` to extract brand data from a single page.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -1565,10 +1546,8 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           transaction_info: Transaction descriptor from a card or bank statement, such as `SQ *COFFEE SHOP`.
@@ -1582,28 +1561,26 @@ class BrandResource(SyncAPIResource):
 
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
-          high_confidence_only: Run extra verification so the returned brand matches the transaction with high
-              confidence.
+          high_confidence_only: Run extra checks so you only get a brand that matches with high confidence.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
           mcc: Merchant Category Code (MCC) from the transaction. Helps identify the type of
               business.
 
           phone: Merchant phone number from the transaction. Helps confirm the match.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -2282,11 +2259,8 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           domain: Domain of the brand, such as `stripe.com`.
@@ -2296,23 +2270,21 @@ class BrandResource(SyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -2711,11 +2683,8 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           name: Company name, such as `Apple Inc`.
@@ -2727,23 +2696,21 @@ class BrandResource(SyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -2900,11 +2867,8 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           email: Work email address, such as `jane@stripe.com`. The brand is looked up from its
@@ -2915,23 +2879,21 @@ class BrandResource(SyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -3163,11 +3125,8 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           ticker: Stock ticker symbol, such as `AAPL`.
@@ -3177,25 +3136,23 @@ class BrandResource(SyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           ticker_exchange: Stock exchange code, such as `NASDAQ` or `LSE`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -3225,30 +3182,26 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           direct_url: Full `http` or `https` URL of the page to read, such as
-              `https://stripe.com/enterprise`. Only this page is fetched.
+              `https://stripe.com/enterprise`.
 
           type: Set to `by_direct_url` to extract brand data from a single page.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -3650,11 +3603,8 @@ class BrandResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           transaction_info: Transaction descriptor from a card or bank statement, such as `SQ *COFFEE SHOP`.
@@ -3668,28 +3618,26 @@ class BrandResource(SyncAPIResource):
 
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
-          high_confidence_only: Run extra verification so the returned brand matches the transaction with high
-              confidence.
+          high_confidence_only: Run extra checks so you only get a brand that matches with high confidence.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
           mcc: Merchant Category Code (MCC) from the transaction. Helps identify the type of
               business.
 
           phone: Merchant phone number from the transaction. Helps confirm the match.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -4612,31 +4560,30 @@ class BrandResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandSearchResponse:
-        """
-        Autocomplete brand names and domains as a user types, with up to 10 brands
-        ranked by popularity and a ready-to-use logo URL for each. Filter by country and
-        primary language. Pass a returned `domain` to `POST /brand` for the full brand
-        profile.
+        """Add brand autocomplete to any search box.
+
+        Get up to 10 brands as your user
+        types, ranked by popularity, each with a ready-to-use logo.
+
+        Pass a result's `domain` to `POST /brand` for the complete brand.
 
         Args:
-          query: Search term, matched against the fields in `queryBy`, such as `nike`,
-              `nike.com`, or `nik`.
+          query: Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`.
 
-          autocomplete: Match the search term as a prefix, so `nik` matches Nike while the user is still
-              typing. Set to `false` to match whole words only.
+          autocomplete: Match as the user types, so `stri` finds Stripe. Set to `false` to match whole
+              words only.
 
           country: Only return brands in this country, as an uppercase ISO 3166-1 alpha-2 code such
               as `US` or `GB`.
 
           language: Only return brands with this primary language, such as `english` or `french`.
 
-          query_by: Fields to match the search term against: `name`, `domain`, or both. Send a
-              comma-separated list or repeat the parameter.
+          query_by: Fields to search: `name`, `domain`, or both, as a comma-separated list.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          typo_tolerance: Maximum number of typos to tolerate when matching. `0` requires exact spelling.
+          typo_tolerance: How many typos to allow. `0` requires exact spelling.
 
           extra_headers: Send extra headers
 
@@ -4672,7 +4619,7 @@ class BrandResource(SyncAPIResource):
 
 class AsyncBrandResource(AsyncAPIResource):
     """
-    Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
+    Get a company's logos, colors, fonts, website styles, and social links from a single identifier.
     """
 
     @cached_property
@@ -4840,10 +4787,8 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           domain: Domain of the brand, such as `stripe.com`.
@@ -4853,23 +4798,21 @@ class AsyncBrandResource(AsyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -5269,10 +5212,8 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           name: Company name, such as `Apple Inc`.
@@ -5284,23 +5225,21 @@ class AsyncBrandResource(AsyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -5458,10 +5397,8 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           email: Work email address, such as `jane@stripe.com`. The brand is looked up from its
@@ -5472,23 +5409,21 @@ class AsyncBrandResource(AsyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -5721,10 +5656,8 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           ticker: Stock ticker symbol, such as `AAPL`.
@@ -5734,25 +5667,23 @@ class AsyncBrandResource(AsyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           ticker_exchange: Stock exchange code, such as `NASDAQ` or `LSE`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -5783,29 +5714,26 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           direct_url: Full `http` or `https` URL of the page to read, such as
-              `https://stripe.com/enterprise`. Only this page is fetched.
+              `https://stripe.com/enterprise`.
 
           type: Set to `by_direct_url` to extract brand data from a single page.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -6208,10 +6136,8 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandRetrieveResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, backdrops, description,
-        industries, address, stock listing, and social links. A `by_direct_url` lookup
-        reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+        logos, colors, backdrops, social links, and company details.
 
         Args:
           transaction_info: Transaction descriptor from a card or bank statement, such as `SQ *COFFEE SHOP`.
@@ -6225,28 +6151,26 @@ class AsyncBrandResource(AsyncAPIResource):
 
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
-          high_confidence_only: Run extra verification so the returned brand matches the transaction with high
-              confidence.
+          high_confidence_only: Run extra checks so you only get a brand that matches with high confidence.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
           mcc: Merchant Category Code (MCC) from the transaction. Helps identify the type of
               business.
 
           phone: Merchant phone number from the transaction. Helps confirm the match.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -6925,11 +6849,8 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           domain: Domain of the brand, such as `stripe.com`.
@@ -6939,23 +6860,21 @@ class AsyncBrandResource(AsyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -7354,11 +7273,8 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           name: Company name, such as `Apple Inc`.
@@ -7370,23 +7286,21 @@ class AsyncBrandResource(AsyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -7543,11 +7457,8 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           email: Work email address, such as `jane@stripe.com`. The brand is looked up from its
@@ -7558,23 +7469,21 @@ class AsyncBrandResource(AsyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -7806,11 +7715,8 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           ticker: Stock ticker symbol, such as `AAPL`.
@@ -7820,25 +7726,23 @@ class AsyncBrandResource(AsyncAPIResource):
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
           max_age_ms: Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           ticker_exchange: Stock exchange code, such as `NASDAQ` or `LSE`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -7868,30 +7772,26 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           direct_url: Full `http` or `https` URL of the page to read, such as
-              `https://stripe.com/enterprise`. Only this page is fetched.
+              `https://stripe.com/enterprise`.
 
           type: Set to `by_direct_url` to extract brand data from a single page.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -8293,11 +8193,8 @@ class AsyncBrandResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandLookupResponse:
         """
-        Look up a brand by domain, company name, work email, stock ticker, page URL, or
-        card transaction descriptor. Returns logos, colors, fonts, backdrops,
-        description, industries, address, stock listing, and social links, plus the
-        website's styleguide: typography, spacing, shadows, and button and card styles.
-        A `by_direct_url` lookup reads only that page.
+        Turn a domain, name, email, ticker, URL, or card transaction into a complete
+        brand: logos, colors, fonts, website styles, social links, and company details.
 
         Args:
           transaction_info: Transaction descriptor from a card or bank statement, such as `SQ *COFFEE SHOP`.
@@ -8311,28 +8208,26 @@ class AsyncBrandResource(AsyncAPIResource):
 
           force_language: Translate the brand's `title`, `description`, and `slogan` into this language.
 
-          high_confidence_only: Run extra verification so the returned brand matches the transaction with high
-              confidence.
+          high_confidence_only: Run extra checks so you only get a brand that matches with high confidence.
 
-          max_speed: Skip slower enrichment steps for a faster, less detailed response.
+          max_speed: Skip slower enrichment for a faster, less detailed response.
 
           mcc: Merchant Category Code (MCC) from the transaction. Helps identify the type of
               business.
 
           phone: Merchant phone number from the transaction. Helps confirm the match.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -9255,31 +9150,30 @@ class AsyncBrandResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BrandSearchResponse:
-        """
-        Autocomplete brand names and domains as a user types, with up to 10 brands
-        ranked by popularity and a ready-to-use logo URL for each. Filter by country and
-        primary language. Pass a returned `domain` to `POST /brand` for the full brand
-        profile.
+        """Add brand autocomplete to any search box.
+
+        Get up to 10 brands as your user
+        types, ranked by popularity, each with a ready-to-use logo.
+
+        Pass a result's `domain` to `POST /brand` for the complete brand.
 
         Args:
-          query: Search term, matched against the fields in `queryBy`, such as `nike`,
-              `nike.com`, or `nik`.
+          query: Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`.
 
-          autocomplete: Match the search term as a prefix, so `nik` matches Nike while the user is still
-              typing. Set to `false` to match whole words only.
+          autocomplete: Match as the user types, so `stri` finds Stripe. Set to `false` to match whole
+              words only.
 
           country: Only return brands in this country, as an uppercase ISO 3166-1 alpha-2 code such
               as `US` or `GB`.
 
           language: Only return brands with this primary language, such as `english` or `french`.
 
-          query_by: Fields to match the search term against: `name`, `domain`, or both. Send a
-              comma-separated list or repeat the parameter.
+          query_by: Fields to search: `name`, `domain`, or both, as a comma-separated list.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          typo_tolerance: Maximum number of typos to tolerate when matching. `0` requires exact spelling.
+          typo_tolerance: How many typos to allow. `0` requires exact spelling.
 
           extra_headers: Send extra headers
 

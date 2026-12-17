@@ -282,10 +282,9 @@ class WebSearchParams(TypedDict, total=False):
     """Restrict results to content published within this window."""
 
     highlights_options: Annotated[Optional[HighlightsOptions], PropertyInfo(alias="highlightsOptions")]
-    """
-    Return passages from each result page relevant to the top-level `query`; this
-    object only configures the output. Pages are read with the `markdownOptions`
-    settings.
+    """Return the passages of each result that match the top-level `query`.
+
+    Pages are read with the `markdownOptions` settings.
     """
 
     include_domains: Annotated[SequenceNotStr[str], PropertyInfo(alias="includeDomains")]
@@ -384,20 +383,20 @@ class WebSearchParams(TypedDict, total=False):
     """Number of results to return."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[TimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """`enabled` turns on zero data retention.
@@ -407,8 +406,9 @@ class WebSearchParams(TypedDict, total=False):
 
 
 class HighlightsOptions(TypedDict, total=False):
-    """
-    Return passages from each result page relevant to the top-level `query`; this object only configures the output. Pages are read with the `markdownOptions` settings.
+    """Return the passages of each result that match the top-level `query`.
+
+    Pages are read with the `markdownOptions` settings.
     """
 
     enabled: bool
@@ -422,7 +422,7 @@ class MarkdownOptionsPdf(TypedDict, total=False):
     """Whether to parse PDFs and which pages to read."""
 
     end: int
-    """Last page to parse. Defaults to the last page. Must be at least `start`."""
+    """Last page to parse. Defaults to the end of the document."""
 
     should_parse: Annotated[bool, PropertyInfo(alias="shouldParse")]
     """Parse PDF results. When `false`, PDF results fail with `WEBSITE_ACCESS_ERROR`."""
@@ -432,19 +432,17 @@ class MarkdownOptionsPdf(TypedDict, total=False):
 
 
 class MarkdownOptionsTimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, an
-    output that is not ready in time fails with `REQUEST_TIMEOUT` inside a 200
-    response under either behavior; 408 means the whole request could not respond by
-    the deadline.
+    `return-partial` returns whatever finished in time. `return-partial` requires at
+    least 5000 ms. On `POST /web/scrape`, a single late output fails with
+    `REQUEST_TIMEOUT` inside a 200 response either way.
     """
 
 
@@ -460,9 +458,8 @@ class MarkdownOptions(TypedDict, total=False):
     include_frames: Annotated[Union[bool, Literal["auto"]], PropertyInfo(alias="includeFrames")]
     """Which iframe contents to include in the Markdown.
 
-    `auto` inlines only iframes that hold page content, such as same-site documents,
-    framesets, job boards, forms, and embedded documents, and skips ads and widgets.
-    `true` inlines every iframe; `false` inlines none.
+    `auto` includes the ones that hold page content and skips ads and widgets.
+    `true` includes every iframe; `false` includes none.
     """
 
     include_images: Annotated[bool, PropertyInfo(alias="includeImages")]
@@ -474,8 +471,8 @@ class MarkdownOptions(TypedDict, total=False):
     max_age_ms: Annotated[Optional[int], PropertyInfo(alias="maxAgeMs")]
     """Maximum age of a cached result, in milliseconds.
 
-    `0` always fetches fresh. Defaults to 180 days (15552000000 ms) with Markdown,
-    or 365 days (31536000000 ms) with highlights only.
+    `0` always fetches fresh. Defaults to 180 days with Markdown, or 365 days with
+    highlights only.
     """
 
     pdf: MarkdownOptionsPdf
@@ -485,7 +482,7 @@ class MarkdownOptions(TypedDict, total=False):
     """Shorten inline base64 image data."""
 
     timeout_opts: Annotated[MarkdownOptionsTimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     use_main_content_only: Annotated[bool, PropertyInfo(alias="useMainContentOnly")]
     """Keep only the main content, without navigation, headers, footers, or sidebars."""
@@ -498,14 +495,13 @@ class MarkdownOptions(TypedDict, total=False):
 
 
 class TimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """

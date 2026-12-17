@@ -12,7 +12,7 @@ __all__ = ["NewsSearchResponse", "Data", "DataMatch", "DataSource", "Meta", "Key
 class DataMatch(BaseModel):
     """How the article relates to the company you searched for.
 
-    `null` for natural-language searches.
+    `null` for plain-language searches.
     """
 
     confidence: Optional[float] = None
@@ -20,8 +20,8 @@ class DataMatch(BaseModel):
 
     level: Literal["primary", "secondary"]
     """
-    `primary` when the article is mainly about the company; `secondary` when the
-    company is mentioned but is not the main subject.
+    `primary` when the article is mainly about the company, `secondary` when it only
+    mentions it.
     """
 
 
@@ -30,8 +30,8 @@ class DataSource(BaseModel):
 
     direct: bool
     """
-    Whether the article came directly from the publisher's own feed rather than
-    through an aggregator.
+    Whether the article came straight from the publisher's own feed instead of an
+    aggregator.
     """
 
     domain: str
@@ -45,7 +45,7 @@ class Data(BaseModel):
     id: str
     """Unique ID of the article.
 
-    It stays the same across requests, so you can use it to deduplicate.
+    Stays the same across requests, so you can deduplicate with it.
     """
 
     authors: List[str]
@@ -54,8 +54,7 @@ class Data(BaseModel):
     description: Optional[str] = None
     """Summary or excerpt of the article.
 
-    For natural-language searches, it includes the matching passages, up to 2,000
-    characters.
+    Plain-language searches include the matching passages, up to 2,000 characters.
     """
 
     image_url: Optional[str] = None
@@ -70,7 +69,7 @@ class Data(BaseModel):
     match: Optional[DataMatch] = None
     """How the article relates to the company you searched for.
 
-    `null` for natural-language searches.
+    `null` for plain-language searches.
     """
 
     published_at: Optional[datetime] = None
@@ -85,7 +84,7 @@ class Data(BaseModel):
     story_id: str
     """ID shared by articles that cover the same story on the same day.
 
-    Use it to group syndicated copies of one announcement across outlets.
+    Use it to group syndicated copies.
     """
 
     title: str
@@ -94,8 +93,8 @@ class Data(BaseModel):
     type: Literal["editorial", "press_release", "regulatory_filing", "advisory"]
     """Type of coverage.
 
-    Use it to separate independent reporting (`editorial`) from company-issued
-    content (`press_release`, `regulatory_filing`, `advisory`).
+    `editorial` is independent reporting; `press_release`, `regulatory_filing`, and
+    `advisory` are issued by companies.
     """
 
     url: str

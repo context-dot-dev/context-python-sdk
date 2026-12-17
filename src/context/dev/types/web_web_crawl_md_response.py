@@ -40,10 +40,7 @@ class Metadata(BaseModel):
     """Number of pages that failed."""
 
     num_skipped: int = FieldInfo(alias="numSkipped")
-    """
-    Number of URLs skipped: PDFs when `pdf.shouldParse` is `false`, URLs that do not
-    match `urlRegex`, and URLs that match `excludeUrlRegex`.
-    """
+    """Number of URLs skipped by your PDF and regex settings."""
 
     num_succeeded: int = FieldInfo(alias="numSucceeded")
     """Number of pages crawled successfully."""
@@ -97,7 +94,7 @@ class ResultMetadata(BaseModel):
     """URL fetched for this page."""
 
     additional_meta: Optional[Dict[str, Union[str, List[str]]]] = FieldInfo(alias="additionalMeta", default=None)
-    """Other non-social meta tags that don't have their own field."""
+    """Other meta tags that don't have their own field."""
 
     alternates: Optional[List[ResultMetadataAlternate]] = None
     """Alternate links from `link rel="alternate"` tags, as absolute URLs."""
@@ -109,28 +106,23 @@ class ResultMetadata(BaseModel):
     """Absolute canonical URL, when present."""
 
     description: Optional[str] = None
-    """Best available description, from standard, Open Graph, or Twitter meta tags."""
+    """Best description found on the page."""
 
     error_code: Optional[str] = None
-    """Why the page failed.
-
-    Present only when `success` is `false`: `WEBSITE_BLOCKED` (the site served an
-    anti-bot challenge or access wall), `WEBSITE_ACCESS_ERROR` (the page could not
-    be retrieved or had no usable content), `NOT_FOUND`, `UNSUPPORTED_CONTENT`,
-    `NO_PUBLISHED_MARKDOWN`, or `INTERNAL_ERROR`.
+    """
+    Why the page failed, such as `WEBSITE_BLOCKED` (an anti-bot or access wall),
+    `WEBSITE_ACCESS_ERROR` (the page couldn't be read), or `NOT_FOUND`. Present only
+    when `success` is `false`.
     """
 
     favicon: Optional[str] = None
     """Absolute favicon URL, when present."""
 
     headings: Optional[List[ResultMetadataHeading]] = None
-    """
-    Headings (`h1` to `h6`) in document order, from the full page before any
-    filtering. Up to 500. Omitted when the page has none.
-    """
+    """Headings (`h1` to `h6`) in page order, before any filtering. Up to 500."""
 
     image: Optional[str] = None
-    """Main preview image URL, from Open Graph, Twitter, or image meta tags."""
+    """Main preview image URL."""
 
     json_ld: Optional[List[Dict[str, object]]] = FieldInfo(alias="jsonLd", default=None)
     """JSON-LD structured data blocks parsed from the page."""
@@ -142,19 +134,19 @@ class ResultMetadata(BaseModel):
     """Page language, from the `html` `lang` attribute or language meta tags."""
 
     modified_time: Optional[str] = FieldInfo(alias="modifiedTime", default=None)
-    """Last-modified date or timestamp from page metadata, when present."""
+    """When the page was last modified, when present."""
 
     open_graph: Optional[Dict[str, Union[str, List[str]]]] = FieldInfo(alias="openGraph", default=None)
     """Open Graph tags, with the `og:` prefix removed and keys in camelCase."""
 
     published_time: Optional[str] = FieldInfo(alias="publishedTime", default=None)
-    """Publish date or timestamp from page metadata, when present."""
+    """When the page was published, when present."""
 
     robots: Optional[str] = None
     """`robots` meta directive, when present."""
 
     site_name: Optional[str] = FieldInfo(alias="siteName", default=None)
-    """Site or app name from page metadata."""
+    """Name of the site or app."""
 
     twitter: Optional[Dict[str, Union[str, List[str]]]] = None
     """Twitter card tags, with the `twitter:` prefix removed and keys in camelCase."""
@@ -196,7 +188,6 @@ class WebWebCrawlMdResponse(BaseModel):
 
     partial: Optional[bool] = None
     """
-    `true` when the deadline passed with `timeoutOpts.behavior` set to
-    `return-partial`. Only results finished in time are included. Partial results
-    are not cached.
+    `true` when time ran out with `return-partial`, so only the pages that finished
+    are included. Partial results are not cached.
     """

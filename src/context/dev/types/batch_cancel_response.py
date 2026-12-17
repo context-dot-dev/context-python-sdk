@@ -27,13 +27,12 @@ class Formats(BaseModel):
     """Formats requested for each page, as submitted in `input.data.formats`."""
 
     bytes: Optional[bool] = None
-    """Return the original HTTP response body."""
+    """Return the original file or response body, untouched."""
 
     changes: Optional[bool] = None
-    """
-    Report whether the page changed since your last scrape of this URL with the same
-    content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-    available with ZDR.
+    """Report whether the page changed since your last scrape.
+
+    Always reads the live page, so `maxAgeMs` is ignored. Not available with ZDR.
     """
 
     highlights: Optional[bool] = None
@@ -46,24 +45,20 @@ class Formats(BaseModel):
     """Return the images found on the page."""
 
     json_: Optional[bool] = FieldInfo(alias="json", default=None)
-    """
-    Return an object matching `jsonParams.schema`, extracted from the page text and
-    embedded data such as JSON-LD, meta tags, and framework state.
-    """
+    """Return structured data that matches your own schema (`jsonParams.schema`)."""
 
     markdown: Optional[bool] = None
-    """Return the page content, or a video transcript, as Markdown."""
+    """Return clean Markdown of the page, or a video's transcript."""
 
     network: Optional[bool] = None
     """
-    Return the responses from URLs matching `networkParams.urls` that finished
-    loading before the page was captured, such as the JSON behind prices. Raise
-    `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-    the cache.
+    Return the API responses a page loads, such as the JSON behind prices, from URLs
+    matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+    1 credit and skips the cache.
     """
 
     parse: Optional[bool] = None
-    """Return fields extracted with custom rules or a prebuilt parser, as `parsed`."""
+    """Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`."""
 
     product: Optional[bool] = None
     """Return product details such as name, price, and availability."""

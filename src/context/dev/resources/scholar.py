@@ -25,7 +25,7 @@ __all__ = ["ScholarResource", "AsyncScholarResource"]
 
 
 class ScholarResource(SyncAPIResource):
-    """Search full-text academic papers from arXiv and Europe PMC."""
+    """Search the full text of research papers from arXiv and Europe PMC."""
 
     @cached_property
     def with_raw_response(self) -> ScholarResourceWithRawResponse:
@@ -62,15 +62,15 @@ class ScholarResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ScholarSearchResponse:
-        """
-        Search the full text of papers from arXiv and Europe PMC by topic or question.
-        Each result includes the matching passage and a direct link to the full text.
-        Page through up to 250 matches, ranked by relevance or newest first.
+        """Search the full text of research papers from arXiv and Europe PMC.
+
+        Get the
+        passage that matches your question and a direct link to the full paper.
 
         Args:
-          query: Topic or question to search for. Append one `arxiv:`, `pmcid:`, `pmid:`, or
-              `doi:` ID to search within that paper, such as `protein folding pmid:34265844`,
-              or send the ID on its own.
+          query: Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:`
+              ID to search inside one paper, such as `protein folding pmid:34265844`, or send
+              just the ID.
 
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
 
@@ -78,11 +78,11 @@ class ScholarResource(SyncAPIResource):
 
           limit: Maximum number of papers to return per page.
 
-          sort: `relevance` puts the closest matches first; `date_desc` puts the newest papers
-              first, with undated papers last. Both orders apply to the top 250 matches.
+          sort: `relevance` puts the closest matches first. `date_desc` puts the newest first
+              and undated papers last. Both cover the top 250 matches.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           extra_headers: Send extra headers
 
@@ -113,7 +113,7 @@ class ScholarResource(SyncAPIResource):
 
 
 class AsyncScholarResource(AsyncAPIResource):
-    """Search full-text academic papers from arXiv and Europe PMC."""
+    """Search the full text of research papers from arXiv and Europe PMC."""
 
     @cached_property
     def with_raw_response(self) -> AsyncScholarResourceWithRawResponse:
@@ -150,15 +150,15 @@ class AsyncScholarResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ScholarSearchResponse:
-        """
-        Search the full text of papers from arXiv and Europe PMC by topic or question.
-        Each result includes the matching passage and a direct link to the full text.
-        Page through up to 250 matches, ranked by relevance or newest first.
+        """Search the full text of research papers from arXiv and Europe PMC.
+
+        Get the
+        passage that matches your question and a direct link to the full paper.
 
         Args:
-          query: Topic or question to search for. Append one `arxiv:`, `pmcid:`, `pmid:`, or
-              `doi:` ID to search within that paper, such as `protein folding pmid:34265844`,
-              or send the ID on its own.
+          query: Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:`
+              ID to search inside one paper, such as `protein folding pmid:34265844`, or send
+              just the ID.
 
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
 
@@ -166,11 +166,11 @@ class AsyncScholarResource(AsyncAPIResource):
 
           limit: Maximum number of papers to return per page.
 
-          sort: `relevance` puts the closest matches first; `date_desc` puts the newest papers
-              first, with undated papers last. Both orders apply to the top 250 matches.
+          sort: `relevance` puts the closest matches first. `date_desc` puts the newest first
+              and undated papers last. Both cover the top 250 matches.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           extra_headers: Send extra headers
 

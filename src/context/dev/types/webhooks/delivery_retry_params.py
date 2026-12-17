@@ -17,11 +17,11 @@ class DeliveryRetryParams(TypedDict, total=False):
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
     """Unique key for this retry.
 
-    Repeating the request with the same key does not send the payload again.
+    Sending the same key again never resends the payload.
     """

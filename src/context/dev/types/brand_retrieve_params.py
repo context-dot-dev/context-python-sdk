@@ -161,48 +161,46 @@ class BrandRetrieveByDomainRequest(TypedDict, total=False):
     max_age_ms: Annotated[int, PropertyInfo(alias="maxAgeMs")]
     """Maximum age of cached brand data, in milliseconds.
 
-    `0` always fetches fresh. Defaults to 90 days (7776000000 ms). Values above 1
-    year (31536000000 ms) are capped at 1 year.
+    `0` always fetches fresh. Defaults to 90 days, capped at 1 year.
     """
 
     max_speed: Annotated[bool, PropertyInfo(alias="maxSpeed")]
-    """Skip slower enrichment steps for a faster, less detailed response."""
+    """Skip slower enrichment for a faster, less detailed response."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[BrandRetrieveByDomainRequestTimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """
-    `enabled` turns off request logs and traces and keeps request and response
-    content out of usage logs. Brand data and hosted assets may still be stored.
-    Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+    `enabled` keeps this request out of logs and traces, and its content out of
+    usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+    organization, or returns 403 `ZDR_NOT_ENABLED`.
     """
 
 
 class BrandRetrieveByDomainRequestTimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """
 
 
@@ -585,48 +583,46 @@ class BrandRetrieveByNameRequest(TypedDict, total=False):
     max_age_ms: Annotated[int, PropertyInfo(alias="maxAgeMs")]
     """Maximum age of cached brand data, in milliseconds.
 
-    `0` always fetches fresh. Defaults to 90 days (7776000000 ms). Values above 1
-    year (31536000000 ms) are capped at 1 year.
+    `0` always fetches fresh. Defaults to 90 days, capped at 1 year.
     """
 
     max_speed: Annotated[bool, PropertyInfo(alias="maxSpeed")]
-    """Skip slower enrichment steps for a faster, less detailed response."""
+    """Skip slower enrichment for a faster, less detailed response."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[BrandRetrieveByNameRequestTimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """
-    `enabled` turns off request logs and traces and keeps request and response
-    content out of usage logs. Brand data and hosted assets may still be stored.
-    Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+    `enabled` keeps this request out of logs and traces, and its content out of
+    usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+    organization, or returns 403 `ZDR_NOT_ENABLED`.
     """
 
 
 class BrandRetrieveByNameRequestTimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """
 
 
@@ -769,48 +765,46 @@ class BrandRetrieveByEmailRequest(TypedDict, total=False):
     max_age_ms: Annotated[int, PropertyInfo(alias="maxAgeMs")]
     """Maximum age of cached brand data, in milliseconds.
 
-    `0` always fetches fresh. Defaults to 90 days (7776000000 ms). Values above 1
-    year (31536000000 ms) are capped at 1 year.
+    `0` always fetches fresh. Defaults to 90 days, capped at 1 year.
     """
 
     max_speed: Annotated[bool, PropertyInfo(alias="maxSpeed")]
-    """Skip slower enrichment steps for a faster, less detailed response."""
+    """Skip slower enrichment for a faster, less detailed response."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[BrandRetrieveByEmailRequestTimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """
-    `enabled` turns off request logs and traces and keeps request and response
-    content out of usage logs. Brand data and hosted assets may still be stored.
-    Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+    `enabled` keeps this request out of logs and traces, and its content out of
+    usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+    organization, or returns 403 `ZDR_NOT_ENABLED`.
     """
 
 
 class BrandRetrieveByEmailRequestTimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """
 
 
@@ -950,24 +944,23 @@ class BrandRetrieveByTickerRequest(TypedDict, total=False):
     max_age_ms: Annotated[int, PropertyInfo(alias="maxAgeMs")]
     """Maximum age of cached brand data, in milliseconds.
 
-    `0` always fetches fresh. Defaults to 90 days (7776000000 ms). Values above 1
-    year (31536000000 ms) are capped at 1 year.
+    `0` always fetches fresh. Defaults to 90 days, capped at 1 year.
     """
 
     max_speed: Annotated[bool, PropertyInfo(alias="maxSpeed")]
-    """Skip slower enrichment steps for a faster, less detailed response."""
+    """Skip slower enrichment for a faster, less detailed response."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     ticker_exchange: Literal[
@@ -1047,27 +1040,26 @@ class BrandRetrieveByTickerRequest(TypedDict, total=False):
     """Stock exchange code, such as `NASDAQ` or `LSE`."""
 
     timeout_opts: Annotated[BrandRetrieveByTickerRequestTimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """
-    `enabled` turns off request logs and traces and keeps request and response
-    content out of usage logs. Brand data and hosted assets may still be stored.
-    Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+    `enabled` keeps this request out of logs and traces, and its content out of
+    usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+    organization, or returns 403 `ZDR_NOT_ENABLED`.
     """
 
 
 class BrandRetrieveByTickerRequestTimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """
 
 
@@ -1075,47 +1067,46 @@ class BrandRetrieveByDirectURLRequest(TypedDict, total=False):
     direct_url: Required[str]
     """
     Full `http` or `https` URL of the page to read, such as
-    `https://stripe.com/enterprise`. Only this page is fetched.
+    `https://stripe.com/enterprise`.
     """
 
     type: Required[Literal["by_direct_url"]]
     """Set to `by_direct_url` to extract brand data from a single page."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[BrandRetrieveByDirectURLRequestTimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """
-    `enabled` turns off request logs and traces and keeps request and response
-    content out of usage logs. Brand data and hosted assets may still be stored.
-    Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+    `enabled` keeps this request out of logs and traces, and its content out of
+    usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+    organization, or returns 403 `ZDR_NOT_ENABLED`.
     """
 
 
 class BrandRetrieveByDirectURLRequestTimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """
 
 
@@ -1504,13 +1495,10 @@ class BrandRetrieveFromTransactionRequest(TypedDict, total=False):
     """Translate the brand's `title`, `description`, and `slogan` into this language."""
 
     high_confidence_only: bool
-    """
-    Run extra verification so the returned brand matches the transaction with high
-    confidence.
-    """
+    """Run extra checks so you only get a brand that matches with high confidence."""
 
     max_speed: Annotated[bool, PropertyInfo(alias="maxSpeed")]
-    """Skip slower enrichment steps for a faster, less detailed response."""
+    """Skip slower enrichment for a faster, less detailed response."""
 
     mcc: Union[str, float]
     """Merchant Category Code (MCC) from the transaction.
@@ -1522,40 +1510,39 @@ class BrandRetrieveFromTransactionRequest(TypedDict, total=False):
     """Merchant phone number from the transaction. Helps confirm the match."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[BrandRetrieveFromTransactionRequestTimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """
-    `enabled` turns off request logs and traces and keeps request and response
-    content out of usage logs. Brand data and hosted assets may still be stored.
-    Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+    `enabled` keeps this request out of logs and traces, and its content out of
+    usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+    organization, or returns 403 `ZDR_NOT_ENABLED`.
     """
 
 
 class BrandRetrieveFromTransactionRequestTimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """
 
 

@@ -16,7 +16,7 @@ class FeedbackSubmitParams(TypedDict, total=False):
     """Kind of issue.
 
     Use `quality_degradation` for wrong or incomplete results and `bad_brand` for
-    wrong or outdated brand data, such as a logo or colors.
+    wrong or outdated brand data.
     """
 
     note: Required[str]
@@ -27,18 +27,18 @@ class FeedbackSubmitParams(TypedDict, total=False):
 
     request_id: str
     """
-    ID of the API call the feedback is about, from its `request_id` or
-    `X-Request-Id` header. Send this, `url`, or both.
+    ID of the API call you're reporting, from its `request_id` or `X-Request-Id`
+    header. Send this, `url`, or both.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     url: str
-    """URL the feedback is about, such as one page of a crawl or a docs page.
+    """URL you're reporting, such as a crawled page or a docs page.
 
     Send this, `request_id`, or both.
     """

@@ -19,7 +19,9 @@ __all__ = ["WebhooksResource", "AsyncWebhooksResource"]
 class WebhooksResource(SyncAPIResource):
     @cached_property
     def deliveries(self) -> DeliveriesResource:
-        """Inspect and retry batch and monitor webhook deliveries."""
+        """
+        See every webhook delivery for your batches and monitors, and resend the ones you missed.
+        """
         return DeliveriesResource(self._client)
 
     @cached_property
@@ -45,7 +47,9 @@ class WebhooksResource(SyncAPIResource):
 class AsyncWebhooksResource(AsyncAPIResource):
     @cached_property
     def deliveries(self) -> AsyncDeliveriesResource:
-        """Inspect and retry batch and monitor webhook deliveries."""
+        """
+        See every webhook delivery for your batches and monitors, and resend the ones you missed.
+        """
         return AsyncDeliveriesResource(self._client)
 
     @cached_property
@@ -74,7 +78,9 @@ class WebhooksResourceWithRawResponse:
 
     @cached_property
     def deliveries(self) -> DeliveriesResourceWithRawResponse:
-        """Inspect and retry batch and monitor webhook deliveries."""
+        """
+        See every webhook delivery for your batches and monitors, and resend the ones you missed.
+        """
         return DeliveriesResourceWithRawResponse(self._webhooks.deliveries)
 
 
@@ -84,7 +90,9 @@ class AsyncWebhooksResourceWithRawResponse:
 
     @cached_property
     def deliveries(self) -> AsyncDeliveriesResourceWithRawResponse:
-        """Inspect and retry batch and monitor webhook deliveries."""
+        """
+        See every webhook delivery for your batches and monitors, and resend the ones you missed.
+        """
         return AsyncDeliveriesResourceWithRawResponse(self._webhooks.deliveries)
 
 
@@ -94,7 +102,9 @@ class WebhooksResourceWithStreamingResponse:
 
     @cached_property
     def deliveries(self) -> DeliveriesResourceWithStreamingResponse:
-        """Inspect and retry batch and monitor webhook deliveries."""
+        """
+        See every webhook delivery for your batches and monitors, and resend the ones you missed.
+        """
         return DeliveriesResourceWithStreamingResponse(self._webhooks.deliveries)
 
 
@@ -104,5 +114,7 @@ class AsyncWebhooksResourceWithStreamingResponse:
 
     @cached_property
     def deliveries(self) -> AsyncDeliveriesResourceWithStreamingResponse:
-        """Inspect and retry batch and monitor webhook deliveries."""
+        """
+        See every webhook delivery for your batches and monitors, and resend the ones you missed.
+        """
         return AsyncDeliveriesResourceWithStreamingResponse(self._webhooks.deliveries)

@@ -29,8 +29,8 @@ class WebAnswersResponse(BaseModel):
 
     sources: List[str]
     """
-    URLs of the pages and company or profile records read for the answer, followed
-    by URLs cited in `json_content`.
+    URLs of the pages and company or person records read for the answer, then URLs
+    cited in it.
     """
 
     key_metadata: Optional[KeyMetadata] = None
@@ -38,6 +38,6 @@ class WebAnswersResponse(BaseModel):
 
     partial: Optional[bool] = None
     """
-    `true` when the answer is incomplete because the deadline ended research or a
-    requested list item has no researched values.
+    `true` when the answer is incomplete: time ran out, or a list item has no
+    researched values.
     """

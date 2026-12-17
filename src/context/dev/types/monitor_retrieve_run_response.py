@@ -33,10 +33,7 @@ class MonitorRetrieveRunResponse(BaseModel):
     """Unique ID of the run."""
 
     baseline_created: bool
-    """
-    `true` when this run captured the monitor's baseline instead of checking for
-    changes.
-    """
+    """`true` when this run recorded the baseline instead of checking for changes."""
 
     change_detected: bool
     """Whether the run detected a change."""
@@ -57,13 +54,13 @@ class MonitorRetrieveRunResponse(BaseModel):
     """
 
     run_type: Literal["baseline", "scheduled"]
-    """
-    `baseline` runs capture a fresh baseline after creation or a target or detection
-    change. `scheduled` runs, including on-demand ones, check for changes.
+    """`baseline` runs record a fresh starting point.
+
+    `scheduled` runs, including on-demand ones, check for changes.
     """
 
     status: Literal["queued", "running", "completed", "failed", "skipped"]
-    """Run status. `skipped` runs never executed; `skip_reason` says why."""
+    """Run status. `skipped` runs never started; `skip_reason` says why."""
 
     target_type: Literal["page", "sitemap", "extract", "search"]
     """Type of target the monitor watches."""
@@ -80,18 +77,19 @@ class MonitorRetrieveRunResponse(BaseModel):
     """Credits this request used and your remaining balance."""
 
     skip_reason: Optional[Literal["insufficient_credits", "monitor_paused", "superseded"]] = None
-    """
-    Why the run was skipped; `superseded` means a concurrent run took its place or
-    the monitor was deleted. `null` unless `status` is `skipped`.
+    """Why the run was skipped.
+
+    `superseded` means another run took its place or the monitor was deleted. `null`
+    unless `status` is `skipped`.
     """
 
     started_at: Optional[datetime] = None
     """When the run started. `null` until it starts."""
 
     webhook_deliveries: Optional[List[WebhookDelivery]] = None
-    """Webhook deliveries for this run, one per subscribed event that fired.
+    """Webhook deliveries for this run, one per event.
 
-    Omitted when no delivery was attempted.
+    Omitted when none were attempted.
     """
 
     webhook_delivery: Optional[WebhookDelivery] = None

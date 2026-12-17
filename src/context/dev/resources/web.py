@@ -80,33 +80,29 @@ class WebResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebAnswersResponse:
         """
-        Research a task across the live web and Context.dev's company and people data,
-        and get the answer in the JSON shape you provide, with the URLs it used. `fast`
-        (10 credits) suits short lookups; `ultra` (100 credits, the default) reads more
-        sources for deeper research.
+        Ask anything and get a researched answer in the exact JSON shape you want, with
+        sources. Draws on the live web, 1 billion people, and 100 million companies.
 
         Args:
-          task: What to research, in plain language, up to 2000 characters. Include domains or
-              URLs to focus the research.
+          task: What to research, in plain language, up to 2000 characters. Add domains or URLs
+              to focus the research.
 
-          controls: Limit which sites the research can search, read, and cite.
+          controls: Choose which sites the research can use.
 
-          json_format: Example of the answer object to return, not a JSON Schema. Up to 8 levels deep,
-              500 values, and 16,000 characters. Values that cannot be found come back as
-              `null`. Defaults to `{ "result": "" }`.
+          json_format: Example of the answer you want back, not a JSON Schema. Values that can't be
+              found come back as `null`. Up to 8 levels deep, 500 values, and 16,000
+              characters. Defaults to `{ "result": "" }`.
 
-          mode: `fast` prioritizes speed and adds extra verification for people and companies;
-              `ultra` searches and reads more sources for deeper research. Defaults to
-              `ultra`.
+          mode: `fast` (10 credits) answers quickly, in up to 30 seconds. `ultra` (100 credits,
+              the default) reads more sources for deeper research, in up to 50 seconds.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -156,18 +152,18 @@ class WebResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebExtractCompetitorsResponse:
         """
-        Find a company's direct competitors from its website and web search results.
-        Each competitor comes with a confidence level and the search results behind it.
+        Find a company's direct competitors in one call, each with a confidence level
+        and the search results behind it.
 
         Args:
           domain: Company domain, such as `stripe.com`. Full URLs are reduced to their domain.
 
           num_competitors: Exact number of direct competitors to return.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -221,9 +217,8 @@ class WebResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebExtractStyleguideResponse:
         """
-        Extract a website's design system: colors, typography, spacing, shadows, button
-        and card styles, and downloadable font files. Every component style includes
-        ready-to-use CSS.
+        Turn any website into a design system: colors, typography, spacing, shadows,
+        buttons, cards, and font files, with ready-to-use CSS.
 
         Args:
           color_scheme: Emulate a light or dark color scheme. Each scheme is cached separately.
@@ -234,21 +229,19 @@ class WebResource(SyncAPIResource):
               not both.
 
           max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          policies: Comma-separated access policy IDs to apply; each URL must pass all of them.
-              Requires access policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: Comma-separated IDs of access policies to apply. A URL must pass all of them.
+              Access policies must be enabled for your organization.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -307,40 +300,41 @@ class WebResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebMapURLsResponse:
         """
-        Map up to 100,000 URLs on a domain, with titles, descriptions, keywords, and
-        language when available. Filter with regex patterns, or rank by topic with
-        `search` for 1 extra credit. Newly discovered URLs can lack metadata.
+        Map up to 100,000 URLs on a site in one call, with titles, descriptions,
+        keywords, and language. Filter by regex or rank by topic.
+
+        Newly discovered URLs can lack metadata.
 
         Args:
           domain: Domain to map, such as `stripe.com`.
 
-          custom_proxy: Your own HTTP proxy. The site is fetched only through it and skips the cache.
+          custom_proxy: Your own HTTP proxy. The site is fetched only through it, uncached.
 
           exclude_url_regex: Leave out URLs matching this regex, even when they match `urlRegex`.
 
-          headers: HTTP headers to send to the target site. Headers that carry credentials, such as
-              `Cookie` or `Authorization`, skip the cache.
+          headers: HTTP headers to send to the site. Credentials such as `Cookie` or
+              `Authorization` skip the cache.
 
           include_subdomains: Include URLs on subdomains.
 
-          max_age_ms: Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
-              year (31536000000 ms). `0` fetches fresh.
+          max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
+              Defaults to 2 days.
 
           max_links: Maximum number of URLs to return.
 
-          policies: Comma-separated access policy IDs to apply; each URL must pass all of them.
-              Requires access policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: Comma-separated IDs of access policies to apply. A URL must pass all of them.
+              Access policies must be enabled for your organization.
 
-          search: Filter URLs by a topic or phrase, most relevant first.
+          search: Topic or phrase to look for. Returns matching URLs, most relevant first. Adds 1
+              credit.
 
-          sitemap_url: Fetch this sitemap instead of discovering sitemaps. Must belong to the domain or
-              a subdomain.
+          sitemap_url: Use this sitemap instead of discovering one. Must be on the domain or a
+              subdomain.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           url_regex: Only return URLs matching this regex. Only matches count toward `maxLinks`.
 
@@ -413,56 +407,49 @@ class WebResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebScrapeResponse:
         """
-        Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed
-        fields, product data, highlights, or schema-matched JSON in one request. Choose
-        the outputs in `formats`; each one succeeds or fails on its own. Add
-        `formats.changes` to learn whether a page changed since your last scrape.
-        Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
+        Get HTML, Markdown, screenshots, images, bytes, and structured fields in one
+        request. PDFs, DOCX, Excel, and 40+ other file types supported.
 
-        Basic Markdown and HTML scrapes also work without an API key, with rate limits.
-        Other outputs and options need an API key.
+        Basic HTML and Markdown scrapes work without an API key, with rate limits.
 
         Args:
           url: Public HTTP or HTTPS URL to scrape.
 
-          changes_params: Options for the `changes` output. Requires `formats.changes: true`.
+          changes_params: Options for the `changes` output. Use with `formats.changes: true`.
 
-          formats: Outputs to return. Set at least one to `true`. Defaults to Markdown only
-              (`{ "markdown": true }`) when omitted.
+          formats: Outputs to return. Turn on as many as you need in one request. Defaults to
+              Markdown (`{ "markdown": true }`).
 
-          highlights_params: Query for the `highlights` output. Required when `formats.highlights` is `true`,
-              and allowed only then.
+          highlights_params: Query for the `highlights` output. Required with `formats.highlights: true`.
 
-          image_params: Options for the `images` output. Requires `formats.images: true`.
+          image_params: Options for the `images` output. Use with `formats.images: true`.
 
-          json_params: Schema and instructions for the `json` output. Required when `formats.json` is
-              `true`, and allowed only then.
+          json_params: Schema and instructions for the `json` output. Required with
+              `formats.json: true`.
 
-          markdown_params: Options for the `markdown` output. Requires `formats.markdown: true`.
+          markdown_params: Options for the `markdown` output. Use with `formats.markdown: true`.
 
           max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-              Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+              Defaults to 3 days.
 
-          network_params: URL patterns for the `network` output. Required when `formats.network` is
-              `true`, and allowed only then.
+          network_params: URL patterns for the `network` output. Required with `formats.network: true`.
 
-          parse_params: Custom rules or a prebuilt parser for the `parsed` output. Required when
-              `formats.parse` is `true`, and allowed only then.
+          parse_params: Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+              `formats.parse: true`.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          product_params: Options for the `product` output. Requires `formats.product: true`.
+          product_params: Options for the `product` output. Use with `formats.product: true`.
 
-          screenshot_params: Options for the `screenshot` output. Requires `formats.screenshot: true`.
+          screenshot_params: Options for the `screenshot` output. Use with `formats.screenshot: true`.
 
-          shared_params: Browser and content settings shared by all outputs.
+          shared_params: Browser and content settings for every output.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -738,13 +725,13 @@ class WebResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebScreenshotResponse:
         """
-        Capture a screenshot of a website's home page, a page type such as pricing, or
-        an exact URL. Returns the visible viewport, a scroll slice, or the full page.
+        Screenshot any website: its home page, a page type such as pricing, or an exact
+        URL. Capture the viewport, a slice, or the full page.
 
         Args:
           clear_popups: Dismiss cookie banners and close other popups and overlays before capture.
 
-          color_scheme: Emulate a light or dark color scheme.
+          color_scheme: View the page in light or dark mode.
 
           country: Country to fetch from, as an ISO 3166-1 alpha-2 code.
 
@@ -763,7 +750,7 @@ class WebResource(SyncAPIResource):
               return the image as a data URL.
 
           max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-              Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+              Defaults to 1 day.
 
           page: Capture this type of page instead of the home page. Context.dev finds it among
               the domain's links, in 30 languages. Only with `domain`.
@@ -772,16 +759,16 @@ class WebResource(SyncAPIResource):
               from the top. Step by the viewport height, such as `0`, `1080`, `2160`, to walk
               a long page. The last slice can be shorter. Overrides `fullScreenshot`.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           viewport: Browser viewport size in pixels.
 
           wait_for_ms: Time to wait after the page loads before capturing, in milliseconds. `0` waits
-              500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-              or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+              500 ms. `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the
+              request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -1174,11 +1161,11 @@ class WebResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebSearchResponse:
         """
-        Search the web and get ranked results, with optional page Markdown or
-        query-relevant passages for each one. Supports search operators and filters for
-        domain, freshness, country, and language.
+        Search the entire internet and get ranked results, with full-page Markdown or
+        just the passages that match your query. Filter by domain, freshness, country,
+        and language.
 
-        Basic searches also work without an API key, with rate limits. Markdown and
+        Basic searches work without an API key, with rate limits. Markdown and
         highlights need an API key.
 
         Args:
@@ -1194,9 +1181,8 @@ class WebResource(SyncAPIResource):
 
           freshness: Restrict results to content published within this window.
 
-          highlights_options: Return passages from each result page relevant to the top-level `query`; this
-              object only configures the output. Pages are read with the `markdownOptions`
-              settings.
+          highlights_options: Return the passages of each result that match the top-level `query`. Pages are
+              read with the `markdownOptions` settings.
 
           include_domains: Only return results from these domains, such as `arxiv.org`.
 
@@ -1207,14 +1193,13 @@ class WebResource(SyncAPIResource):
 
           num_results: Number of results to return.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -1495,31 +1480,29 @@ class WebResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebWebCrawlMdResponse:
-        """
-        Crawl up to 500 pages from a start URL and get each page back as Markdown with
-        metadata. Control scope with depth limits, regex patterns, and subdomain rules.
-        For larger crawls, use a batch.
+        """Give it one URL and get up to 500 pages back as clean Markdown.
+
+        Control the
+        crawl by depth, path, and subdomain. Need more? Batches crawl up to 100,000.
 
         Args:
           url: Start URL, including `http://` or `https://`.
 
           country: Country to fetch from, as an ISO 3166-1 alpha-2 code.
 
-          custom_proxy: Your own HTTP proxy. Pages are fetched only through it and skip the cache.
-              Cannot be combined with `country`.
+          custom_proxy: Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be
+              combined with `country`.
 
           exclude_selectors: Remove elements matching these CSS selectors. Overrides `includeSelectors`.
 
-          exclude_url_regex: Never follow or scrape URLs matching this regex, even when they match
-              `urlRegex`. The start URL is always scraped.
+          exclude_url_regex: Skip URLs matching this regex, even when they match `urlRegex`. The start URL is
+              always scraped.
 
-          follow_subdomains: Follow links to subdomains of the start URL's domain, such as `docs.example.com`
-              from `example.com`. `www` and the apex domain always count as the same site.
+          follow_subdomains: Follow links to subdomains, such as `docs.example.com` from `example.com`.
 
-          include_frames: Which iframe contents to include in each page's Markdown. `auto` inlines only
-              iframes that hold page content, such as same-site documents, framesets, job
-              boards, forms, and embedded documents, and skips ads and widgets. `true` inlines
-              every iframe; `false` inlines none.
+          include_frames: Which iframes to include in each page's Markdown. `auto` includes the ones that
+              hold page content and skips ads and widgets. `true` includes every iframe;
+              `false` includes none.
 
           include_images: Include image references in the Markdown (`html-conversion` only).
 
@@ -1528,7 +1511,7 @@ class WebResource(SyncAPIResource):
           include_selectors: Keep only elements matching these CSS selectors.
 
           max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-              Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+              Defaults to 1 day.
 
           max_depth: Maximum link depth from the start URL. `0` crawls only the start URL. Omit for
               no depth limit.
@@ -1537,34 +1520,31 @@ class WebResource(SyncAPIResource):
 
           pdf: Whether to parse PDFs and which pages to read.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          settle_animations: Wait briefly for CSS animations and transitions to settle before reading each
-              page.
+          settle_animations: Let CSS animations and transitions settle before reading each page.
 
           shorten_base64_images: Shorten inline base64 image data (`html-conversion` only).
 
-          source_preference: Markdown sources in order of preference: `html-conversion` converts the page
-              HTML, `markdown-direct` uses Markdown the site publishes.
+          source_preference: Where to get the Markdown, in order of preference. `html-conversion` converts
+              the page; `markdown-direct` uses Markdown the site publishes.
 
-          stop_after_ms: Soft time budget for the crawl, in milliseconds. When it runs out, the crawl
-              returns the pages collected so far. Larger values are capped at 110 seconds.
+          stop_after_ms: Time budget for the crawl, in milliseconds. When it runs out, you get the pages
+              collected so far.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          url_regex: Only follow and scrape URLs matching this regex. A prefix pattern of the form
-              `^<start URL>` also follows a redirect of the start page.
+          url_regex: Only crawl URLs matching this regex.
 
           use_main_content_only: Keep only the main content, without navigation, headers, footers, or sidebars.
 
-          wait_for_ms: Time to wait after each page loads before reading it, in milliseconds. `0` waits
-              500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-              or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+          wait_for_ms: Time to wait after each page loads, in milliseconds. `timeoutOpts.milliseconds`
+              must be at least 10000 ms longer, or the request fails with
+              `TIMEOUT_TOO_SHORT_FOR_WAIT`.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -1655,33 +1635,29 @@ class AsyncWebResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebAnswersResponse:
         """
-        Research a task across the live web and Context.dev's company and people data,
-        and get the answer in the JSON shape you provide, with the URLs it used. `fast`
-        (10 credits) suits short lookups; `ultra` (100 credits, the default) reads more
-        sources for deeper research.
+        Ask anything and get a researched answer in the exact JSON shape you want, with
+        sources. Draws on the live web, 1 billion people, and 100 million companies.
 
         Args:
-          task: What to research, in plain language, up to 2000 characters. Include domains or
-              URLs to focus the research.
+          task: What to research, in plain language, up to 2000 characters. Add domains or URLs
+              to focus the research.
 
-          controls: Limit which sites the research can search, read, and cite.
+          controls: Choose which sites the research can use.
 
-          json_format: Example of the answer object to return, not a JSON Schema. Up to 8 levels deep,
-              500 values, and 16,000 characters. Values that cannot be found come back as
-              `null`. Defaults to `{ "result": "" }`.
+          json_format: Example of the answer you want back, not a JSON Schema. Values that can't be
+              found come back as `null`. Up to 8 levels deep, 500 values, and 16,000
+              characters. Defaults to `{ "result": "" }`.
 
-          mode: `fast` prioritizes speed and adds extra verification for people and companies;
-              `ultra` searches and reads more sources for deeper research. Defaults to
-              `ultra`.
+          mode: `fast` (10 credits) answers quickly, in up to 30 seconds. `ultra` (100 credits,
+              the default) reads more sources for deeper research, in up to 50 seconds.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -1731,18 +1707,18 @@ class AsyncWebResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebExtractCompetitorsResponse:
         """
-        Find a company's direct competitors from its website and web search results.
-        Each competitor comes with a confidence level and the search results behind it.
+        Find a company's direct competitors in one call, each with a confidence level
+        and the search results behind it.
 
         Args:
           domain: Company domain, such as `stripe.com`. Full URLs are reduced to their domain.
 
           num_competitors: Exact number of direct competitors to return.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -1796,9 +1772,8 @@ class AsyncWebResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebExtractStyleguideResponse:
         """
-        Extract a website's design system: colors, typography, spacing, shadows, button
-        and card styles, and downloadable font files. Every component style includes
-        ready-to-use CSS.
+        Turn any website into a design system: colors, typography, spacing, shadows,
+        buttons, cards, and font files, with ready-to-use CSS.
 
         Args:
           color_scheme: Emulate a light or dark color scheme. Each scheme is cached separately.
@@ -1809,21 +1784,19 @@ class AsyncWebResource(AsyncAPIResource):
               not both.
 
           max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-              Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-              capped at 1 year.
+              Defaults to 90 days, capped at 1 year.
 
-          policies: Comma-separated access policy IDs to apply; each URL must pass all of them.
-              Requires access policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: Comma-separated IDs of access policies to apply. A URL must pass all of them.
+              Access policies must be enabled for your organization.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          zdr: `enabled` turns off request logs and traces and keeps request and response
-              content out of usage logs. Brand data and hosted assets may still be stored.
-              Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          zdr: `enabled` keeps this request out of logs and traces, and its content out of
+              usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+              organization, or returns 403 `ZDR_NOT_ENABLED`.
 
           extra_headers: Send extra headers
 
@@ -1882,40 +1855,41 @@ class AsyncWebResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebMapURLsResponse:
         """
-        Map up to 100,000 URLs on a domain, with titles, descriptions, keywords, and
-        language when available. Filter with regex patterns, or rank by topic with
-        `search` for 1 extra credit. Newly discovered URLs can lack metadata.
+        Map up to 100,000 URLs on a site in one call, with titles, descriptions,
+        keywords, and language. Filter by regex or rank by topic.
+
+        Newly discovered URLs can lack metadata.
 
         Args:
           domain: Domain to map, such as `stripe.com`.
 
-          custom_proxy: Your own HTTP proxy. The site is fetched only through it and skips the cache.
+          custom_proxy: Your own HTTP proxy. The site is fetched only through it, uncached.
 
           exclude_url_regex: Leave out URLs matching this regex, even when they match `urlRegex`.
 
-          headers: HTTP headers to send to the target site. Headers that carry credentials, such as
-              `Cookie` or `Authorization`, skip the cache.
+          headers: HTTP headers to send to the site. Credentials such as `Cookie` or
+              `Authorization` skip the cache.
 
           include_subdomains: Include URLs on subdomains.
 
-          max_age_ms: Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
-              year (31536000000 ms). `0` fetches fresh.
+          max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
+              Defaults to 2 days.
 
           max_links: Maximum number of URLs to return.
 
-          policies: Comma-separated access policy IDs to apply; each URL must pass all of them.
-              Requires access policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: Comma-separated IDs of access policies to apply. A URL must pass all of them.
+              Access policies must be enabled for your organization.
 
-          search: Filter URLs by a topic or phrase, most relevant first.
+          search: Topic or phrase to look for. Returns matching URLs, most relevant first. Adds 1
+              credit.
 
-          sitemap_url: Fetch this sitemap instead of discovering sitemaps. Must belong to the domain or
-              a subdomain.
+          sitemap_url: Use this sitemap instead of discovering one. Must be on the domain or a
+              subdomain.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           url_regex: Only return URLs matching this regex. Only matches count toward `maxLinks`.
 
@@ -1988,56 +1962,49 @@ class AsyncWebResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebScrapeResponse:
         """
-        Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed
-        fields, product data, highlights, or schema-matched JSON in one request. Choose
-        the outputs in `formats`; each one succeeds or fails on its own. Add
-        `formats.changes` to learn whether a page changed since your last scrape.
-        Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
+        Get HTML, Markdown, screenshots, images, bytes, and structured fields in one
+        request. PDFs, DOCX, Excel, and 40+ other file types supported.
 
-        Basic Markdown and HTML scrapes also work without an API key, with rate limits.
-        Other outputs and options need an API key.
+        Basic HTML and Markdown scrapes work without an API key, with rate limits.
 
         Args:
           url: Public HTTP or HTTPS URL to scrape.
 
-          changes_params: Options for the `changes` output. Requires `formats.changes: true`.
+          changes_params: Options for the `changes` output. Use with `formats.changes: true`.
 
-          formats: Outputs to return. Set at least one to `true`. Defaults to Markdown only
-              (`{ "markdown": true }`) when omitted.
+          formats: Outputs to return. Turn on as many as you need in one request. Defaults to
+              Markdown (`{ "markdown": true }`).
 
-          highlights_params: Query for the `highlights` output. Required when `formats.highlights` is `true`,
-              and allowed only then.
+          highlights_params: Query for the `highlights` output. Required with `formats.highlights: true`.
 
-          image_params: Options for the `images` output. Requires `formats.images: true`.
+          image_params: Options for the `images` output. Use with `formats.images: true`.
 
-          json_params: Schema and instructions for the `json` output. Required when `formats.json` is
-              `true`, and allowed only then.
+          json_params: Schema and instructions for the `json` output. Required with
+              `formats.json: true`.
 
-          markdown_params: Options for the `markdown` output. Requires `formats.markdown: true`.
+          markdown_params: Options for the `markdown` output. Use with `formats.markdown: true`.
 
           max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-              Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+              Defaults to 3 days.
 
-          network_params: URL patterns for the `network` output. Required when `formats.network` is
-              `true`, and allowed only then.
+          network_params: URL patterns for the `network` output. Required with `formats.network: true`.
 
-          parse_params: Custom rules or a prebuilt parser for the `parsed` output. Required when
-              `formats.parse` is `true`, and allowed only then.
+          parse_params: Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+              `formats.parse: true`.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          product_params: Options for the `product` output. Requires `formats.product: true`.
+          product_params: Options for the `product` output. Use with `formats.product: true`.
 
-          screenshot_params: Options for the `screenshot` output. Requires `formats.screenshot: true`.
+          screenshot_params: Options for the `screenshot` output. Use with `formats.screenshot: true`.
 
-          shared_params: Browser and content settings shared by all outputs.
+          shared_params: Browser and content settings for every output.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -2313,13 +2280,13 @@ class AsyncWebResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebScreenshotResponse:
         """
-        Capture a screenshot of a website's home page, a page type such as pricing, or
-        an exact URL. Returns the visible viewport, a scroll slice, or the full page.
+        Screenshot any website: its home page, a page type such as pricing, or an exact
+        URL. Capture the viewport, a slice, or the full page.
 
         Args:
           clear_popups: Dismiss cookie banners and close other popups and overlays before capture.
 
-          color_scheme: Emulate a light or dark color scheme.
+          color_scheme: View the page in light or dark mode.
 
           country: Country to fetch from, as an ISO 3166-1 alpha-2 code.
 
@@ -2338,7 +2305,7 @@ class AsyncWebResource(AsyncAPIResource):
               return the image as a data URL.
 
           max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-              Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+              Defaults to 1 day.
 
           page: Capture this type of page instead of the home page. Context.dev finds it among
               the domain's links, in 30 languages. Only with `domain`.
@@ -2347,16 +2314,16 @@ class AsyncWebResource(AsyncAPIResource):
               from the top. Step by the viewport height, such as `0`, `1080`, `2160`, to walk
               a long page. The last slice can be shorter. Overrides `fullScreenshot`.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           viewport: Browser viewport size in pixels.
 
           wait_for_ms: Time to wait after the page loads before capturing, in milliseconds. `0` waits
-              500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-              or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+              500 ms. `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the
+              request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -2749,11 +2716,11 @@ class AsyncWebResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebSearchResponse:
         """
-        Search the web and get ranked results, with optional page Markdown or
-        query-relevant passages for each one. Supports search operators and filters for
-        domain, freshness, country, and language.
+        Search the entire internet and get ranked results, with full-page Markdown or
+        just the passages that match your query. Filter by domain, freshness, country,
+        and language.
 
-        Basic searches also work without an API key, with rate limits. Markdown and
+        Basic searches work without an API key, with rate limits. Markdown and
         highlights need an API key.
 
         Args:
@@ -2769,9 +2736,8 @@ class AsyncWebResource(AsyncAPIResource):
 
           freshness: Restrict results to content published within this window.
 
-          highlights_options: Return passages from each result page relevant to the top-level `query`; this
-              object only configures the output. Pages are read with the `markdownOptions`
-              settings.
+          highlights_options: Return the passages of each result that match the top-level `query`. Pages are
+              read with the `markdownOptions` settings.
 
           include_domains: Only return results from these domains, such as `arxiv.org`.
 
@@ -2782,14 +2748,13 @@ class AsyncWebResource(AsyncAPIResource):
 
           num_results: Number of results to return.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -3070,31 +3035,29 @@ class AsyncWebResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebWebCrawlMdResponse:
-        """
-        Crawl up to 500 pages from a start URL and get each page back as Markdown with
-        metadata. Control scope with depth limits, regex patterns, and subdomain rules.
-        For larger crawls, use a batch.
+        """Give it one URL and get up to 500 pages back as clean Markdown.
+
+        Control the
+        crawl by depth, path, and subdomain. Need more? Batches crawl up to 100,000.
 
         Args:
           url: Start URL, including `http://` or `https://`.
 
           country: Country to fetch from, as an ISO 3166-1 alpha-2 code.
 
-          custom_proxy: Your own HTTP proxy. Pages are fetched only through it and skip the cache.
-              Cannot be combined with `country`.
+          custom_proxy: Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be
+              combined with `country`.
 
           exclude_selectors: Remove elements matching these CSS selectors. Overrides `includeSelectors`.
 
-          exclude_url_regex: Never follow or scrape URLs matching this regex, even when they match
-              `urlRegex`. The start URL is always scraped.
+          exclude_url_regex: Skip URLs matching this regex, even when they match `urlRegex`. The start URL is
+              always scraped.
 
-          follow_subdomains: Follow links to subdomains of the start URL's domain, such as `docs.example.com`
-              from `example.com`. `www` and the apex domain always count as the same site.
+          follow_subdomains: Follow links to subdomains, such as `docs.example.com` from `example.com`.
 
-          include_frames: Which iframe contents to include in each page's Markdown. `auto` inlines only
-              iframes that hold page content, such as same-site documents, framesets, job
-              boards, forms, and embedded documents, and skips ads and widgets. `true` inlines
-              every iframe; `false` inlines none.
+          include_frames: Which iframes to include in each page's Markdown. `auto` includes the ones that
+              hold page content and skips ads and widgets. `true` includes every iframe;
+              `false` includes none.
 
           include_images: Include image references in the Markdown (`html-conversion` only).
 
@@ -3103,7 +3066,7 @@ class AsyncWebResource(AsyncAPIResource):
           include_selectors: Keep only elements matching these CSS selectors.
 
           max_age_ms: Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-              Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+              Defaults to 1 day.
 
           max_depth: Maximum link depth from the start URL. `0` crawls only the start URL. Omit for
               no depth limit.
@@ -3112,34 +3075,31 @@ class AsyncWebResource(AsyncAPIResource):
 
           pdf: Whether to parse PDFs and which pages to read.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          settle_animations: Wait briefly for CSS animations and transitions to settle before reading each
-              page.
+          settle_animations: Let CSS animations and transitions settle before reading each page.
 
           shorten_base64_images: Shorten inline base64 image data (`html-conversion` only).
 
-          source_preference: Markdown sources in order of preference: `html-conversion` converts the page
-              HTML, `markdown-direct` uses Markdown the site publishes.
+          source_preference: Where to get the Markdown, in order of preference. `html-conversion` converts
+              the page; `markdown-direct` uses Markdown the site publishes.
 
-          stop_after_ms: Soft time budget for the crawl, in milliseconds. When it runs out, the crawl
-              returns the pages collected so far. Larger values are capped at 110 seconds.
+          stop_after_ms: Time budget for the crawl, in milliseconds. When it runs out, you get the pages
+              collected so far.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          url_regex: Only follow and scrape URLs matching this regex. A prefix pattern of the form
-              `^<start URL>` also follows a redirect of the start page.
+          url_regex: Only crawl URLs matching this regex.
 
           use_main_content_only: Keep only the main content, without navigation, headers, footers, or sidebars.
 
-          wait_for_ms: Time to wait after each page loads before reading it, in milliseconds. `0` waits
-              500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-              or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+          wait_for_ms: Time to wait after each page loads, in milliseconds. `timeoutOpts.milliseconds`
+              must be at least 10000 ms longer, or the request fails with
+              `TIMEOUT_TOO_SHORT_FOR_WAIT`.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.

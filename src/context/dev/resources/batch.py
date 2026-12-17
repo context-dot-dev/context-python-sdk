@@ -30,7 +30,7 @@ __all__ = ["BatchResource", "AsyncBatchResource"]
 
 
 class BatchResource(SyncAPIResource):
-    """Scrape up to 100,000 URLs or crawl a site asynchronously."""
+    """Scrape up to 100,000 URLs or crawl a whole site in one request."""
 
     @cached_property
     def with_raw_response(self) -> BatchResourceWithRawResponse:
@@ -63,9 +63,8 @@ class BatchResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BatchRetrieveResponse:
         """
-        Retrieve a batch's status, progress, and credit usage, plus links to download
-        its results once it finishes. Result files are deleted 180 days after the batch
-        finishes.
+        Track a batch as it runs: pages done, credits used, and download links when it
+        finishes. Results are kept for 180 days.
 
         Args:
           batch_id: ID of the batch.
@@ -104,26 +103,24 @@ class BatchResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BatchListResponse:
-        """List your batches, newest first.
+        """See every batch you've run, newest first.
 
-        Filter by status or tags, or search by batch
-        ID, crawl source, or tag.
+        Filter by status or tag, or search by
+        ID, start URL, or domain.
 
         Args:
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
 
           limit: Maximum number of batches to return per page.
 
-          q: Search term matched against batch IDs, crawl sources (start URL or sitemap
-              domain), and tags.
+          q: Text to search for in batch IDs, start URLs, sitemap domains, and tags.
 
-          search_type: How `q` matches: `prefix` matches the start of a term, for search-as-you-type,
-              and `exact` matches whole terms. Defaults to `prefix`.
+          search_type: How `q` matches. `prefix` (default) matches the start of a term, for search as
+              you type. `exact` matches whole terms.
 
           status: Filter by batch status.
 
-          tags: Comma-separated tags. Returns batches that have any of them. You can also repeat
-              the `tags` parameter.
+          tags: Comma-separated tags. Returns batches that have any of them.
 
           extra_headers: Send extra headers
 
@@ -203,10 +200,10 @@ class BatchResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BatchCancelResponse:
-        """Stop a batch from starting new pages.
+        """Stop a batch and get your unused credits back.
 
-        Pages already in progress finish, then the
-        batch becomes `cancelled` and unused credits are refunded.
+        Pages already in progress finish
+        first.
 
         Args:
           batch_id: ID of the batch.
@@ -242,19 +239,17 @@ class BatchResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BatchGetResultsResponse:
-        """Page through a finished batch's results as JSON.
-
-        Each record's `result` has the
-        same outputs and per-format errors as `POST /web/scrape`. Results are kept for
-        180 days after the batch finishes.
+        """
+        Read a finished batch's results as JSON, page by page, in the same shape as
+        `POST /web/scrape`. Results are kept for 180 days.
 
         Args:
           batch_id: ID of the batch.
 
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
 
-          limit: Maximum number of results to return per page. A page can hold fewer to stay
-              under about 8 MB, so page with `next_cursor` instead of counting records.
+          limit: Maximum number of results to return per page. Pages can hold fewer to stay under
+              about 8 MB, so rely on `next_cursor`.
 
           extra_headers: Send extra headers
 
@@ -300,26 +295,26 @@ class BatchResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BatchSubmitResponse:
         """
-        Scrape up to 100,000 URLs, or crawl a site, asynchronously with every Scrape
-        Anything format and option from `POST /web/scrape`. Poll `GET /batch/{batch_id}`
-        or pass `webhook` to be notified when the batch finishes. URLs and credits are
-        checked after the batch is accepted, so a batch that fails those checks ends as
-        `failed` with a `failure` code instead of returning an error.
+        Scrape up to 100,000 URLs or crawl a whole site in one request, with every
+        Scrape Anything format. Get a webhook when it's done.
+
+        Pass `webhook` to get notified, or track progress with `GET /batch/{batch_id}`.
+        URLs and credits are checked after the batch is accepted, so a batch that fails
+        those checks ends as `failed` with a `failure` code.
 
         Args:
           input: What to scrape: a list of URLs (`scrape`) or a site crawl (`crawl`).
 
-          policies: Access policy IDs to apply to every page; each URL must pass all of them.
-              Requires access policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply to every page. A URL must pass all of them.
+              Access policies must be enabled for your organization.
 
           tags: Tags to store on the batch. Filter `GET /batch/list` by them later.
 
-          webhook: Webhook to notify when the batch finishes. Omit `retry` for a single attempt, or
-              pass `retry: {}` for the default retry schedule.
+          webhook: Webhook to notify when the batch finishes. Pass `retry: {}` for automatic
+              retries, or omit `retry` for a single attempt.
 
           idempotency_key: Unique key for this submission. Retrying with the same key and body returns the
-              original batch instead of creating another; a different body returns `409`.
+              original batch instead of a new one.
 
           extra_headers: Send extra headers
 
@@ -349,7 +344,7 @@ class BatchResource(SyncAPIResource):
 
 
 class AsyncBatchResource(AsyncAPIResource):
-    """Scrape up to 100,000 URLs or crawl a site asynchronously."""
+    """Scrape up to 100,000 URLs or crawl a whole site in one request."""
 
     @cached_property
     def with_raw_response(self) -> AsyncBatchResourceWithRawResponse:
@@ -382,9 +377,8 @@ class AsyncBatchResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BatchRetrieveResponse:
         """
-        Retrieve a batch's status, progress, and credit usage, plus links to download
-        its results once it finishes. Result files are deleted 180 days after the batch
-        finishes.
+        Track a batch as it runs: pages done, credits used, and download links when it
+        finishes. Results are kept for 180 days.
 
         Args:
           batch_id: ID of the batch.
@@ -423,26 +417,24 @@ class AsyncBatchResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BatchListResponse:
-        """List your batches, newest first.
+        """See every batch you've run, newest first.
 
-        Filter by status or tags, or search by batch
-        ID, crawl source, or tag.
+        Filter by status or tag, or search by
+        ID, start URL, or domain.
 
         Args:
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
 
           limit: Maximum number of batches to return per page.
 
-          q: Search term matched against batch IDs, crawl sources (start URL or sitemap
-              domain), and tags.
+          q: Text to search for in batch IDs, start URLs, sitemap domains, and tags.
 
-          search_type: How `q` matches: `prefix` matches the start of a term, for search-as-you-type,
-              and `exact` matches whole terms. Defaults to `prefix`.
+          search_type: How `q` matches. `prefix` (default) matches the start of a term, for search as
+              you type. `exact` matches whole terms.
 
           status: Filter by batch status.
 
-          tags: Comma-separated tags. Returns batches that have any of them. You can also repeat
-              the `tags` parameter.
+          tags: Comma-separated tags. Returns batches that have any of them.
 
           extra_headers: Send extra headers
 
@@ -522,10 +514,10 @@ class AsyncBatchResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BatchCancelResponse:
-        """Stop a batch from starting new pages.
+        """Stop a batch and get your unused credits back.
 
-        Pages already in progress finish, then the
-        batch becomes `cancelled` and unused credits are refunded.
+        Pages already in progress finish
+        first.
 
         Args:
           batch_id: ID of the batch.
@@ -561,19 +553,17 @@ class AsyncBatchResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BatchGetResultsResponse:
-        """Page through a finished batch's results as JSON.
-
-        Each record's `result` has the
-        same outputs and per-format errors as `POST /web/scrape`. Results are kept for
-        180 days after the batch finishes.
+        """
+        Read a finished batch's results as JSON, page by page, in the same shape as
+        `POST /web/scrape`. Results are kept for 180 days.
 
         Args:
           batch_id: ID of the batch.
 
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
 
-          limit: Maximum number of results to return per page. A page can hold fewer to stay
-              under about 8 MB, so page with `next_cursor` instead of counting records.
+          limit: Maximum number of results to return per page. Pages can hold fewer to stay under
+              about 8 MB, so rely on `next_cursor`.
 
           extra_headers: Send extra headers
 
@@ -619,26 +609,26 @@ class AsyncBatchResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BatchSubmitResponse:
         """
-        Scrape up to 100,000 URLs, or crawl a site, asynchronously with every Scrape
-        Anything format and option from `POST /web/scrape`. Poll `GET /batch/{batch_id}`
-        or pass `webhook` to be notified when the batch finishes. URLs and credits are
-        checked after the batch is accepted, so a batch that fails those checks ends as
-        `failed` with a `failure` code instead of returning an error.
+        Scrape up to 100,000 URLs or crawl a whole site in one request, with every
+        Scrape Anything format. Get a webhook when it's done.
+
+        Pass `webhook` to get notified, or track progress with `GET /batch/{batch_id}`.
+        URLs and credits are checked after the batch is accepted, so a batch that fails
+        those checks ends as `failed` with a `failure` code.
 
         Args:
           input: What to scrape: a list of URLs (`scrape`) or a site crawl (`crawl`).
 
-          policies: Access policy IDs to apply to every page; each URL must pass all of them.
-              Requires access policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply to every page. A URL must pass all of them.
+              Access policies must be enabled for your organization.
 
           tags: Tags to store on the batch. Filter `GET /batch/list` by them later.
 
-          webhook: Webhook to notify when the batch finishes. Omit `retry` for a single attempt, or
-              pass `retry: {}` for the default retry schedule.
+          webhook: Webhook to notify when the batch finishes. Pass `retry: {}` for automatic
+              retries, or omit `retry` for a single attempt.
 
           idempotency_key: Unique key for this submission. Retrying with the same key and body returns the
-              original batch instead of creating another; a different body returns `409`.
+              original batch instead of a new one.
 
           extra_headers: Send extra headers
 

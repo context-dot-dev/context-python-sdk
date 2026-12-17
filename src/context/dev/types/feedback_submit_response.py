@@ -19,7 +19,7 @@ class KeyMetadata(BaseModel):
 
 class FeedbackSubmitResponse(BaseModel):
     already_submitted: bool
-    """`true` when feedback for this `request_id` was already recorded.
+    """`true` when you already reported this `request_id`.
 
     `feedback_id` is then the original ID.
     """

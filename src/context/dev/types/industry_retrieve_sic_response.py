@@ -12,31 +12,25 @@ __all__ = ["IndustryRetrieveSicResponse", "Code", "KeyMetadata"]
 
 class Code(BaseModel):
     code: str
-    """SIC code (4-digit)."""
+    """Four-digit SIC code."""
 
     confidence: Literal["high", "medium", "low"]
-    """Confidence level for how well this SIC code matches the company description."""
+    """How well this code fits the company."""
 
     name: str
-    """SIC industry title."""
+    """Title of the SIC code."""
 
     major_group: Optional[str] = FieldInfo(alias="majorGroup", default=None)
-    """2-digit major group identifier (the leading two digits of the code).
+    """Two-digit major group, from the first two digits of the code.
 
-    Only present when `classification` is `original_sic`.
+    Only with `original_sic`.
     """
 
     major_group_name: Optional[str] = FieldInfo(alias="majorGroupName", default=None)
-    """Description of the 2-digit major group.
-
-    Only present when `classification` is `original_sic`.
-    """
+    """Name of the major group. Only with `original_sic`."""
 
     office: Optional[str] = None
-    """SEC review office responsible for filings under this code.
-
-    Only present when `classification` is `latest_sec`.
-    """
+    """SEC office that reviews filings under this code. Only with `latest_sec`."""
 
 
 class KeyMetadata(BaseModel):
@@ -57,30 +51,22 @@ class IndustryRetrieveSicResponse(BaseModel):
     """
 
     classification: Optional[Literal["original_sic", "latest_sec"]] = None
-    """Echoes back which SIC dataset was used to classify the brand."""
+    """SIC list used for this result."""
 
     codes: Optional[List[Code]] = None
-    """Array of SIC codes with confidence scores.
-
-    Extra fields depend on the requested classification: `original_sic` results
-    include `majorGroup` and `majorGroupName`; `latest_sec` results include
-    `office`.
-    """
+    """SIC codes for the company."""
 
     domain: Optional[str] = None
-    """Domain found for the brand"""
+    """Domain of the company."""
 
     key_metadata: Optional[KeyMetadata] = None
     """Credits this request used and your remaining balance."""
 
     partial: Optional[bool] = None
-    """
-    True when the timeout ended processing and this response contains only usable
-    results completed so far. Unfinished results are omitted.
-    """
+    """`true` when time ran out, so only the results that finished are included."""
 
     status: Optional[str] = None
     """Always `ok` on success."""
 
     type: Optional[str] = None
-    """Industry classification type, for sic api it will be `sic`"""
+    """Always `sic`."""

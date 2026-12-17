@@ -28,39 +28,42 @@ __all__ = [
 
 class ClientSearchParams(TypedDict, total=False):
     query: Required[str]
-    """What to search for, in plain language."""
+    """What to search for, in plain language.
+
+    Up to 500 characters, or 5000 in `ultra` mode.
+    """
 
     cursor: str
-    """
-    Send the previous page's `next_cursor` with the same `query`, `index`, and
-    `limit` to fetch the next page.
+    """`next_cursor` from the previous page.
+
+    Keep the same `query`, `index`, and `limit`. Not available on `web`, which
+    returns every result in one page.
     """
 
     index: Index
-    """Where to search.
-
-    `id` picks the index; the other fields are that index's filters. Defaults to
-    `{ "id": "web" }`.
+    """
+    What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with
+    its own filters. Defaults to `web`.
     """
 
     limit: int
     """Results per page."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[TimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline. The request fails with 408 when it passes."""
+    """Time limit for the request. It fails with 408 when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """`enabled` turns on zero data retention.
@@ -82,16 +85,16 @@ class IndexSearchWebIndexDate(_IndexSearchWebIndexDateReservedKeywords, total=Fa
     """Publish date range. Pages with no known publish date are left out."""
 
     to: Annotated[Union[Union[str, datetime.date], Union[str, datetime.datetime]], PropertyInfo(format="iso8601")]
-    """Latest publish date, inclusive, as an ISO 8601 date or date-time.
+    """Latest publish date, such as `2026-11-30`.
 
     A date alone includes that whole day (UTC).
     """
 
 
 class IndexSearchWebIndexHighlights(TypedDict, total=False):
-    """Also return the passages of each result that best match your query.
+    """Also return the passages that best match your query.
 
-    Send `{}` for the defaults.
+    Send `{}` for the defaults. Adds 1 credit per 10 results.
     """
 
     max_characters: Annotated[int, PropertyInfo(alias="maxCharacters")]
@@ -100,7 +103,10 @@ class IndexSearchWebIndexHighlights(TypedDict, total=False):
 
 class IndexSearchWebIndex(TypedDict, total=False):
     id: Required[Literal["web"]]
-    """The open web: pages, articles, papers, and docs. Queries up to 500 characters."""
+    """The entire internet: pages, articles, papers, and docs.
+
+    1 credit per 10 results.
+    """
 
     date: IndexSearchWebIndexDate
     """Publish date range. Pages with no known publish date are left out."""
@@ -109,9 +115,9 @@ class IndexSearchWebIndex(TypedDict, total=False):
     """Leave out results from these domains, such as `pinterest.com`."""
 
     highlights: IndexSearchWebIndexHighlights
-    """Also return the passages of each result that best match your query.
+    """Also return the passages that best match your query.
 
-    Send `{}` for the defaults.
+    Send `{}` for the defaults. Adds 1 credit per 10 results.
     """
 
     include_domains: Annotated[SequenceNotStr[str], PropertyInfo(alias="includeDomains")]
@@ -211,16 +217,16 @@ class IndexSearchNewsIndexDate(_IndexSearchNewsIndexDateReservedKeywords, total=
     """Publish date range."""
 
     to: Annotated[Union[Union[str, datetime.date], Union[str, datetime.datetime]], PropertyInfo(format="iso8601")]
-    """Latest publish date, inclusive, as an ISO 8601 date or date-time.
+    """Latest publish date, such as `2026-11-30`.
 
     A date alone includes that whole day (UTC).
     """
 
 
 class IndexSearchNewsIndexHighlights(TypedDict, total=False):
-    """Also return the passages of each result that best match your query.
+    """Also return the passages that best match your query.
 
-    Send `{}` for the defaults.
+    Send `{}` for the defaults. Adds 1 credit per 10 results.
     """
 
     max_characters: Annotated[int, PropertyInfo(alias="maxCharacters")]
@@ -229,11 +235,11 @@ class IndexSearchNewsIndexHighlights(TypedDict, total=False):
 
 class IndexSearchNewsIndex(TypedDict, total=False):
     """
-    Use at most one of `includeDomains`, `countries`, `languages`, or `types`, optionally with `date`.
+    Filter by one of `includeDomains`, `countries`, `languages`, or `types`, plus an optional `date`.
     """
 
     id: Required[Literal["news"]]
-    """News articles from publishers worldwide. Queries up to 500 characters."""
+    """News articles from publishers worldwide. 1 credit per 10 results."""
 
     countries: List[
         Literal[
@@ -275,9 +281,9 @@ class IndexSearchNewsIndex(TypedDict, total=False):
     """Publish date range."""
 
     highlights: IndexSearchNewsIndexHighlights
-    """Also return the passages of each result that best match your query.
+    """Also return the passages that best match your query.
 
-    Send `{}` for the defaults.
+    Send `{}` for the defaults. Adds 1 credit per 10 results.
     """
 
     include_domains: Annotated[SequenceNotStr[str], PropertyInfo(alias="includeDomains")]
@@ -383,7 +389,7 @@ class IndexSearchScholarIndexDate(_IndexSearchScholarIndexDateReservedKeywords, 
     """Publication date range. Undated papers are left out."""
 
     to: Annotated[Union[Union[str, datetime.date], Union[str, datetime.datetime]], PropertyInfo(format="iso8601")]
-    """Latest publish date, inclusive, as an ISO 8601 date or date-time.
+    """Latest publish date, such as `2026-11-30`.
 
     A date alone includes that whole day (UTC).
     """
@@ -391,40 +397,43 @@ class IndexSearchScholarIndexDate(_IndexSearchScholarIndexDateReservedKeywords, 
 
 class IndexSearchScholarIndex(TypedDict, total=False):
     id: Required[Literal["scholar"]]
-    """Research papers. Queries up to 500 characters."""
+    """Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results."""
 
     date: IndexSearchScholarIndexDate
     """Publication date range. Undated papers are left out."""
 
     sort: Literal["relevance", "date_desc"]
-    """
-    `relevance` puts the closest matches first; `date_desc` puts the newest papers
-    first, with undated papers last. Both orders apply to the top 250 matches.
+    """`relevance` puts the closest matches first.
+
+    `date_desc` puts the newest first and undated papers last. Both cover the top
+    250 matches.
     """
 
 
 class IndexSearchPeopleIndex(TypedDict, total=False):
     id: Required[Literal["people"]]
-    """Professional profiles, matched on role, company, and background."""
+    """1 billion professional profiles.
+
+    10 credits per 10 results, or 50 in `ultra` mode.
+    """
 
     mode: Literal["fast", "ultra"]
-    """
-    `fast` matches on role, location, and background in seconds, with queries up to
-    500 characters. `ultra` checks every person against each part of your query,
-    adds a `match` score, and takes queries up to 5000 characters; it can take up to
-    30 seconds.
+    """`fast` matches role, location, and background in seconds.
+
+    `ultra` checks every person against each part of your query and adds a `match`
+    score; it can take up to 30 seconds.
     """
 
 
 class IndexSearchCompaniesIndex(TypedDict, total=False):
     id: Required[Literal["companies"]]
-    """Company profiles with industry, size, and location."""
+    """100 million company profiles. 2 credits per 10 results, or 10 in `ultra` mode."""
 
     mode: Literal["fast", "ultra"]
-    """`fast` returns in about 2 seconds, with queries up to 500 characters.
+    """`fast` returns in about 2 seconds.
 
-    `ultra` checks every company against each part of your query and takes queries
-    up to 5000 characters; it can take up to 20 seconds.
+    `ultra` checks every company against each part of your query; it can take up to
+    20 seconds.
     """
 
 
@@ -438,10 +447,10 @@ Index: TypeAlias = Union[
 
 
 class TimeoutOpts(TypedDict, total=False):
-    """Request deadline. The request fails with 408 when it passes."""
+    """Time limit for the request. It fails with 408 when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail"]
     """Only `fail` is supported: the request returns 408 at the deadline."""

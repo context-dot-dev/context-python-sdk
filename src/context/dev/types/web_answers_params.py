@@ -15,41 +15,41 @@ class WebAnswersParams(TypedDict, total=False):
     task: Required[str]
     """What to research, in plain language, up to 2000 characters.
 
-    Include domains or URLs to focus the research.
+    Add domains or URLs to focus the research.
     """
 
     controls: Controls
-    """Limit which sites the research can search, read, and cite."""
+    """Choose which sites the research can use."""
 
     json_format: Dict[str, object]
-    """Example of the answer object to return, not a JSON Schema.
+    """Example of the answer you want back, not a JSON Schema.
 
-    Up to 8 levels deep, 500 values, and 16,000 characters. Values that cannot be
-    found come back as `null`. Defaults to `{ "result": "" }`.
+    Values that can't be found come back as `null`. Up to 8 levels deep, 500 values,
+    and 16,000 characters. Defaults to `{ "result": "" }`.
     """
 
     mode: Literal["fast", "ultra"]
-    """
-    `fast` prioritizes speed and adds extra verification for people and companies;
-    `ultra` searches and reads more sources for deeper research. Defaults to
-    `ultra`.
+    """`fast` (10 credits) answers quickly, in up to 30 seconds.
+
+    `ultra` (100 credits, the default) reads more sources for deeper research, in up
+    to 50 seconds.
     """
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[TimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """`enabled` turns on zero data retention.
@@ -59,32 +59,27 @@ class WebAnswersParams(TypedDict, total=False):
 
 
 class Controls(TypedDict, total=False):
-    """Limit which sites the research can search, read, and cite."""
+    """Choose which sites the research can use."""
 
     exclude_sources: Annotated[SequenceNotStr[str], PropertyInfo(alias="excludeSources")]
-    """Never search, read, or cite these sites, sections, or pages.
-
-    Same format as `sources`.
-    """
+    """Never use these sites, sections, or pages. Same format as `sources`."""
 
     sources: SequenceNotStr[str]
-    """Only search, read, and cite these sites, sections, or pages.
+    """Only use these sites, sections, or pages.
 
-    Each entry is a URL prefix: `example.com` covers the site and its subdomains,
-    `example.com/docs` covers that section, and `example.com/docs/setup.html` is one
-    page.
+    `example.com` covers the whole site and its subdomains, `example.com/docs` one
+    section, and `example.com/docs/setup.html` one page.
     """
 
 
 class TimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """

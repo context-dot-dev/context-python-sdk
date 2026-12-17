@@ -27,7 +27,7 @@ class DataEvidence(BaseModel):
 
 class Data(BaseModel):
     """
-    A change detected by a monitor run, with a summary and, depending on the target, a text diff, added or removed URLs, matched results, and evidence.
+    A change your monitor detected, with a summary and, depending on the target, a diff, URLs, and evidence.
     """
 
     id: str
@@ -67,7 +67,7 @@ class Data(BaseModel):
     """Total number of URLs added."""
 
     added_urls: Optional[List[str]] = None
-    """URLs added to the sitemap, up to 500. `added_url_count` has the full count."""
+    """URLs added to the sitemap. Up to 500; `added_url_count` has the full count."""
 
     after_text_excerpt: Optional[str] = None
     """Excerpt of the page text after the change. Page targets only."""
@@ -82,10 +82,7 @@ class Data(BaseModel):
     """
 
     diff: Optional[str] = None
-    """Text diff of the change, for page and extract targets.
-
-    Extract diffs have one section per changed page.
-    """
+    """Text diff of the change, for page and extract targets."""
 
     evidence: Optional[List[DataEvidence]] = None
     """Before and after excerpts that support the change."""
@@ -97,19 +94,18 @@ class Data(BaseModel):
     """Total number of matched URLs."""
 
     matched_urls: Optional[List[str]] = None
-    """
-    URLs where the change was found: the changed pages for page and extract targets,
-    or the new results for search targets. Up to 500; `matched_url_count` has the
-    full count.
+    """Pages where the change was found, or the new search results.
+
+    Up to 500; `matched_url_count` has the full count.
     """
 
     removed_url_count: Optional[int] = None
     """Total number of URLs removed."""
 
     removed_urls: Optional[List[str]] = None
-    """
-    URLs removed from the sitemap, or pages no longer found for extract targets, up
-    to 500. `removed_url_count` has the full count.
+    """URLs removed from the sitemap, or extract pages no longer found.
+
+    Up to 500; `removed_url_count` has the full count.
     """
 
 

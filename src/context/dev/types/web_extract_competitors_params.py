@@ -18,13 +18,13 @@ class WebExtractCompetitorsParams(TypedDict, total=False):
     """Exact number of direct competitors to return."""
 
     tags: SequenceNotStr[str]
-    """Comma-separated labels for this request, such as `production,team-alpha`.
+    """Comma-separated labels, such as `production,team-alpha`.
 
-    Filter usage and request logs by them.
+    Filter usage and logs by them.
     """
 
     timeout_opts: Annotated[TimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """`enabled` turns on zero data retention.
@@ -34,14 +34,13 @@ class WebExtractCompetitorsParams(TypedDict, total=False):
 
 
 class TimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """

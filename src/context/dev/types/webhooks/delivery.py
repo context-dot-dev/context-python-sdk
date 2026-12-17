@@ -57,9 +57,9 @@ class Delivery(BaseModel):
     """Event that triggered the delivery."""
 
     event_id: str
-    """Event ID, sent as `X-Context-Id` and as `id` in the payload.
+    """Event ID, also sent as `X-Context-Id`.
 
-    It stays the same across retries, so use it to deduplicate.
+    Stays the same across retries, so you can deduplicate with it.
     """
 
     last_attempt: Optional[Attempt] = None
@@ -81,12 +81,10 @@ class Delivery(BaseModel):
     """Batch or monitor run that produced the event."""
 
     status: Literal["pending", "delivering", "retrying", "delivered", "failed", "cancelled"]
-    """Delivery state.
-
-    `pending` is waiting for an attempt, `delivering` has an attempt in progress,
-    `retrying` is waiting for an automatic retry, `delivered` was acknowledged with
-    a 2xx, `failed` has no automatic retries left, and `cancelled` means the source
-    or its webhook was removed.
+    """
+    `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting
+    for an automatic retry, `delivered` got a 2xx, `failed` has no automatic retries
+    left, and `cancelled` lost its source or webhook.
     """
 
     url: str

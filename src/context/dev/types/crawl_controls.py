@@ -57,7 +57,7 @@ class FollowCrawlRegexMatcher(BaseModel):
 
 
 class FollowCrawlPaginationMatcher(BaseModel):
-    """Further pages of a paginated list, such as page 2 of a catalog."""
+    """More pages of a paginated list, such as page 2 of a catalog."""
 
     kind: Literal["pagination"]
     """Match the further pages of a paginated list."""
@@ -228,10 +228,9 @@ class CrawlControls(BaseModel):
     """
 
     max_pages: int
-    """The `maxUrls` submitted with the crawl.
+    """Page limit submitted with the crawl (`maxUrls`).
 
-    A sitemap crawl scrapes only the URLs its sitemap lists, up to this many, so
-    `input.reserved` can be lower.
+    A sitemap crawl can reserve fewer pages.
     """
 
     scrape: Optional[List[Scrape]] = None

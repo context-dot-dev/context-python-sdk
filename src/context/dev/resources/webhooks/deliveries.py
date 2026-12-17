@@ -34,7 +34,9 @@ __all__ = ["DeliveriesResource", "AsyncDeliveriesResource"]
 
 
 class DeliveriesResource(SyncAPIResource):
-    """Inspect and retry batch and monitor webhook deliveries."""
+    """
+    See every webhook delivery for your batches and monitors, and resend the ones you missed.
+    """
 
     @cached_property
     def with_raw_response(self) -> DeliveriesResourceWithRawResponse:
@@ -68,13 +70,14 @@ class DeliveriesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeliveryRetrieveResponse:
         """
-        Retrieve a webhook delivery's status, retry settings, and most recent attempt.
+        Find out whether a webhook arrived, what happened on the last attempt, and when
+        the next retry is due.
 
         Args:
           delivery_id: ID of the delivery.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
           extra_headers: Send extra headers
 
@@ -117,8 +120,8 @@ class DeliveriesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeliveryListResponse:
         """
-        List webhook deliveries for your batches or monitors from the last 30 days,
-        newest first. Filter by source, status, or creation time.
+        See every webhook sent for your batches or monitors in the last 30 days, newest
+        first. Filter by source, status, or time.
 
         Args:
           type: List batch webhook deliveries.
@@ -133,8 +136,8 @@ class DeliveriesResource(SyncAPIResource):
 
           status: Filter by delivery status.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           extra_headers: Send extra headers
 
@@ -166,8 +169,8 @@ class DeliveriesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeliveryListResponse:
         """
-        List webhook deliveries for your batches or monitors from the last 30 days,
-        newest first. Filter by source, status, or creation time.
+        See every webhook sent for your batches or monitors in the last 30 days, newest
+        first. Filter by source, status, or time.
 
         Args:
           type: List monitor webhook deliveries.
@@ -184,8 +187,8 @@ class DeliveriesResource(SyncAPIResource):
 
           status: Filter by delivery status.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           extra_headers: Send extra headers
 
@@ -254,7 +257,8 @@ class DeliveriesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeliveryListAttemptsResponse:
         """
-        List a webhook delivery's attempts, newest first.
+        See every attempt to deliver a webhook, newest first, with the status code or
+        error from your endpoint.
 
         Args:
           delivery_id: ID of the delivery.
@@ -263,8 +267,8 @@ class DeliveriesResource(SyncAPIResource):
 
           limit: Maximum number of attempts to return per page.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
           extra_headers: Send extra headers
 
@@ -310,19 +314,18 @@ class DeliveriesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeliveryRetryResponse:
         """
-        Resend a delivery's original payload to the source's current webhook URL, signed
-        with its current secret. Available for 7 days after the event.
+        Missed a webhook? Resend the original payload to your current URL, signed with
+        your current secret. Available for 7 days after the event.
 
         Args:
           delivery_id: ID of the delivery.
 
           force: Resend even if the delivery already succeeded.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          idempotency_key: Unique key for this retry. Repeating the request with the same key does not send
-              the payload again.
+          idempotency_key: Unique key for this retry. Sending the same key again never resends the payload.
 
           extra_headers: Send extra headers
 
@@ -352,7 +355,9 @@ class DeliveriesResource(SyncAPIResource):
 
 
 class AsyncDeliveriesResource(AsyncAPIResource):
-    """Inspect and retry batch and monitor webhook deliveries."""
+    """
+    See every webhook delivery for your batches and monitors, and resend the ones you missed.
+    """
 
     @cached_property
     def with_raw_response(self) -> AsyncDeliveriesResourceWithRawResponse:
@@ -386,13 +391,14 @@ class AsyncDeliveriesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeliveryRetrieveResponse:
         """
-        Retrieve a webhook delivery's status, retry settings, and most recent attempt.
+        Find out whether a webhook arrived, what happened on the last attempt, and when
+        the next retry is due.
 
         Args:
           delivery_id: ID of the delivery.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
           extra_headers: Send extra headers
 
@@ -435,8 +441,8 @@ class AsyncDeliveriesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeliveryListResponse:
         """
-        List webhook deliveries for your batches or monitors from the last 30 days,
-        newest first. Filter by source, status, or creation time.
+        See every webhook sent for your batches or monitors in the last 30 days, newest
+        first. Filter by source, status, or time.
 
         Args:
           type: List batch webhook deliveries.
@@ -451,8 +457,8 @@ class AsyncDeliveriesResource(AsyncAPIResource):
 
           status: Filter by delivery status.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           extra_headers: Send extra headers
 
@@ -484,8 +490,8 @@ class AsyncDeliveriesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeliveryListResponse:
         """
-        List webhook deliveries for your batches or monitors from the last 30 days,
-        newest first. Filter by source, status, or creation time.
+        See every webhook sent for your batches or monitors in the last 30 days, newest
+        first. Filter by source, status, or time.
 
         Args:
           type: List monitor webhook deliveries.
@@ -502,8 +508,8 @@ class AsyncDeliveriesResource(AsyncAPIResource):
 
           status: Filter by delivery status.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           extra_headers: Send extra headers
 
@@ -572,7 +578,8 @@ class AsyncDeliveriesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeliveryListAttemptsResponse:
         """
-        List a webhook delivery's attempts, newest first.
+        See every attempt to deliver a webhook, newest first, with the status code or
+        error from your endpoint.
 
         Args:
           delivery_id: ID of the delivery.
@@ -581,8 +588,8 @@ class AsyncDeliveriesResource(AsyncAPIResource):
 
           limit: Maximum number of attempts to return per page.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
           extra_headers: Send extra headers
 
@@ -628,19 +635,18 @@ class AsyncDeliveriesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeliveryRetryResponse:
         """
-        Resend a delivery's original payload to the source's current webhook URL, signed
-        with its current secret. Available for 7 days after the event.
+        Missed a webhook? Resend the original payload to your current URL, signed with
+        your current secret. Available for 7 days after the event.
 
         Args:
           delivery_id: ID of the delivery.
 
           force: Resend even if the delivery already succeeded.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          idempotency_key: Unique key for this retry. Repeating the request with the same key does not send
-              the payload again.
+          idempotency_key: Unique key for this retry. Sending the same key again never resends the payload.
 
           extra_headers: Send extra headers
 

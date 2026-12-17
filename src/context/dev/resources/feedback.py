@@ -24,7 +24,9 @@ __all__ = ["FeedbackResource", "AsyncFeedbackResource"]
 
 
 class FeedbackResource(SyncAPIResource):
-    """Report bugs, wrong results, and docs mismatches to the Context.dev team."""
+    """
+    Report bugs, wrong results, and docs mismatches straight to the Context.dev team.
+    """
 
     @cached_property
     def with_raw_response(self) -> FeedbackResourceWithRawResponse:
@@ -62,27 +64,27 @@ class FeedbackResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FeedbackSubmitResponse:
-        """Report a bug, docs mismatch, or wrong result to the Context.dev team.
+        """
+        Found a bug, a wrong result, or a docs mismatch? Report it straight to the
+        Context.dev team from your code or agent.
 
-        Send
-        `request_id`, `url`, or both. Any API key can submit, and a repeat report for
-        the same `request_id` returns the original feedback.
+        Send `request_id`, `url`, or both. Any API key can submit.
 
         Args:
           category: Kind of issue. Use `quality_degradation` for wrong or incomplete results and
-              `bad_brand` for wrong or outdated brand data, such as a logo or colors.
+              `bad_brand` for wrong or outdated brand data.
 
           note: What went wrong and what you expected instead. Leave out API keys and personal
               data.
 
-          request_id: ID of the API call the feedback is about, from its `request_id` or
-              `X-Request-Id` header. Send this, `url`, or both.
+          request_id: ID of the API call you're reporting, from its `request_id` or `X-Request-Id`
+              header. Send this, `url`, or both.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          url: URL the feedback is about, such as one page of a crawl or a docs page. Send
-              this, `request_id`, or both.
+          url: URL you're reporting, such as a crawled page or a docs page. Send this,
+              `request_id`, or both.
 
           extra_headers: Send extra headers
 
@@ -112,7 +114,9 @@ class FeedbackResource(SyncAPIResource):
 
 
 class AsyncFeedbackResource(AsyncAPIResource):
-    """Report bugs, wrong results, and docs mismatches to the Context.dev team."""
+    """
+    Report bugs, wrong results, and docs mismatches straight to the Context.dev team.
+    """
 
     @cached_property
     def with_raw_response(self) -> AsyncFeedbackResourceWithRawResponse:
@@ -150,27 +154,27 @@ class AsyncFeedbackResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FeedbackSubmitResponse:
-        """Report a bug, docs mismatch, or wrong result to the Context.dev team.
+        """
+        Found a bug, a wrong result, or a docs mismatch? Report it straight to the
+        Context.dev team from your code or agent.
 
-        Send
-        `request_id`, `url`, or both. Any API key can submit, and a repeat report for
-        the same `request_id` returns the original feedback.
+        Send `request_id`, `url`, or both. Any API key can submit.
 
         Args:
           category: Kind of issue. Use `quality_degradation` for wrong or incomplete results and
-              `bad_brand` for wrong or outdated brand data, such as a logo or colors.
+              `bad_brand` for wrong or outdated brand data.
 
           note: What went wrong and what you expected instead. Leave out API keys and personal
               data.
 
-          request_id: ID of the API call the feedback is about, from its `request_id` or
-              `X-Request-Id` header. Send this, `url`, or both.
+          request_id: ID of the API call you're reporting, from its `request_id` or `X-Request-Id`
+              header. Send this, `url`, or both.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          url: URL the feedback is about, such as one page of a crawl or a docs page. Send
-              this, `request_id`, or both.
+          url: URL you're reporting, such as a crawled page or a docs page. Send this,
+              `request_id`, or both.
 
           extra_headers: Send extra headers
 

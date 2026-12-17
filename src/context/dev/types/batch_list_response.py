@@ -34,10 +34,7 @@ class DataCredits(BaseModel):
     """Credits charged for OCR when the batch finishes."""
 
     refunded: int
-    """
-    Credits returned when the batch finishes, such as for failed or unattempted
-    pages.
-    """
+    """Credits returned when the batch finishes, such as for failed or skipped pages."""
 
     reserved: int
     """Credits reserved before scraping starts. `0` while `pending`."""
@@ -47,13 +44,12 @@ class DataFormats(BaseModel):
     """Formats requested for each page, as submitted in `input.data.formats`."""
 
     bytes: Optional[bool] = None
-    """Return the original HTTP response body."""
+    """Return the original file or response body, untouched."""
 
     changes: Optional[bool] = None
-    """
-    Report whether the page changed since your last scrape of this URL with the same
-    content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-    available with ZDR.
+    """Report whether the page changed since your last scrape.
+
+    Always reads the live page, so `maxAgeMs` is ignored. Not available with ZDR.
     """
 
     highlights: Optional[bool] = None
@@ -66,24 +62,20 @@ class DataFormats(BaseModel):
     """Return the images found on the page."""
 
     json_: Optional[bool] = FieldInfo(alias="json", default=None)
-    """
-    Return an object matching `jsonParams.schema`, extracted from the page text and
-    embedded data such as JSON-LD, meta tags, and framework state.
-    """
+    """Return structured data that matches your own schema (`jsonParams.schema`)."""
 
     markdown: Optional[bool] = None
-    """Return the page content, or a video transcript, as Markdown."""
+    """Return clean Markdown of the page, or a video's transcript."""
 
     network: Optional[bool] = None
     """
-    Return the responses from URLs matching `networkParams.urls` that finished
-    loading before the page was captured, such as the JSON behind prices. Raise
-    `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-    the cache.
+    Return the API responses a page loads, such as the JSON behind prices, from URLs
+    matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+    1 credit and skips the cache.
     """
 
     parse: Optional[bool] = None
-    """Return fields extracted with custom rules or a prebuilt parser, as `parsed`."""
+    """Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`."""
 
     product: Optional[bool] = None
     """Return product details such as name, price, and availability."""
@@ -99,11 +91,7 @@ class DataProgress(BaseModel):
     """Pages that could not be scraped."""
 
     pending: int
-    """Accepted pages not yet attempted.
-
-    A link-following crawl reports `0` once it finishes, since its unused page
-    budget is not counted.
-    """
+    """Pages not attempted yet. A link-following crawl reports `0` once it finishes."""
 
     succeeded: int
     """Pages scraped successfully."""
@@ -123,13 +111,13 @@ class DataResultsFile(BaseModel):
 class DataResults(BaseModel):
     """Links to download the results.
 
-    `null` until the batch finishes; the files are deleted 180 days after that.
+    `null` until the batch finishes. Files are deleted after 180 days.
     """
 
     expires_at: str
     """When these links expire, 24 hours after this response.
 
-    Retrieve the batch again for fresh links.
+    Retrieve the batch again for fresh ones.
     """
 
     files: List[DataResultsFile]
@@ -162,10 +150,7 @@ class Data(BaseModel):
     """Credits reserved, refunded, and charged for the batch."""
 
     failure: Optional[Failure] = None
-    """Why the batch as a whole failed.
-
-    Individual page failures are counted in `page_errors`.
-    """
+    """Why the whole batch failed. Single page failures are counted in `page_errors`."""
 
     formats: DataFormats
     """Formats requested for each page, as submitted in `input.data.formats`."""
@@ -188,16 +173,13 @@ class Data(BaseModel):
     results: Optional[DataResults] = None
     """Links to download the results.
 
-    `null` until the batch finishes; the files are deleted 180 days after that.
+    `null` until the batch finishes. Files are deleted after 180 days.
     """
 
     status: Literal["pending", "queued", "running", "cancelling", "completed", "cancelled", "failed"]
-    """Current state.
-
-    `pending` batches are being validated or are waiting for a slot under your
-    plan's concurrent batch limit, `queued` batches are ready to start, and
-    `running` batches are scraping. `completed`, `cancelled`, and `failed` are
-    final.
+    """
+    `pending` is being validated or waiting for a slot, `queued` is ready to start,
+    and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
     """
 
     tags: List[str]

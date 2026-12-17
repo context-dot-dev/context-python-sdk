@@ -176,9 +176,9 @@ class BrandFont(BaseModel):
     """Font family name, as it appears in `font_family`."""
 
     source: Optional[Literal["google", "custom"]] = None
-    """`google` for Google Fonts, `custom` for any other font file.
+    """`google` for Google Fonts, `custom` for other font files.
 
-    `null` when the font has no file, such as a system font.
+    `null` when there is no file, such as for a system font.
     """
 
     used_for: List[Literal["h1", "h2", "h3", "h4", "p", "button"]]
@@ -899,9 +899,9 @@ class BrandStyleguideTypography(BaseModel):
 
 
 class BrandStyleguide(BaseModel):
-    """Styles measured on the website.
+    """Styles measured on the live website.
 
-    A style the website does not use is `null`, and so is the whole styleguide when the website could not be read.
+    `null` when the website couldn't be read, or for any style it doesn't use.
     """
 
     components: BrandStyleguideComponents
@@ -921,9 +921,9 @@ class BrandStyleguide(BaseModel):
 
 
 class Brand(BaseModel):
-    """The brand's identity, visual assets, website styles, and company details.
+    """The brand's identity, visuals, website styles, and company details.
 
-    Every field is always present: unknown values are `null` and empty lists are `[]`.
+    Unknown values are `null`; empty lists are `[]`.
     """
 
     address: Optional[BrandAddress] = None
@@ -993,10 +993,9 @@ class Brand(BaseModel):
     """Stock listing. `null` when the company is not publicly traded."""
 
     styleguide: Optional[BrandStyleguide] = None
-    """Styles measured on the website.
+    """Styles measured on the live website.
 
-    A style the website does not use is `null`, and so is the whole styleguide when
-    the website could not be read.
+    `null` when the website couldn't be read, or for any style it doesn't use.
     """
 
 
@@ -1025,20 +1024,16 @@ class KeyMetadata(BaseModel):
 
 class BrandLookupResponse(BaseModel):
     brand: Brand
-    """The brand's identity, visual assets, website styles, and company details.
+    """The brand's identity, visuals, website styles, and company details.
 
-    Every field is always present: unknown values are `null` and empty lists are
-    `[]`.
+    Unknown values are `null`; empty lists are `[]`.
     """
 
     cache_metadata: CacheMetadata
     """Cache status of this response."""
 
     partial: bool
-    """`true` when the `timeoutOpts` deadline ended processing early.
-
-    Unfinished fields are `null` or empty.
-    """
+    """`true` when time ran out. Unfinished fields are `null` or empty."""
 
     request_id: str
     """Unique ID of this request, also in `X-Request-Id`.

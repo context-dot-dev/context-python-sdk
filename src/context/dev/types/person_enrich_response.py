@@ -244,9 +244,8 @@ class MatchPersonEnrichmentCandidateMatchPerson(BaseModel):
     current_role_status: Literal["present", "none", "unknown"]
     """Whether the person's current role is known.
 
-    `present` means `current_role` is filled in; `none` means the work history shows
-    every role has ended; `unknown` means it could not be confirmed either way, so
-    treat a missing `current_role` as unverified, not vacant.
+    `present` means `current_role` is filled in, `none` means every role has ended,
+    and `unknown` means it couldn't be confirmed either way.
     """
 
     education: List[MatchPersonEnrichmentCandidateMatchPersonEducation]
@@ -271,10 +270,7 @@ class MatchPersonEnrichmentCandidateMatchPerson(BaseModel):
     """Short bio from the person's profile."""
 
     checked_at: Optional[str] = None
-    """
-    When Context.dev last refreshed the profile from its sources, as an ISO 8601
-    timestamp.
-    """
+    """When Context.dev last refreshed the profile."""
 
     current_role: Optional[MatchPersonEnrichmentCandidateMatchPersonCurrentRole] = None
     """The person's current job. See `current_role_status` when it is missing."""
@@ -283,10 +279,7 @@ class MatchPersonEnrichmentCandidateMatchPerson(BaseModel):
     """Email address of the person."""
 
     last_updated: Optional[str] = None
-    """When the profile data last changed at its sources, as an ISO 8601 timestamp.
-
-    Omitted when unknown.
-    """
+    """When the profile last changed at its sources. Omitted when unknown."""
 
     location: Optional[MatchPersonEnrichmentCandidateMatchPersonLocation] = None
     """Where the person is based."""
@@ -302,9 +295,9 @@ class MatchPersonEnrichmentCandidateMatch(BaseModel):
     """Profile of the matched person."""
 
     score: int
-    """Identity-match score from 0 to 100.
+    """Match score from 0 to 100.
 
-    Higher is a stronger match; weak candidates are still returned.
+    Higher is stronger; weak candidates are still returned.
     """
 
     status: Literal["candidate"]
@@ -353,7 +346,4 @@ class PersonEnrichResponse(BaseModel):
     """Credits this request used and your remaining balance."""
 
     partial: Optional[bool] = None
-    """`true` when the `timeoutOpts` deadline ended processing early.
-
-    The response holds the data completed so far; unfinished fields are omitted.
-    """
+    """`true` when time ran out, so only the fields that finished are included."""

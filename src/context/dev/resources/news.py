@@ -24,7 +24,7 @@ __all__ = ["NewsResource", "AsyncNewsResource"]
 
 
 class NewsResource(SyncAPIResource):
-    """Search live and historical news by company or with a natural-language query."""
+    """Search live and historical news from publishers worldwide."""
 
     @cached_property
     def with_raw_response(self) -> NewsResourceWithRawResponse:
@@ -62,33 +62,29 @@ class NewsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> NewsSearchResponse:
-        """
-        Find news about a company by name, domain, ticker, or ISIN, or search all news
-        with a natural-language query. Each article includes its publisher, type of
-        coverage, and, for company searches, whether the company is the main subject.
-        Narrow results by publisher, country, language, article type, or publish date.
+        """Search live and historical news from publishers worldwide.
+
+        Track a company by
+        name, domain, ticker, or ISIN, or ask for any topic in plain language.
 
         Args:
-          search_by: What to search for: news about a specific company, or a natural-language query
-              across all news.
+          search_by: Search for news about one company, or search all news in plain language.
 
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
 
-          filter_by: Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-              `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
-              milliseconds).
+          filter_by: Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
+              `articleType`, plus an optional `date`.
 
           limit: Maximum number of articles to return per page.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          sort_by: How to order results. Company searches default to `newest`; natural-language
+          sort_by: How to order results. Company searches default to `newest`; plain-language
               searches always use `relevance`.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           extra_headers: Send extra headers
 
@@ -120,7 +116,7 @@ class NewsResource(SyncAPIResource):
 
 
 class AsyncNewsResource(AsyncAPIResource):
-    """Search live and historical news by company or with a natural-language query."""
+    """Search live and historical news from publishers worldwide."""
 
     @cached_property
     def with_raw_response(self) -> AsyncNewsResourceWithRawResponse:
@@ -158,33 +154,29 @@ class AsyncNewsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> NewsSearchResponse:
-        """
-        Find news about a company by name, domain, ticker, or ISIN, or search all news
-        with a natural-language query. Each article includes its publisher, type of
-        coverage, and, for company searches, whether the company is the main subject.
-        Narrow results by publisher, country, language, article type, or publish date.
+        """Search live and historical news from publishers worldwide.
+
+        Track a company by
+        name, domain, ticker, or ISIN, or ask for any topic in plain language.
 
         Args:
-          search_by: What to search for: news about a specific company, or a natural-language query
-              across all news.
+          search_by: Search for news about one company, or search all news in plain language.
 
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
 
-          filter_by: Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-              `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
-              milliseconds).
+          filter_by: Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
+              `articleType`, plus an optional `date`.
 
           limit: Maximum number of articles to return per page.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          sort_by: How to order results. Company searches default to `newest`; natural-language
+          sort_by: How to order results. Company searches default to `newest`; plain-language
               searches always use `relevance`.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           extra_headers: Send extra headers
 

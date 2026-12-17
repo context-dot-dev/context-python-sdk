@@ -156,7 +156,9 @@ class ContextDev(SyncAPIClient):
 
     @cached_property
     def parse(self) -> ParseResource:
-        """Convert uploaded files, such as PDFs and Office documents, into Markdown."""
+        """
+        Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
+        """
         from .resources.parse import ParseResource
 
         return ParseResource(self)
@@ -170,7 +172,7 @@ class ContextDev(SyncAPIClient):
     @cached_property
     def brand(self) -> BrandResource:
         """
-        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
+        Get a company's logos, colors, fonts, website styles, and social links from a single identifier.
         """
         from .resources.brand import BrandResource
 
@@ -178,28 +180,30 @@ class ContextDev(SyncAPIClient):
 
     @cached_property
     def industry(self) -> IndustryResource:
-        """Extract structured data, competitors, and fonts from any website."""
+        """Turn websites into structured data, competitor lists, and font files."""
         from .resources.industry import IndustryResource
 
         return IndustryResource(self)
 
     @cached_property
     def utility(self) -> UtilityResource:
-        """Prefetch brand and styleguide data so later lookups return sooner."""
+        """Warm up brand data before you need it, so lookups return faster."""
         from .resources.utility import UtilityResource
 
         return UtilityResource(self)
 
     @cached_property
     def monitors(self) -> MonitorsResource:
-        """Watch websites on a schedule for exact or meaningful changes."""
+        """
+        Watch pages, sitemaps, searches, and site data, and get alerted when something changes.
+        """
         from .resources.monitors import MonitorsResource
 
         return MonitorsResource(self)
 
     @cached_property
     def batch(self) -> BatchResource:
-        """Scrape up to 100,000 URLs or crawl a site asynchronously."""
+        """Scrape up to 100,000 URLs or crawl a whole site in one request."""
         from .resources.batch import BatchResource
 
         return BatchResource(self)
@@ -213,7 +217,7 @@ class ContextDev(SyncAPIClient):
     @cached_property
     def people(self) -> PeopleResource:
         """
-        Enrich a person from identity clues, or find people with a natural-language query.
+        Search 1 billion people, or turn a work email or profile URL into a full professional profile.
         """
         from .resources.people import PeopleResource
 
@@ -221,23 +225,21 @@ class ContextDev(SyncAPIClient):
 
     @cached_property
     def news(self) -> NewsResource:
-        """Search live and historical news by company or with a natural-language query."""
+        """Search live and historical news from publishers worldwide."""
         from .resources.news import NewsResource
 
         return NewsResource(self)
 
     @cached_property
     def scholar(self) -> ScholarResource:
-        """Search full-text academic papers from arXiv and Europe PMC."""
+        """Search the full text of research papers from arXiv and Europe PMC."""
         from .resources.scholar import ScholarResource
 
         return ScholarResource(self)
 
     @cached_property
     def logs(self) -> LogsResource:
-        """
-        Inspect your organization's API requests, including retained inputs and responses.
-        """
+        """See what your organization sent, what came back, and what it cost."""
         from .resources.logs import LogsResource
 
         return LogsResource(self)
@@ -250,7 +252,9 @@ class ContextDev(SyncAPIClient):
 
     @cached_property
     def feedback(self) -> FeedbackResource:
-        """Report bugs, wrong results, and docs mismatches to the Context.dev team."""
+        """
+        Report bugs, wrong results, and docs mismatches straight to the Context.dev team.
+        """
         from .resources.feedback import FeedbackResource
 
         return FeedbackResource(self)
@@ -354,43 +358,32 @@ class ContextDev(SyncAPIClient):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SearchResponse:
-        """One endpoint for the web, news, research papers, people, and companies.
+        """
+        Search the entire internet for web pages, news articles, research papers, 1
+        billion people, and 100 million companies.
 
-        Pick
-        where to search with `index.id`, add that index's filters, and get ranked links
-        back. Each result can include company, person, and paper records. A `self`
-        record describes the result. A `mention` describes a person, company, or paper
-        it references.
-
-        Each 10 results cost 1 credit on `web`, `news`, and `scholar`, 10 on `people`
-        (50 in `ultra` mode), and 2 on `companies` (10 in `ultra` mode). Highlights add
-        1 credit per 10 results.
-
-        Page with `cursor` and `next_cursor` on every index but `web`, which returns up
-        to 100 results in one page.
-
-        Basic `web` searches, up to 10 results without highlights, also work without an
-        API key, with rate limits. The other indexes and highlights need an API key.
+        Basic web searches, up to 10 results without highlights, work without an API
+        key, with rate limits.
 
         Args:
-          query: What to search for, in plain language.
+          query: What to search for, in plain language. Up to 500 characters, or 5000 in `ultra`
+              mode.
 
-          cursor: Send the previous page's `next_cursor` with the same `query`, `index`, and
-              `limit` to fetch the next page.
+          cursor: `next_cursor` from the previous page. Keep the same `query`, `index`, and
+              `limit`. Not available on `web`, which returns every result in one page.
 
-          index: Where to search. `id` picks the index; the other fields are that index's
-              filters. Defaults to `{ "id": "web" }`.
+          index: What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with
+              its own filters. Defaults to `web`.
 
           limit: Results per page.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline. The request fails with 408 when it passes.
+          timeout_opts: Time limit for the request. It fails with 408 when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -520,7 +513,9 @@ class AsyncContextDev(AsyncAPIClient):
 
     @cached_property
     def parse(self) -> AsyncParseResource:
-        """Convert uploaded files, such as PDFs and Office documents, into Markdown."""
+        """
+        Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
+        """
         from .resources.parse import AsyncParseResource
 
         return AsyncParseResource(self)
@@ -534,7 +529,7 @@ class AsyncContextDev(AsyncAPIClient):
     @cached_property
     def brand(self) -> AsyncBrandResource:
         """
-        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
+        Get a company's logos, colors, fonts, website styles, and social links from a single identifier.
         """
         from .resources.brand import AsyncBrandResource
 
@@ -542,28 +537,30 @@ class AsyncContextDev(AsyncAPIClient):
 
     @cached_property
     def industry(self) -> AsyncIndustryResource:
-        """Extract structured data, competitors, and fonts from any website."""
+        """Turn websites into structured data, competitor lists, and font files."""
         from .resources.industry import AsyncIndustryResource
 
         return AsyncIndustryResource(self)
 
     @cached_property
     def utility(self) -> AsyncUtilityResource:
-        """Prefetch brand and styleguide data so later lookups return sooner."""
+        """Warm up brand data before you need it, so lookups return faster."""
         from .resources.utility import AsyncUtilityResource
 
         return AsyncUtilityResource(self)
 
     @cached_property
     def monitors(self) -> AsyncMonitorsResource:
-        """Watch websites on a schedule for exact or meaningful changes."""
+        """
+        Watch pages, sitemaps, searches, and site data, and get alerted when something changes.
+        """
         from .resources.monitors import AsyncMonitorsResource
 
         return AsyncMonitorsResource(self)
 
     @cached_property
     def batch(self) -> AsyncBatchResource:
-        """Scrape up to 100,000 URLs or crawl a site asynchronously."""
+        """Scrape up to 100,000 URLs or crawl a whole site in one request."""
         from .resources.batch import AsyncBatchResource
 
         return AsyncBatchResource(self)
@@ -577,7 +574,7 @@ class AsyncContextDev(AsyncAPIClient):
     @cached_property
     def people(self) -> AsyncPeopleResource:
         """
-        Enrich a person from identity clues, or find people with a natural-language query.
+        Search 1 billion people, or turn a work email or profile URL into a full professional profile.
         """
         from .resources.people import AsyncPeopleResource
 
@@ -585,23 +582,21 @@ class AsyncContextDev(AsyncAPIClient):
 
     @cached_property
     def news(self) -> AsyncNewsResource:
-        """Search live and historical news by company or with a natural-language query."""
+        """Search live and historical news from publishers worldwide."""
         from .resources.news import AsyncNewsResource
 
         return AsyncNewsResource(self)
 
     @cached_property
     def scholar(self) -> AsyncScholarResource:
-        """Search full-text academic papers from arXiv and Europe PMC."""
+        """Search the full text of research papers from arXiv and Europe PMC."""
         from .resources.scholar import AsyncScholarResource
 
         return AsyncScholarResource(self)
 
     @cached_property
     def logs(self) -> AsyncLogsResource:
-        """
-        Inspect your organization's API requests, including retained inputs and responses.
-        """
+        """See what your organization sent, what came back, and what it cost."""
         from .resources.logs import AsyncLogsResource
 
         return AsyncLogsResource(self)
@@ -614,7 +609,9 @@ class AsyncContextDev(AsyncAPIClient):
 
     @cached_property
     def feedback(self) -> AsyncFeedbackResource:
-        """Report bugs, wrong results, and docs mismatches to the Context.dev team."""
+        """
+        Report bugs, wrong results, and docs mismatches straight to the Context.dev team.
+        """
         from .resources.feedback import AsyncFeedbackResource
 
         return AsyncFeedbackResource(self)
@@ -718,43 +715,32 @@ class AsyncContextDev(AsyncAPIClient):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SearchResponse:
-        """One endpoint for the web, news, research papers, people, and companies.
+        """
+        Search the entire internet for web pages, news articles, research papers, 1
+        billion people, and 100 million companies.
 
-        Pick
-        where to search with `index.id`, add that index's filters, and get ranked links
-        back. Each result can include company, person, and paper records. A `self`
-        record describes the result. A `mention` describes a person, company, or paper
-        it references.
-
-        Each 10 results cost 1 credit on `web`, `news`, and `scholar`, 10 on `people`
-        (50 in `ultra` mode), and 2 on `companies` (10 in `ultra` mode). Highlights add
-        1 credit per 10 results.
-
-        Page with `cursor` and `next_cursor` on every index but `web`, which returns up
-        to 100 results in one page.
-
-        Basic `web` searches, up to 10 results without highlights, also work without an
-        API key, with rate limits. The other indexes and highlights need an API key.
+        Basic web searches, up to 10 results without highlights, work without an API
+        key, with rate limits.
 
         Args:
-          query: What to search for, in plain language.
+          query: What to search for, in plain language. Up to 500 characters, or 5000 in `ultra`
+              mode.
 
-          cursor: Send the previous page's `next_cursor` with the same `query`, `index`, and
-              `limit` to fetch the next page.
+          cursor: `next_cursor` from the previous page. Keep the same `query`, `index`, and
+              `limit`. Not available on `web`, which returns every result in one page.
 
-          index: Where to search. `id` picks the index; the other fields are that index's
-              filters. Defaults to `{ "id": "web" }`.
+          index: What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with
+              its own filters. Defaults to `web`.
 
           limit: Results per page.
 
-          policies: Access policy IDs to apply; each URL must pass all of them. Requires access
-              policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply. A URL must pass all of them. Access policies
+              must be enabled for your organization.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline. The request fails with 408 when it passes.
+          timeout_opts: Time limit for the request. It fails with 408 when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -834,7 +820,9 @@ class ContextDevWithRawResponse:
 
     @cached_property
     def parse(self) -> parse.ParseResourceWithRawResponse:
-        """Convert uploaded files, such as PDFs and Office documents, into Markdown."""
+        """
+        Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
+        """
         from .resources.parse import ParseResourceWithRawResponse
 
         return ParseResourceWithRawResponse(self._client.parse)
@@ -848,7 +836,7 @@ class ContextDevWithRawResponse:
     @cached_property
     def brand(self) -> brand.BrandResourceWithRawResponse:
         """
-        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
+        Get a company's logos, colors, fonts, website styles, and social links from a single identifier.
         """
         from .resources.brand import BrandResourceWithRawResponse
 
@@ -856,28 +844,30 @@ class ContextDevWithRawResponse:
 
     @cached_property
     def industry(self) -> industry.IndustryResourceWithRawResponse:
-        """Extract structured data, competitors, and fonts from any website."""
+        """Turn websites into structured data, competitor lists, and font files."""
         from .resources.industry import IndustryResourceWithRawResponse
 
         return IndustryResourceWithRawResponse(self._client.industry)
 
     @cached_property
     def utility(self) -> utility.UtilityResourceWithRawResponse:
-        """Prefetch brand and styleguide data so later lookups return sooner."""
+        """Warm up brand data before you need it, so lookups return faster."""
         from .resources.utility import UtilityResourceWithRawResponse
 
         return UtilityResourceWithRawResponse(self._client.utility)
 
     @cached_property
     def monitors(self) -> monitors.MonitorsResourceWithRawResponse:
-        """Watch websites on a schedule for exact or meaningful changes."""
+        """
+        Watch pages, sitemaps, searches, and site data, and get alerted when something changes.
+        """
         from .resources.monitors import MonitorsResourceWithRawResponse
 
         return MonitorsResourceWithRawResponse(self._client.monitors)
 
     @cached_property
     def batch(self) -> batch.BatchResourceWithRawResponse:
-        """Scrape up to 100,000 URLs or crawl a site asynchronously."""
+        """Scrape up to 100,000 URLs or crawl a whole site in one request."""
         from .resources.batch import BatchResourceWithRawResponse
 
         return BatchResourceWithRawResponse(self._client.batch)
@@ -891,7 +881,7 @@ class ContextDevWithRawResponse:
     @cached_property
     def people(self) -> people.PeopleResourceWithRawResponse:
         """
-        Enrich a person from identity clues, or find people with a natural-language query.
+        Search 1 billion people, or turn a work email or profile URL into a full professional profile.
         """
         from .resources.people import PeopleResourceWithRawResponse
 
@@ -899,23 +889,21 @@ class ContextDevWithRawResponse:
 
     @cached_property
     def news(self) -> news.NewsResourceWithRawResponse:
-        """Search live and historical news by company or with a natural-language query."""
+        """Search live and historical news from publishers worldwide."""
         from .resources.news import NewsResourceWithRawResponse
 
         return NewsResourceWithRawResponse(self._client.news)
 
     @cached_property
     def scholar(self) -> scholar.ScholarResourceWithRawResponse:
-        """Search full-text academic papers from arXiv and Europe PMC."""
+        """Search the full text of research papers from arXiv and Europe PMC."""
         from .resources.scholar import ScholarResourceWithRawResponse
 
         return ScholarResourceWithRawResponse(self._client.scholar)
 
     @cached_property
     def logs(self) -> logs.LogsResourceWithRawResponse:
-        """
-        Inspect your organization's API requests, including retained inputs and responses.
-        """
+        """See what your organization sent, what came back, and what it cost."""
         from .resources.logs import LogsResourceWithRawResponse
 
         return LogsResourceWithRawResponse(self._client.logs)
@@ -928,7 +916,9 @@ class ContextDevWithRawResponse:
 
     @cached_property
     def feedback(self) -> feedback.FeedbackResourceWithRawResponse:
-        """Report bugs, wrong results, and docs mismatches to the Context.dev team."""
+        """
+        Report bugs, wrong results, and docs mismatches straight to the Context.dev team.
+        """
         from .resources.feedback import FeedbackResourceWithRawResponse
 
         return FeedbackResourceWithRawResponse(self._client.feedback)
@@ -946,7 +936,9 @@ class AsyncContextDevWithRawResponse:
 
     @cached_property
     def parse(self) -> parse.AsyncParseResourceWithRawResponse:
-        """Convert uploaded files, such as PDFs and Office documents, into Markdown."""
+        """
+        Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
+        """
         from .resources.parse import AsyncParseResourceWithRawResponse
 
         return AsyncParseResourceWithRawResponse(self._client.parse)
@@ -960,7 +952,7 @@ class AsyncContextDevWithRawResponse:
     @cached_property
     def brand(self) -> brand.AsyncBrandResourceWithRawResponse:
         """
-        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
+        Get a company's logos, colors, fonts, website styles, and social links from a single identifier.
         """
         from .resources.brand import AsyncBrandResourceWithRawResponse
 
@@ -968,28 +960,30 @@ class AsyncContextDevWithRawResponse:
 
     @cached_property
     def industry(self) -> industry.AsyncIndustryResourceWithRawResponse:
-        """Extract structured data, competitors, and fonts from any website."""
+        """Turn websites into structured data, competitor lists, and font files."""
         from .resources.industry import AsyncIndustryResourceWithRawResponse
 
         return AsyncIndustryResourceWithRawResponse(self._client.industry)
 
     @cached_property
     def utility(self) -> utility.AsyncUtilityResourceWithRawResponse:
-        """Prefetch brand and styleguide data so later lookups return sooner."""
+        """Warm up brand data before you need it, so lookups return faster."""
         from .resources.utility import AsyncUtilityResourceWithRawResponse
 
         return AsyncUtilityResourceWithRawResponse(self._client.utility)
 
     @cached_property
     def monitors(self) -> monitors.AsyncMonitorsResourceWithRawResponse:
-        """Watch websites on a schedule for exact or meaningful changes."""
+        """
+        Watch pages, sitemaps, searches, and site data, and get alerted when something changes.
+        """
         from .resources.monitors import AsyncMonitorsResourceWithRawResponse
 
         return AsyncMonitorsResourceWithRawResponse(self._client.monitors)
 
     @cached_property
     def batch(self) -> batch.AsyncBatchResourceWithRawResponse:
-        """Scrape up to 100,000 URLs or crawl a site asynchronously."""
+        """Scrape up to 100,000 URLs or crawl a whole site in one request."""
         from .resources.batch import AsyncBatchResourceWithRawResponse
 
         return AsyncBatchResourceWithRawResponse(self._client.batch)
@@ -1003,7 +997,7 @@ class AsyncContextDevWithRawResponse:
     @cached_property
     def people(self) -> people.AsyncPeopleResourceWithRawResponse:
         """
-        Enrich a person from identity clues, or find people with a natural-language query.
+        Search 1 billion people, or turn a work email or profile URL into a full professional profile.
         """
         from .resources.people import AsyncPeopleResourceWithRawResponse
 
@@ -1011,23 +1005,21 @@ class AsyncContextDevWithRawResponse:
 
     @cached_property
     def news(self) -> news.AsyncNewsResourceWithRawResponse:
-        """Search live and historical news by company or with a natural-language query."""
+        """Search live and historical news from publishers worldwide."""
         from .resources.news import AsyncNewsResourceWithRawResponse
 
         return AsyncNewsResourceWithRawResponse(self._client.news)
 
     @cached_property
     def scholar(self) -> scholar.AsyncScholarResourceWithRawResponse:
-        """Search full-text academic papers from arXiv and Europe PMC."""
+        """Search the full text of research papers from arXiv and Europe PMC."""
         from .resources.scholar import AsyncScholarResourceWithRawResponse
 
         return AsyncScholarResourceWithRawResponse(self._client.scholar)
 
     @cached_property
     def logs(self) -> logs.AsyncLogsResourceWithRawResponse:
-        """
-        Inspect your organization's API requests, including retained inputs and responses.
-        """
+        """See what your organization sent, what came back, and what it cost."""
         from .resources.logs import AsyncLogsResourceWithRawResponse
 
         return AsyncLogsResourceWithRawResponse(self._client.logs)
@@ -1040,7 +1032,9 @@ class AsyncContextDevWithRawResponse:
 
     @cached_property
     def feedback(self) -> feedback.AsyncFeedbackResourceWithRawResponse:
-        """Report bugs, wrong results, and docs mismatches to the Context.dev team."""
+        """
+        Report bugs, wrong results, and docs mismatches straight to the Context.dev team.
+        """
         from .resources.feedback import AsyncFeedbackResourceWithRawResponse
 
         return AsyncFeedbackResourceWithRawResponse(self._client.feedback)
@@ -1058,7 +1052,9 @@ class ContextDevWithStreamedResponse:
 
     @cached_property
     def parse(self) -> parse.ParseResourceWithStreamingResponse:
-        """Convert uploaded files, such as PDFs and Office documents, into Markdown."""
+        """
+        Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
+        """
         from .resources.parse import ParseResourceWithStreamingResponse
 
         return ParseResourceWithStreamingResponse(self._client.parse)
@@ -1072,7 +1068,7 @@ class ContextDevWithStreamedResponse:
     @cached_property
     def brand(self) -> brand.BrandResourceWithStreamingResponse:
         """
-        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
+        Get a company's logos, colors, fonts, website styles, and social links from a single identifier.
         """
         from .resources.brand import BrandResourceWithStreamingResponse
 
@@ -1080,28 +1076,30 @@ class ContextDevWithStreamedResponse:
 
     @cached_property
     def industry(self) -> industry.IndustryResourceWithStreamingResponse:
-        """Extract structured data, competitors, and fonts from any website."""
+        """Turn websites into structured data, competitor lists, and font files."""
         from .resources.industry import IndustryResourceWithStreamingResponse
 
         return IndustryResourceWithStreamingResponse(self._client.industry)
 
     @cached_property
     def utility(self) -> utility.UtilityResourceWithStreamingResponse:
-        """Prefetch brand and styleguide data so later lookups return sooner."""
+        """Warm up brand data before you need it, so lookups return faster."""
         from .resources.utility import UtilityResourceWithStreamingResponse
 
         return UtilityResourceWithStreamingResponse(self._client.utility)
 
     @cached_property
     def monitors(self) -> monitors.MonitorsResourceWithStreamingResponse:
-        """Watch websites on a schedule for exact or meaningful changes."""
+        """
+        Watch pages, sitemaps, searches, and site data, and get alerted when something changes.
+        """
         from .resources.monitors import MonitorsResourceWithStreamingResponse
 
         return MonitorsResourceWithStreamingResponse(self._client.monitors)
 
     @cached_property
     def batch(self) -> batch.BatchResourceWithStreamingResponse:
-        """Scrape up to 100,000 URLs or crawl a site asynchronously."""
+        """Scrape up to 100,000 URLs or crawl a whole site in one request."""
         from .resources.batch import BatchResourceWithStreamingResponse
 
         return BatchResourceWithStreamingResponse(self._client.batch)
@@ -1115,7 +1113,7 @@ class ContextDevWithStreamedResponse:
     @cached_property
     def people(self) -> people.PeopleResourceWithStreamingResponse:
         """
-        Enrich a person from identity clues, or find people with a natural-language query.
+        Search 1 billion people, or turn a work email or profile URL into a full professional profile.
         """
         from .resources.people import PeopleResourceWithStreamingResponse
 
@@ -1123,23 +1121,21 @@ class ContextDevWithStreamedResponse:
 
     @cached_property
     def news(self) -> news.NewsResourceWithStreamingResponse:
-        """Search live and historical news by company or with a natural-language query."""
+        """Search live and historical news from publishers worldwide."""
         from .resources.news import NewsResourceWithStreamingResponse
 
         return NewsResourceWithStreamingResponse(self._client.news)
 
     @cached_property
     def scholar(self) -> scholar.ScholarResourceWithStreamingResponse:
-        """Search full-text academic papers from arXiv and Europe PMC."""
+        """Search the full text of research papers from arXiv and Europe PMC."""
         from .resources.scholar import ScholarResourceWithStreamingResponse
 
         return ScholarResourceWithStreamingResponse(self._client.scholar)
 
     @cached_property
     def logs(self) -> logs.LogsResourceWithStreamingResponse:
-        """
-        Inspect your organization's API requests, including retained inputs and responses.
-        """
+        """See what your organization sent, what came back, and what it cost."""
         from .resources.logs import LogsResourceWithStreamingResponse
 
         return LogsResourceWithStreamingResponse(self._client.logs)
@@ -1152,7 +1148,9 @@ class ContextDevWithStreamedResponse:
 
     @cached_property
     def feedback(self) -> feedback.FeedbackResourceWithStreamingResponse:
-        """Report bugs, wrong results, and docs mismatches to the Context.dev team."""
+        """
+        Report bugs, wrong results, and docs mismatches straight to the Context.dev team.
+        """
         from .resources.feedback import FeedbackResourceWithStreamingResponse
 
         return FeedbackResourceWithStreamingResponse(self._client.feedback)
@@ -1170,7 +1168,9 @@ class AsyncContextDevWithStreamedResponse:
 
     @cached_property
     def parse(self) -> parse.AsyncParseResourceWithStreamingResponse:
-        """Convert uploaded files, such as PDFs and Office documents, into Markdown."""
+        """
+        Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
+        """
         from .resources.parse import AsyncParseResourceWithStreamingResponse
 
         return AsyncParseResourceWithStreamingResponse(self._client.parse)
@@ -1184,7 +1184,7 @@ class AsyncContextDevWithStreamedResponse:
     @cached_property
     def brand(self) -> brand.AsyncBrandResourceWithStreamingResponse:
         """
-        Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
+        Get a company's logos, colors, fonts, website styles, and social links from a single identifier.
         """
         from .resources.brand import AsyncBrandResourceWithStreamingResponse
 
@@ -1192,28 +1192,30 @@ class AsyncContextDevWithStreamedResponse:
 
     @cached_property
     def industry(self) -> industry.AsyncIndustryResourceWithStreamingResponse:
-        """Extract structured data, competitors, and fonts from any website."""
+        """Turn websites into structured data, competitor lists, and font files."""
         from .resources.industry import AsyncIndustryResourceWithStreamingResponse
 
         return AsyncIndustryResourceWithStreamingResponse(self._client.industry)
 
     @cached_property
     def utility(self) -> utility.AsyncUtilityResourceWithStreamingResponse:
-        """Prefetch brand and styleguide data so later lookups return sooner."""
+        """Warm up brand data before you need it, so lookups return faster."""
         from .resources.utility import AsyncUtilityResourceWithStreamingResponse
 
         return AsyncUtilityResourceWithStreamingResponse(self._client.utility)
 
     @cached_property
     def monitors(self) -> monitors.AsyncMonitorsResourceWithStreamingResponse:
-        """Watch websites on a schedule for exact or meaningful changes."""
+        """
+        Watch pages, sitemaps, searches, and site data, and get alerted when something changes.
+        """
         from .resources.monitors import AsyncMonitorsResourceWithStreamingResponse
 
         return AsyncMonitorsResourceWithStreamingResponse(self._client.monitors)
 
     @cached_property
     def batch(self) -> batch.AsyncBatchResourceWithStreamingResponse:
-        """Scrape up to 100,000 URLs or crawl a site asynchronously."""
+        """Scrape up to 100,000 URLs or crawl a whole site in one request."""
         from .resources.batch import AsyncBatchResourceWithStreamingResponse
 
         return AsyncBatchResourceWithStreamingResponse(self._client.batch)
@@ -1227,7 +1229,7 @@ class AsyncContextDevWithStreamedResponse:
     @cached_property
     def people(self) -> people.AsyncPeopleResourceWithStreamingResponse:
         """
-        Enrich a person from identity clues, or find people with a natural-language query.
+        Search 1 billion people, or turn a work email or profile URL into a full professional profile.
         """
         from .resources.people import AsyncPeopleResourceWithStreamingResponse
 
@@ -1235,23 +1237,21 @@ class AsyncContextDevWithStreamedResponse:
 
     @cached_property
     def news(self) -> news.AsyncNewsResourceWithStreamingResponse:
-        """Search live and historical news by company or with a natural-language query."""
+        """Search live and historical news from publishers worldwide."""
         from .resources.news import AsyncNewsResourceWithStreamingResponse
 
         return AsyncNewsResourceWithStreamingResponse(self._client.news)
 
     @cached_property
     def scholar(self) -> scholar.AsyncScholarResourceWithStreamingResponse:
-        """Search full-text academic papers from arXiv and Europe PMC."""
+        """Search the full text of research papers from arXiv and Europe PMC."""
         from .resources.scholar import AsyncScholarResourceWithStreamingResponse
 
         return AsyncScholarResourceWithStreamingResponse(self._client.scholar)
 
     @cached_property
     def logs(self) -> logs.AsyncLogsResourceWithStreamingResponse:
-        """
-        Inspect your organization's API requests, including retained inputs and responses.
-        """
+        """See what your organization sent, what came back, and what it cost."""
         from .resources.logs import AsyncLogsResourceWithStreamingResponse
 
         return AsyncLogsResourceWithStreamingResponse(self._client.logs)
@@ -1264,7 +1264,9 @@ class AsyncContextDevWithStreamedResponse:
 
     @cached_property
     def feedback(self) -> feedback.AsyncFeedbackResourceWithStreamingResponse:
-        """Report bugs, wrong results, and docs mismatches to the Context.dev team."""
+        """
+        Report bugs, wrong results, and docs mismatches straight to the Context.dev team.
+        """
         from .resources.feedback import AsyncFeedbackResourceWithStreamingResponse
 
         return AsyncFeedbackResourceWithStreamingResponse(self._client.feedback)

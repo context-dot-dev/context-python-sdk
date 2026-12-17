@@ -41,26 +41,22 @@ class MonitorCreateParams(TypedDict, total=False):
     change_detection: ChangeDetection
     """How changes are judged.
 
-    Defaults to `semantic` for extract and search targets and for page targets with
-    `instructions`; otherwise `exact`. Sitemap targets support only `exact`, and
-    extract targets only `semantic`.
+    Defaults to `semantic` for extract targets, search targets, and pages with
+    `instructions`; otherwise `exact`. Sitemaps support only `exact`, and extract
+    targets only `semantic`.
     """
 
     mode: Literal["web"]
     """Monitor category. Always `web`."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply to every run.
+    """IDs of access policies to apply to every run.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    Access policies must be enabled for your organization.
     """
 
     schedule: Schedule
-    """Run the monitor at a fixed interval, such as every 6 hours or every 2 days.
-
-    The interval must be between 10 minutes and 1 year.
-    """
+    """Run at a fixed interval, anywhere from every 10 minutes to once a year."""
 
     tags: SequenceNotStr[str]
     """Labels for grouping monitors.
@@ -93,10 +89,7 @@ class TargetMonitorsPageTargetActionWebScrapePerformAction(TypedDict, total=Fals
 
 
 class TargetMonitorsPageTargetActionWebScrapeScrollAction(TypedDict, total=False):
-    """Scroll the page or a scrollable container.
-
-    Waits for new content to settle after each scroll.
-    """
+    """Scroll the page or a container, waiting for new content after each scroll."""
 
     do: Required[Literal["scroll"]]
     """Use `scroll` to move through the page or a container."""
@@ -124,7 +117,7 @@ TargetMonitorsPageTargetAction: TypeAlias = Union[
 class TargetMonitorsPageTarget(TypedDict, total=False):
     """Watch one web page.
 
-    `exact` detection reports any change to the visible text; `semantic` detection reports only confirmed changes that match `instructions`.
+    `exact` reports any text change; `semantic` reports only changes that match your `instructions`.
     """
 
     type: Required[Literal["page"]]
@@ -134,35 +127,31 @@ class TargetMonitorsPageTarget(TypedDict, total=False):
     """Public HTTP(S) URL of the page to watch."""
 
     actions: Optional[Iterable[TargetMonitorsPageTargetAction]]
-    """Browser actions to run in order after the page loads and before each capture.
+    """Browser actions to run, in order, before each check.
 
     Requires a paid plan. Changing it resets the baseline.
     """
 
     exclude_selectors: SequenceNotStr[str]
-    """CSS selectors for regions to ignore, applied after `include_selectors`.
+    """CSS selectors for the parts of the page to ignore.
 
     Changing it resets the baseline.
     """
 
     include_selectors: SequenceNotStr[str]
-    """CSS selectors for the regions to watch.
+    """CSS selectors for the parts of the page to watch.
 
-    Omit or leave empty to watch the main content. Changing it resets the baseline.
+    Defaults to the main content. Changing it resets the baseline.
     """
 
     instructions: str
-    """Plain-language description of the changes that matter.
+    """Describe the changes you care about, in plain language.
 
-    Requires `semantic` detection, which is selected when `change_detection` is
-    omitted.
+    Uses `semantic` detection.
     """
 
     normalize_whitespace: bool
-    """
-    Collapse whitespace before comparing text, so spacing-only edits are not
-    reported.
-    """
+    """Ignore edits that only change spacing."""
 
 
 class TargetMonitorsSitemapTarget(TypedDict, total=False):
@@ -185,21 +174,19 @@ class TargetMonitorsSitemapTarget(TypedDict, total=False):
 
 
 class TargetMonitorsExtractTarget(TypedDict, total=False):
-    """
-    Extract structured data from the most relevant pages of a site and report meaningful changes. Pages are chosen from `schema` and `instructions`, and the page set is refreshed periodically.
+    """Watch structured data across a site and get alerted to meaningful changes.
+
+    Pages are picked from your `schema` and `instructions` and refreshed over time.
     """
 
     instructions: Required[str]
-    """
-    Plain-language description of the pages and facts to track and the changes to
-    report.
-    """
+    """Describe the facts to track and the changes to report, in plain language."""
 
     type: Required[Literal["extract"]]
     """Use `extract` to watch structured data across selected pages."""
 
     url: Required[str]
-    """Public HTTP(S) URL where page discovery starts, usually the site home page."""
+    """Public HTTP(S) URL where page discovery starts, usually the home page."""
 
     follow_subdomains: bool
     """Also discover pages on subdomains of the site."""
@@ -211,15 +198,17 @@ class TargetMonitorsExtractTarget(TypedDict, total=False):
     """Maximum number of pages to track."""
 
     schema: Dict[str, object]
-    """
-    JSON Schema for the data to extract, up to 20,000 characters; it also guides
-    which pages are tracked. Defaults to a `summary` string and a `key_points` list.
+    """JSON Schema for the data to extract, up to 20,000 characters.
+
+    Also guides which pages are tracked. Defaults to a `summary` and a `key_points`
+    list.
     """
 
 
 class TargetMonitorsSearchTarget(TypedDict, total=False):
-    """
-    Search the web on every run and report results not seen before, listed in the change's `matched_urls` and `evidence`. `semantic` detection reports only results about a new development that matches `instructions`; `exact` detection reports every new result.
+    """Search the web on every run and report new results.
+
+    `semantic` reports only new developments that match your `instructions`; `exact` reports every new result.
     """
 
     query: Required[str]
@@ -232,9 +221,9 @@ class TargetMonitorsSearchTarget(TypedDict, total=False):
     """Use `search` to watch the web for new results about a topic."""
 
     instructions: str
-    """Plain-language description of the new results that matter.
+    """Describe the new results that matter, in plain language.
 
-    Defaults to `query`. Not allowed with `exact` detection.
+    Defaults to `query`. Can't be used with `exact` detection.
     """
 
 
@@ -245,7 +234,7 @@ Target: TypeAlias = Union[
 
 class ChangeDetectionMonitorsExactChangeDetection(TypedDict, total=False):
     """
-    Report every change: visible-text diffs for pages, added or removed URLs for sitemaps, and every new result for searches.
+    Report every change: text on pages, URLs in sitemaps, and new results for searches.
     """
 
     type: Required[Literal["exact"]]
@@ -254,7 +243,7 @@ class ChangeDetectionMonitorsExactChangeDetection(TypedDict, total=False):
 
 class ChangeDetectionMonitorsSemanticChangeDetection(TypedDict, total=False):
     """
-    Report only changes that matter, judged against the target's `instructions` and, for extract targets, its `schema`.
+    Report only the changes that matter, judged against your `instructions` and `schema`.
     """
 
     type: Required[Literal["semantic"]]
@@ -263,7 +252,7 @@ class ChangeDetectionMonitorsSemanticChangeDetection(TypedDict, total=False):
     confidence_threshold: float
     """Minimum confidence a change needs to be reported.
 
-    Higher values mean fewer, more certain alerts.
+    Raise it for fewer, more certain alerts.
     """
 
 
@@ -273,16 +262,12 @@ ChangeDetection: TypeAlias = Union[
 
 
 class Schedule(TypedDict, total=False):
-    """Run the monitor at a fixed interval, such as every 6 hours or every 2 days.
-
-    The interval must be between 10 minutes and 1 year.
-    """
+    """Run at a fixed interval, anywhere from every 10 minutes to once a year."""
 
     frequency: Required[int]
-    """Number of `unit` periods between runs.
+    """Number of `unit`s between runs, such as `6` with `hours`.
 
-    The interval must be between 10 minutes and 1 year, so at least `10` with
-    `minutes` and at most `365` with `days`.
+    The total must be between 10 minutes and 1 year.
     """
 
     type: Required[Literal["interval"]]
@@ -304,8 +289,8 @@ class Webhook(TypedDict, total=False):
     events: List[Literal["change.detected", "run.completed"]]
     """Events to send.
 
-    Defaults to `change.detected`. Add `run.completed` to get a delivery after every
-    completed run, including runs with no change.
+    Defaults to `change.detected`. Add `run.completed` to hear about every completed
+    run, even when nothing changed.
     """
 
     retry: RetryConfigParam

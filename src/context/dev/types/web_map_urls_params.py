@@ -16,55 +16,56 @@ class WebMapURLsParams(TypedDict, total=False):
     """Domain to map, such as `stripe.com`."""
 
     custom_proxy: Annotated[CustomProxy, PropertyInfo(alias="customProxy")]
-    """Your own HTTP proxy. The site is fetched only through it and skips the cache."""
+    """Your own HTTP proxy. The site is fetched only through it, uncached."""
 
     exclude_url_regex: Annotated[str, PropertyInfo(alias="excludeUrlRegex")]
     """Leave out URLs matching this regex, even when they match `urlRegex`."""
 
     headers: Dict[str, str]
-    """HTTP headers to send to the target site.
+    """HTTP headers to send to the site.
 
-    Headers that carry credentials, such as `Cookie` or `Authorization`, skip the
-    cache.
+    Credentials such as `Cookie` or `Authorization` skip the cache.
     """
 
     include_subdomains: Annotated[bool, PropertyInfo(alias="includeSubdomains")]
     """Include URLs on subdomains."""
 
     max_age_ms: Annotated[Optional[int], PropertyInfo(alias="maxAgeMs")]
-    """Maximum cache age in milliseconds.
+    """Maximum age of a cached result, in milliseconds.
 
-    Defaults to 2 days (172800000 ms). Maximum: 1 year (31536000000 ms). `0` fetches
-    fresh.
+    `0` always fetches fresh. Defaults to 2 days.
     """
 
     max_links: Annotated[int, PropertyInfo(alias="maxLinks")]
     """Maximum number of URLs to return."""
 
     policies: SequenceNotStr[str]
-    """Comma-separated access policy IDs to apply; each URL must pass all of them.
+    """Comma-separated IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     search: str
-    """Filter URLs by a topic or phrase, most relevant first."""
+    """Topic or phrase to look for.
+
+    Returns matching URLs, most relevant first. Adds 1 credit.
+    """
 
     sitemap_url: Annotated[str, PropertyInfo(alias="sitemapUrl")]
-    """Fetch this sitemap instead of discovering sitemaps.
+    """Use this sitemap instead of discovering one.
 
-    Must belong to the domain or a subdomain.
+    Must be on the domain or a subdomain.
     """
 
     tags: SequenceNotStr[str]
-    """Comma-separated labels for this request, such as `production,team-alpha`.
+    """Comma-separated labels, such as `production,team-alpha`.
 
-    Filter usage and request logs by them.
+    Filter usage and logs by them.
     """
 
     timeout_opts: Annotated[TimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     url_regex: Annotated[str, PropertyInfo(alias="urlRegex")]
     """Only return URLs matching this regex. Only matches count toward `maxLinks`."""
@@ -77,7 +78,7 @@ class WebMapURLsParams(TypedDict, total=False):
 
 
 class CustomProxy(TypedDict, total=False):
-    """Your own HTTP proxy. The site is fetched only through it and skips the cache."""
+    """Your own HTTP proxy. The site is fetched only through it, uncached."""
 
     host: Required[str]
     """Public hostname or IPv4 address of the proxy, without protocol or port."""
@@ -93,14 +94,13 @@ class CustomProxy(TypedDict, total=False):
 
 
 class TimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """

@@ -26,7 +26,7 @@ __all__ = ["IndustryResource", "AsyncIndustryResource"]
 
 
 class IndustryResource(SyncAPIResource):
-    """Extract structured data, competitors, and fonts from any website."""
+    """Turn websites into structured data, competitor lists, and font files."""
 
     @cached_property
     def with_raw_response(self) -> IndustryResourceWithRawResponse:
@@ -65,22 +65,20 @@ class IndustryResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IndustryRetrieveNaicsResponse:
         """
-        Classify a company into NAICS industry codes.
+        Turn a company's domain or name into NAICS industry codes, with a confidence
+        level for each.
 
         Args:
-          input: Brand domain or title to retrieve NAICS code for. If a valid domain is provided,
-              it will be used for classification, otherwise, we will search for the brand
-              using the provided title.
+          input: Domain or name of the company to classify.
 
-          max_results: Maximum number of NAICS codes to return. Must be between 1 and 10. Defaults
-              to 5.
+          max_results: Maximum number of codes to return, from 1 to 10. Defaults to 5.
 
-          min_results: Minimum number of NAICS codes to return. Must be at least 1. Defaults to 1.
+          min_results: Minimum number of codes to return. Defaults to 1.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -134,23 +132,22 @@ class IndustryResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IndustryRetrieveSicResponse:
         """
-        Classify a company into SIC industry codes.
+        Turn a company's domain or name into SIC industry codes, with a confidence level
+        for each. Choose the original 1987 codes or the latest SEC list.
 
         Args:
-          input: Brand domain or title to retrieve SIC code for. If a valid domain is provided,
-              it will be used for classification, otherwise, we will search for the brand
-              using the provided title.
+          input: Domain or name of the company to classify.
 
-          max_results: Maximum number of SIC codes to return. Must be between 1 and 10. Defaults to 5.
+          max_results: Maximum number of codes to return, from 1 to 10. Defaults to 5.
 
-          min_results: Minimum number of SIC codes to return. Must be at least 1. Defaults to 1.
+          min_results: Minimum number of codes to return. Defaults to 1.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          type: SIC dataset: `original_sic` (1987) or `latest_sec` (current SEC list).
+          type: SIC list to use: `original_sic` (1987) or `latest_sec` (the current SEC list).
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -188,7 +185,7 @@ class IndustryResource(SyncAPIResource):
 
 
 class AsyncIndustryResource(AsyncAPIResource):
-    """Extract structured data, competitors, and fonts from any website."""
+    """Turn websites into structured data, competitor lists, and font files."""
 
     @cached_property
     def with_raw_response(self) -> AsyncIndustryResourceWithRawResponse:
@@ -227,22 +224,20 @@ class AsyncIndustryResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IndustryRetrieveNaicsResponse:
         """
-        Classify a company into NAICS industry codes.
+        Turn a company's domain or name into NAICS industry codes, with a confidence
+        level for each.
 
         Args:
-          input: Brand domain or title to retrieve NAICS code for. If a valid domain is provided,
-              it will be used for classification, otherwise, we will search for the brand
-              using the provided title.
+          input: Domain or name of the company to classify.
 
-          max_results: Maximum number of NAICS codes to return. Must be between 1 and 10. Defaults
-              to 5.
+          max_results: Maximum number of codes to return, from 1 to 10. Defaults to 5.
 
-          min_results: Minimum number of NAICS codes to return. Must be at least 1. Defaults to 1.
+          min_results: Minimum number of codes to return. Defaults to 1.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -296,23 +291,22 @@ class AsyncIndustryResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IndustryRetrieveSicResponse:
         """
-        Classify a company into SIC industry codes.
+        Turn a company's domain or name into SIC industry codes, with a confidence level
+        for each. Choose the original 1987 codes or the latest SEC list.
 
         Args:
-          input: Brand domain or title to retrieve SIC code for. If a valid domain is provided,
-              it will be used for classification, otherwise, we will search for the brand
-              using the provided title.
+          input: Domain or name of the company to classify.
 
-          max_results: Maximum number of SIC codes to return. Must be between 1 and 10. Defaults to 5.
+          max_results: Maximum number of codes to return, from 1 to 10. Defaults to 5.
 
-          min_results: Minimum number of SIC codes to return. Must be at least 1. Defaults to 1.
+          min_results: Minimum number of codes to return. Defaults to 1.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
-          type: SIC dataset: `original_sic` (1987) or `latest_sec` (current SEC list).
+          type: SIC list to use: `original_sic` (1987) or `latest_sec` (the current SEC list).
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.

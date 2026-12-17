@@ -11,7 +11,7 @@ class RetryConfig(BaseModel):
     """Automatic retry settings. Pass `{}` for the default schedule."""
 
     delays_seconds: Optional[List[int]] = None
-    """Delay before each automatic retry, in seconds, totaling at most 72 hours.
+    """Delay before each automatic retry, in seconds, up to 72 hours in total.
 
-    Pass `[]` to disable automatic retries.
+    `[]` turns automatic retries off.
     """

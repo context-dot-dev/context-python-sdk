@@ -13,15 +13,12 @@ __all__ = ["BrandSearchParams"]
 
 class BrandSearchParams(TypedDict, total=False):
     query: Required[str]
-    """
-    Search term, matched against the fields in `queryBy`, such as `nike`,
-    `nike.com`, or `nik`.
-    """
+    """Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`."""
 
     autocomplete: bool
-    """
-    Match the search term as a prefix, so `nik` matches Nike while the user is still
-    typing. Set to `false` to match whole words only.
+    """Match as the user types, so `stri` finds Stripe.
+
+    Set to `false` to match whole words only.
     """
 
     country: Literal[
@@ -405,16 +402,13 @@ class BrandSearchParams(TypedDict, total=False):
     """Only return brands with this primary language, such as `english` or `french`."""
 
     query_by: Annotated[List[Literal["name", "domain"]], PropertyInfo(alias="queryBy")]
-    """Fields to match the search term against: `name`, `domain`, or both.
-
-    Send a comma-separated list or repeat the parameter.
-    """
+    """Fields to search: `name`, `domain`, or both, as a comma-separated list."""
 
     tags: SequenceNotStr[str]
-    """Comma-separated labels for this request, such as `production,team-alpha`.
+    """Comma-separated labels, such as `production,team-alpha`.
 
-    Filter usage and request logs by them.
+    Filter usage and logs by them.
     """
 
     typo_tolerance: Annotated[int, PropertyInfo(alias="typoTolerance")]
-    """Maximum number of typos to tolerate when matching. `0` requires exact spelling."""
+    """How many typos to allow. `0` requires exact spelling."""

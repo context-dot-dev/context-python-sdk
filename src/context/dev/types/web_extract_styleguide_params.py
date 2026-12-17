@@ -27,46 +27,43 @@ class WebExtractStyleguideParams(TypedDict, total=False):
     max_age_ms: Annotated[Optional[int], PropertyInfo(alias="maxAgeMs")]
     """Maximum age of a cached result, in milliseconds.
 
-    `0` always fetches fresh. Defaults to 90 days (7776000000 ms). Values above 1
-    year (31536000000 ms) are capped at 1 year.
+    `0` always fetches fresh. Defaults to 90 days, capped at 1 year.
     """
 
     policies: SequenceNotStr[str]
-    """Comma-separated access policy IDs to apply; each URL must pass all of them.
+    """Comma-separated IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
-    """Comma-separated labels for this request, such as `production,team-alpha`.
+    """Comma-separated labels, such as `production,team-alpha`.
 
-    Filter usage and request logs by them.
+    Filter usage and logs by them.
     """
 
     timeout_opts: Annotated[TimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     zdr: Literal["enabled", "disabled"]
     """
-    `enabled` turns off request logs and traces and keeps request and response
-    content out of usage logs. Brand data and hosted assets may still be stored.
-    Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+    `enabled` keeps this request out of logs and traces, and its content out of
+    usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+    organization, or returns 403 `ZDR_NOT_ENABLED`.
     """
 
 
 class TimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, an
-    output that is not ready in time fails with `REQUEST_TIMEOUT` inside a 200
-    response under either behavior; 408 means the whole request could not respond by
-    the deadline.
+    `return-partial` returns whatever finished in time. `return-partial` requires at
+    least 5000 ms. On `POST /web/scrape`, a single late output fails with
+    `REQUEST_TIMEOUT` inside a 200 response either way.
     """

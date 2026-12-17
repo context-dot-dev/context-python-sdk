@@ -6,10 +6,7 @@ __all__ = ["Failure"]
 
 
 class Failure(BaseModel):
-    """Why the batch as a whole failed.
-
-    Individual page failures are counted in `page_errors`.
-    """
+    """Why the whole batch failed. Single page failures are counted in `page_errors`."""
 
     code: str
     """Machine-readable failure code, such as `stalled` or `USAGE_EXCEEDED`."""

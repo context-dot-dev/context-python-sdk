@@ -26,9 +26,7 @@ __all__ = ["LogsResource", "AsyncLogsResource"]
 
 
 class LogsResource(SyncAPIResource):
-    """
-    Inspect your organization's API requests, including retained inputs and responses.
-    """
+    """See what your organization sent, what came back, and what it cost."""
 
     @cached_property
     def with_raw_response(self) -> LogsResourceWithRawResponse:
@@ -60,10 +58,12 @@ class LogsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogRetrieveResponse:
-        """Retrieve a request's metadata, retained input, and response.
+        """
+        Open any request to see what you sent, what came back, how long it took, and
+        what it cost.
 
-        A request that just
-        finished can return 404 `NOT_FOUND` for a few seconds, so retry shortly.
+        New requests take a few seconds to appear. If you get a 404 `NOT_FOUND` right
+        after a request, retry shortly.
 
         Args:
           request_id: ID of the request, from its response's `request_id` or `X-Request-Id` header.
@@ -107,10 +107,9 @@ class LogsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogListResponse:
-        """List your organization's API requests, newest first.
-
-        Filter by time, endpoint,
-        API key, status, error code, tags, or text. Includes batch settlements and
+        """
+        See your organization's API requests in one searchable feed, newest first.
+        Filter by endpoint, key, status, error, tag, or text. Includes batches and
         monitor runs.
 
         Args:
@@ -128,12 +127,11 @@ class LogsResource(SyncAPIResource):
 
           path: Filter by endpoint path, with or without the `/v1` prefix.
 
-          search: Case-insensitive text to find in the request query or body, such as a domain.
+          search: Text to find in the request query or body, such as a domain. Not case-sensitive.
 
           status_code: Filter by exact HTTP status code.
 
-          tags: Comma-separated tags. Returns log entries that have any of them. Up to 20 tags
-              of 1 to 50 characters each.
+          tags: Comma-separated tags. Returns requests that have any of them. Up to 20.
 
           to: Return requests at or before this time. Defaults to now.
 
@@ -174,9 +172,7 @@ class LogsResource(SyncAPIResource):
 
 
 class AsyncLogsResource(AsyncAPIResource):
-    """
-    Inspect your organization's API requests, including retained inputs and responses.
-    """
+    """See what your organization sent, what came back, and what it cost."""
 
     @cached_property
     def with_raw_response(self) -> AsyncLogsResourceWithRawResponse:
@@ -208,10 +204,12 @@ class AsyncLogsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogRetrieveResponse:
-        """Retrieve a request's metadata, retained input, and response.
+        """
+        Open any request to see what you sent, what came back, how long it took, and
+        what it cost.
 
-        A request that just
-        finished can return 404 `NOT_FOUND` for a few seconds, so retry shortly.
+        New requests take a few seconds to appear. If you get a 404 `NOT_FOUND` right
+        after a request, retry shortly.
 
         Args:
           request_id: ID of the request, from its response's `request_id` or `X-Request-Id` header.
@@ -255,10 +253,9 @@ class AsyncLogsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogListResponse:
-        """List your organization's API requests, newest first.
-
-        Filter by time, endpoint,
-        API key, status, error code, tags, or text. Includes batch settlements and
+        """
+        See your organization's API requests in one searchable feed, newest first.
+        Filter by endpoint, key, status, error, tag, or text. Includes batches and
         monitor runs.
 
         Args:
@@ -276,12 +273,11 @@ class AsyncLogsResource(AsyncAPIResource):
 
           path: Filter by endpoint path, with or without the `/v1` prefix.
 
-          search: Case-insensitive text to find in the request query or body, such as a domain.
+          search: Text to find in the request query or body, such as a domain. Not case-sensitive.
 
           status_code: Filter by exact HTTP status code.
 
-          tags: Comma-separated tags. Returns log entries that have any of them. Up to 20 tags
-              of 1 to 50 characters each.
+          tags: Comma-separated tags. Returns requests that have any of them. Up to 20.
 
           to: Return requests at or before this time. Defaults to now.
 

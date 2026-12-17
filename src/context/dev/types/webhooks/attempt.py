@@ -38,8 +38,7 @@ class Attempt(BaseModel):
     trigger: Literal["initial", "automatic", "manual"]
     """
     What started the attempt: `initial` is the first send, `automatic` is a
-    scheduled retry, and `manual` came from
-    `POST /webhooks/deliveries/{delivery_id}/retry`.
+    scheduled retry, and `manual` is a retry you requested.
     """
 
     url: str

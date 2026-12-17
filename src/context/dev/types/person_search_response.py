@@ -80,7 +80,7 @@ class Result(BaseModel):
     """Full name."""
 
     profiles: List[str]
-    """Public professional profile URLs.
+    """Public profile URLs.
 
     Send one to `POST /people/enrich` as `social_urls` for the full profile.
     """

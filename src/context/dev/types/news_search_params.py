@@ -26,49 +26,45 @@ __all__ = [
 
 class NewsSearchParams(TypedDict, total=False):
     search_by: Required[Annotated[SearchBy, PropertyInfo(alias="searchBy")]]
-    """
-    What to search for: news about a specific company, or a natural-language query
-    across all news.
-    """
+    """Search for news about one company, or search all news in plain language."""
 
     cursor: Optional[str]
     """Cursor from the previous page's `next_cursor`. Omit for the first page."""
 
     filter_by: Annotated[FilterBy, PropertyInfo(alias="filterBy")]
-    """Filters for the results.
-
-    Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
-    `articleType`, optionally combined with `date` (epoch milliseconds).
+    """
+    Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
+    `articleType`, plus an optional `date`.
     """
 
     limit: int
     """Maximum number of articles to return per page."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     sort_by: Annotated[SortBy, PropertyInfo(alias="sortBy")]
     """How to order results.
 
-    Company searches default to `newest`; natural-language searches always use
+    Company searches default to `newest`; plain-language searches always use
     `relevance`.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
 
 class SearchByNewsSearchByNaturalLanguage(TypedDict, total=False):
-    """Search all news with a plain-language query.
+    """Search all news in plain language.
 
-    Returns up to 100 matches, ordered by relevance.
+    Returns up to 100 matches, most relevant first.
     """
 
     query: Required[str]
@@ -78,7 +74,7 @@ class SearchByNewsSearchByNaturalLanguage(TypedDict, total=False):
     """
 
     type: Required[Literal["natural_language"]]
-    """Set to `natural_language` to search all news with a plain-language query."""
+    """Set to `natural_language` to search all news in plain language."""
 
 
 class SearchByNewsSearchByEntityEntityNewsSearchEntityByName(TypedDict, total=False):
@@ -184,10 +180,7 @@ class SearchByNewsSearchByEntityEntityNewsSearchEntityByTicker(TypedDict, total=
         "WSE",
         "XETRA",
     ]
-    """Exchange the ticker trades on.
-
-    Use it when the same ticker is listed on more than one exchange.
-    """
+    """Exchange the ticker trades on. Use it when a ticker is listed on more than one."""
 
 
 class SearchByNewsSearchByEntityEntityNewsSearchEntityByIsin(TypedDict, total=False):
@@ -215,7 +208,7 @@ class SearchByNewsSearchByEntity(TypedDict, total=False):
     """Find news about a specific company."""
 
     entity: Required[SearchByNewsSearchByEntityEntity]
-    """The company to search news for, identified by name, domain, ticker, or ISIN."""
+    """Company to search for, by name, domain, ticker, or ISIN."""
 
     type: Required[Literal["entity"]]
     """Set to `entity` to find news about a specific company."""
@@ -240,9 +233,8 @@ class FilterByDate(_FilterByDateReservedKeywords, total=False):
 
 
 class FilterBy(TypedDict, total=False):
-    """Filters for the results.
-
-    Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date` (epoch milliseconds).
+    """
+    Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, plus an optional `date`.
     """
 
     article_language: Annotated[
@@ -382,7 +374,7 @@ class FilterBy(TypedDict, total=False):
 class SortBy(TypedDict, total=False):
     """How to order results.
 
-    Company searches default to `newest`; natural-language searches always use `relevance`.
+    Company searches default to `newest`; plain-language searches always use `relevance`.
     """
 
     type: Required[Literal["relevance", "newest"]]

@@ -12,32 +12,32 @@ __all__ = ["PersonSearchParams", "Semantic", "SemanticFilters", "Explicit"]
 
 class Semantic(TypedDict, total=False):
     query: Required[str]
-    """Plain-language description of the people to find.
+    """Describe the people you want, in plain language.
 
     Up to 500 characters in `fast` mode and 5000 in `ultra` mode.
     """
 
     cursor: str
-    """Cursor from the previous page's `next_cursor`.
+    """`next_cursor` from the previous page.
 
-    Omit for the first page. Send the same `query`, `mode`, and `filters` with it.
+    Keep the same `query`, `mode`, and `filters`.
     """
 
     filters: SemanticFilters
-    """Constraints every result must match, in addition to `query`."""
+    """Filters every result must match."""
 
     mode: Literal["fast", "ultra"]
-    """
-    `fast` matches people on basic criteria such as role, location, or background;
-    `ultra` runs a deeper search, checks every candidate against each criterion in
-    your query, and adds a `match` score. Complex `ultra` searches can take up to 30
-    seconds, so set your client timeout to match.
+    """`fast` (10 credits) matches role, location, and background.
+
+    `ultra` (50 credits) checks every person against each part of your query and
+    adds a `match` score. It can take up to 30 seconds, so set your client timeout
+    to match.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     type: Literal["semantic"]
@@ -51,7 +51,7 @@ class Semantic(TypedDict, total=False):
 
 
 class SemanticFilters(TypedDict, total=False):
-    """Constraints every result must match, in addition to `query`."""
+    """Filters every result must match."""
 
     countries: SequenceNotStr[str]
     """
@@ -80,10 +80,7 @@ class Explicit(TypedDict, total=False):
     """Countries people live in, as ISO 3166-1 alpha-2 codes such as `US`."""
 
     cursor: str
-    """Cursor from the previous page's `next_cursor`.
-
-    Omit for the first page. Send the same filters with it.
-    """
+    """`next_cursor` from the previous page. Keep the same filters."""
 
     excluded_company_domains: SequenceNotStr[str]
     """Website domains of current employers to exclude."""
@@ -141,13 +138,14 @@ class Explicit(TypedDict, total=False):
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     titles: SequenceNotStr[str]
-    """
-    Current job titles; a title matches when it contains every word of any one entry
-    (`vp sales` matches `VP of Sales, EMEA`).
+    """Current job titles.
+
+    A title matches when it contains every word of an entry, so `vp sales` matches
+    `VP of Sales, EMEA`.
     """
 
     years_of_experience_max: int

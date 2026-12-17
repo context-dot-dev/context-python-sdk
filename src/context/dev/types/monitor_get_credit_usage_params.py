@@ -16,9 +16,9 @@ class MonitorGetCreditUsageParams(TypedDict, total=False):
     """Count only runs created at or after this time."""
 
     tag: str
-    """Return usage only for monitors that currently have this tag.
+    """Only include monitors that currently have this tag.
 
-    Deleted monitors are excluded.
+    Deleted monitors are left out.
     """
 
     until: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]

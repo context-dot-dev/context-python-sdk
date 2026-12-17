@@ -34,17 +34,16 @@ class LogListParams(TypedDict, total=False):
     """Filter by endpoint path, with or without the `/v1` prefix."""
 
     search: str
-    """Case-insensitive text to find in the request query or body, such as a domain."""
+    """Text to find in the request query or body, such as a domain.
+
+    Not case-sensitive.
+    """
 
     status_code: int
     """Filter by exact HTTP status code."""
 
     tags: str
-    """Comma-separated tags.
-
-    Returns log entries that have any of them. Up to 20 tags of 1 to 50 characters
-    each.
-    """
+    """Comma-separated tags. Returns requests that have any of them. Up to 20."""
 
     to: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
     """Return requests at or before this time. Defaults to now."""

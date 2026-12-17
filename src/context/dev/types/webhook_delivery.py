@@ -34,7 +34,7 @@ class WebhookDelivery(BaseModel):
 
     status: Literal["delivered", "rejected", "failed", "skipped_unsafe_url"]
     """
-    Outcome of the delivery: `delivered` (2xx response), `rejected` (non-2xx
+    How the delivery ended: `delivered` (2xx response), `rejected` (non-2xx
     response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe
     public endpoint).
     """

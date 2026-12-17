@@ -48,7 +48,7 @@ class BytesData(BaseModel):
 
 
 class Bytes(BaseModel):
-    """The original HTTP response body, unchanged by waits, actions, and filters."""
+    """The original response body, untouched by waits, actions, and filters."""
 
     data: Optional[BytesData] = None
 
@@ -82,7 +82,7 @@ class CacheMetadata(BaseModel):
 
 
 class ChangesDataChecks(BaseModel):
-    """Each check on its own, whichever ones `changesParams.compareBy` used."""
+    """Each check on its own, whether or not `changesParams.compareBy` used it."""
 
     content: Optional[Literal["changed", "unchanged"]] = None
     """Whether the page content changed since your last scrape.
@@ -93,7 +93,7 @@ class ChangesDataChecks(BaseModel):
     etag: Optional[Literal["changed", "unchanged"]] = None
     """Whether the page's `ETag` header changed since your last scrape.
 
-    `null` when this scrape or the last one had no `ETag`.
+    `null` when either scrape had none.
     """
 
 
@@ -101,20 +101,16 @@ class ChangesData(BaseModel):
     """How the page compares with your last scrape of it."""
 
     checks: ChangesDataChecks
-    """Each check on its own, whichever ones `changesParams.compareBy` used."""
+    """Each check on its own, whether or not `changesParams.compareBy` used it."""
 
     content_hash: str = FieldInfo(alias="contentHash")
-    """Fingerprint of the page content.
-
-    Two scrapes with the same value returned the same content.
-    """
+    """Fingerprint of the page content. The same value means the same content."""
 
     diff: Optional[str] = None
     """Lines added (`+`) and removed (`-`) since your last scrape.
 
-    `null` unless `changesParams.diff` is set, `status` is `changed`, and the change
-    is small enough to diff: at most 400 changed lines on a page of up to 200,000
-    characters.
+    Needs `changesParams.diff`. `null` when nothing changed, or above 400 changed
+    lines or 200,000 characters.
     """
 
     previous_scrape_at: Optional[datetime] = FieldInfo(alias="previousScrapeAt", default=None)
@@ -122,16 +118,14 @@ class ChangesData(BaseModel):
 
     status: Literal["new", "changed", "unchanged"]
     """
-    `new` when you have not scraped this page with these content options before,
-    `changed` when any check in `changesParams.compareBy` changed since your last
-    scrape, `unchanged` otherwise.
+    `new` on your first scrape of this page with these content options, `changed`
+    when it differs from your last scrape, `unchanged` otherwise.
     """
 
 
 class Changes(BaseModel):
-    """Whether the page changed since your last scrape of this URL.
-
-    Compares the page Markdown, ignoring whitespace, with your last successful scrape that had `formats.changes` on and the same content options.
+    """
+    Whether the page's content changed since your last scrape with the same content options.
     """
 
     data: Optional[ChangesData] = None
@@ -154,9 +148,9 @@ class Changes(BaseModel):
 
 
 class Highlights(BaseModel):
-    """Relevant Markdown excerpts in page order.
+    """Excerpts that best match your query, in page order.
 
-    `[Heading]` adds context; `…` marks omitted text.
+    `[Heading]` adds context; `…` marks skipped text.
     """
 
     data: Optional[List[str]] = None
@@ -266,8 +260,8 @@ class Json(BaseModel):
 
     is_truncated: Optional[Literal[True]] = FieldInfo(alias="isTruncated", default=None)
     """
-    `true` when the page was too long to read in full, so values that appear only in
-    the unread part may be missing.
+    `true` when the page was too long to read in full, so some values may be
+    missing.
     """
 
     message: Optional[str] = None
@@ -296,10 +290,8 @@ class Markdown(BaseModel):
 
     source: Optional[Literal["markdown-direct", "html-conversion"]] = None
     """
-    Where the Markdown came from: `markdown-direct` when the site published it,
-    `html-conversion` when we converted the page HTML. A page that switches source
-    changes its Markdown without its content changing. Omitted when neither applies,
-    such as for PDFs and other files.
+    Where the Markdown came from: `markdown-direct` (published by the site) or
+    `html-conversion` (converted from the page). Omitted for PDFs and other files.
     """
 
 
@@ -329,7 +321,7 @@ class Metadata(BaseModel):
     """Page metadata. Fields are omitted when not found."""
 
     additional_meta: Optional[Dict[str, Union[str, List[str]]]] = FieldInfo(alias="additionalMeta", default=None)
-    """Other non-social meta tags that don't have their own field."""
+    """Other meta tags that don't have their own field."""
 
     alternates: Optional[List[MetadataAlternate]] = None
     """Alternate links from `link rel="alternate"` tags, as absolute URLs."""
@@ -341,19 +333,16 @@ class Metadata(BaseModel):
     """Absolute canonical URL, when present."""
 
     description: Optional[str] = None
-    """Best available description, from standard, Open Graph, or Twitter meta tags."""
+    """Best description found on the page."""
 
     favicon: Optional[str] = None
     """Absolute favicon URL, when present."""
 
     headings: Optional[List[MetadataHeading]] = None
-    """
-    Headings (`h1` to `h6`) in document order, from the full page before any
-    filtering. Up to 500. Omitted when the page has none.
-    """
+    """Headings (`h1` to `h6`) in page order, before any filtering. Up to 500."""
 
     image: Optional[str] = None
-    """Main preview image URL, from Open Graph, Twitter, or image meta tags."""
+    """Main preview image URL."""
 
     json_ld: Optional[List[Dict[str, object]]] = FieldInfo(alias="jsonLd", default=None)
     """JSON-LD structured data blocks parsed from the page."""
@@ -365,22 +354,22 @@ class Metadata(BaseModel):
     """Page language, from the `html` `lang` attribute or language meta tags."""
 
     modified_time: Optional[str] = FieldInfo(alias="modifiedTime", default=None)
-    """Last-modified date or timestamp from page metadata, when present."""
+    """When the page was last modified, when present."""
 
     open_graph: Optional[Dict[str, Union[str, List[str]]]] = FieldInfo(alias="openGraph", default=None)
     """Open Graph tags, with the `og:` prefix removed and keys in camelCase."""
 
     published_time: Optional[str] = FieldInfo(alias="publishedTime", default=None)
-    """Publish date or timestamp from page metadata, when present."""
+    """When the page was published, when present."""
 
     robots: Optional[str] = None
     """`robots` meta directive, when present."""
 
     site_name: Optional[str] = FieldInfo(alias="siteName", default=None)
-    """Site or app name from page metadata."""
+    """Name of the site or app."""
 
     title: Optional[str] = None
-    """Best available page title."""
+    """Best title found on the page."""
 
     twitter: Optional[Dict[str, Union[str, List[str]]]] = None
     """Twitter card tags, with the `twitter:` prefix removed and keys in camelCase."""
@@ -405,7 +394,7 @@ class NetworkData(BaseModel):
 
 class Network(BaseModel):
     """
-    Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+    Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20, 2 MiB each.
     """
 
     data: Optional[List[NetworkData]] = None
@@ -487,22 +476,16 @@ class Parsed(BaseModel):
 
 class ProductDataProductVariant(BaseModel):
     attributes: Dict[str, str]
-    """
-    Attributes that define this variant, such as color, size, material, or pattern,
-    as stated on the page.
-    """
+    """What sets this variant apart, such as color, size, material, or pattern."""
 
     images: List[str]
-    """Image URLs the source attaches to this variant."""
+    """Image URLs for this variant."""
 
     sku: Optional[str] = None
-    """SKU of this variant. `null` when the source does not state one."""
+    """SKU of this variant. `null` when not stated."""
 
     url: Optional[str] = None
-    """URL of this variant or offer, when the source provides one.
-
-    Several variants can share a URL.
-    """
+    """URL of this variant, when available. Variants can share a URL."""
 
     availability: Optional[
         Literal[
@@ -515,7 +498,7 @@ class ProductDataProductVariant(BaseModel):
     """Currency code of `price`, such as `USD` or `EUR`, when stated."""
 
     price: Optional[float] = None
-    """Price of this variant, when the source states one per variant."""
+    """Price of this variant, when stated."""
 
 
 class ProductDataProduct(BaseModel):
@@ -571,9 +554,9 @@ class ProductDataProduct(BaseModel):
     """Intended audience."""
 
     variants: List[ProductDataProductVariant]
-    """Product variants, such as colors or sizes, with their attributes and images.
+    """Product variants, such as colors or sizes.
 
-    `[]` when none are found. May not include every variant the store offers.
+    May not include every variant the store offers.
     """
 
 
@@ -612,8 +595,8 @@ class Profile(BaseModel):
     id: str
     """ID of the browser profile.
 
-    After creating a profile, save it and pass it as
-    `sharedParams.profile.profileId` with `type: "existing"`.
+    Save it, then pass it as `sharedParams.profile.profileId` to scrape as this user
+    again.
     """
 
 
@@ -642,13 +625,13 @@ class ActionsApplied(BaseModel):
     instruction: str
 
     status: Literal["applied", "failed", "skipped"]
-    """`applied`: the requested page state was visibly verified.
-
-    `failed`: it was not verified. `skipped`: it was not attempted.
+    """
+    `applied` when the result was confirmed on the page, `failed` when it wasn't,
+    and `skipped` when the action never ran.
     """
 
     completion_evidence: Optional[str] = FieldInfo(alias="completionEvidence", default=None)
-    """Visible page evidence used to verify an applied action."""
+    """What on the page confirmed the action worked."""
 
     duration_ms: Optional[float] = FieldInfo(alias="durationMs", default=None)
 
@@ -671,22 +654,21 @@ class KeyMetadata(BaseModel):
 
 class WebScrapeResponse(BaseModel):
     bytes: Bytes
-    """The original HTTP response body, unchanged by waits, actions, and filters."""
+    """The original response body, untouched by waits, actions, and filters."""
 
     cache_metadata: CacheMetadata
     """Cache status of this response."""
 
     changes: Changes
-    """Whether the page changed since your last scrape of this URL.
-
-    Compares the page Markdown, ignoring whitespace, with your last successful
-    scrape that had `formats.changes` on and the same content options.
+    """
+    Whether the page's content changed since your last scrape with the same content
+    options.
     """
 
     highlights: Highlights
-    """Relevant Markdown excerpts in page order.
+    """Excerpts that best match your query, in page order.
 
-    `[Heading]` adds context; `…` marks omitted text.
+    `[Heading]` adds context; `…` marks skipped text.
     """
 
     html: HTML
@@ -707,7 +689,7 @@ class WebScrapeResponse(BaseModel):
     network: Network
     """
     Responses the page loaded from URLs matching `networkParams.urls`, in arrival
-    order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+    order. Up to 20, 2 MiB each.
     """
 
     parsed: Parsed
@@ -734,22 +716,22 @@ class WebScrapeResponse(BaseModel):
     """Screenshot as a base64 image data URL."""
 
     url: str
-    """Final URL after redirects and browser actions.
-
-    When the site blocks the request, the URL the request reached before the block.
+    """
+    Final URL after redirects and browser actions, or the last one reached when the
+    site blocks the request.
     """
 
     actions_applied: Optional[List[ActionsApplied]] = FieldInfo(alias="actionsApplied", default=None)
-    """One outcome per action in `sharedParams.actions`, in request order.
+    """One outcome per browser action, in order.
 
-    Present when actions ran. When any action is not `applied`, every requested
-    output fails with `ACTION_FAILED` and the request is not billed.
+    If any action isn't `applied`, every output fails with `ACTION_FAILED` and the
+    request is free.
     """
 
     is_partial: Optional[Literal[True]] = FieldInfo(alias="isPartial", default=None)
-    """
-    `true` when at least one requested output succeeded but others failed or are
-    incomplete. Absent otherwise.
+    """`true` when some outputs succeeded and others failed or are incomplete.
+
+    Absent otherwise.
     """
 
     key_metadata: Optional[KeyMetadata] = None

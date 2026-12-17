@@ -15,8 +15,8 @@ class ScholarSearchParams(TypedDict, total=False):
     query: Required[str]
     """Topic or question to search for.
 
-    Append one `arxiv:`, `pmcid:`, `pmid:`, or `doi:` ID to search within that
-    paper, such as `protein folding pmid:34265844`, or send the ID on its own.
+    Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:` ID to search inside one paper,
+    such as `protein folding pmid:34265844`, or send just the ID.
     """
 
     cursor: Optional[str]
@@ -29,15 +29,16 @@ class ScholarSearchParams(TypedDict, total=False):
     """Maximum number of papers to return per page."""
 
     sort: Literal["relevance", "date_desc"]
-    """
-    `relevance` puts the closest matches first; `date_desc` puts the newest papers
-    first, with undated papers last. Both orders apply to the top 250 matches.
+    """`relevance` puts the closest matches first.
+
+    `date_desc` puts the newest first and undated papers last. Both cover the top
+    250 matches.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
 

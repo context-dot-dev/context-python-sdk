@@ -40,7 +40,7 @@ __all__ = [
 
 class ChangeDetectionMonitorsExactChangeDetection(BaseModel):
     """
-    Report every change: visible-text diffs for pages, added or removed URLs for sitemaps, and every new result for searches.
+    Report every change: text on pages, URLs in sitemaps, and new results for searches.
     """
 
     type: Literal["exact"]
@@ -49,7 +49,7 @@ class ChangeDetectionMonitorsExactChangeDetection(BaseModel):
 
 class ChangeDetectionMonitorsSemanticChangeDetection(BaseModel):
     """
-    Report only changes that matter, judged against the target's `instructions` and, for extract targets, its `schema`.
+    Report only the changes that matter, judged against your `instructions` and `schema`.
     """
 
     type: Literal["semantic"]
@@ -58,7 +58,7 @@ class ChangeDetectionMonitorsSemanticChangeDetection(BaseModel):
     confidence_threshold: Optional[float] = None
     """Minimum confidence a change needs to be reported.
 
-    Higher values mean fewer, more certain alerts.
+    Raise it for fewer, more certain alerts.
     """
 
 
@@ -89,10 +89,7 @@ class TargetMonitorsPageTargetActionWebScrapePerformAction(BaseModel):
 
 
 class TargetMonitorsPageTargetActionWebScrapeScrollAction(BaseModel):
-    """Scroll the page or a scrollable container.
-
-    Waits for new content to settle after each scroll.
-    """
+    """Scroll the page or a container, waiting for new content after each scroll."""
 
     do: Literal["scroll"]
     """Use `scroll` to move through the page or a container."""
@@ -123,7 +120,7 @@ TargetMonitorsPageTargetAction: TypeAlias = Annotated[
 class TargetMonitorsPageTarget(BaseModel):
     """Watch one web page.
 
-    `exact` detection reports any change to the visible text; `semantic` detection reports only confirmed changes that match `instructions`.
+    `exact` reports any text change; `semantic` reports only changes that match your `instructions`.
     """
 
     type: Literal["page"]
@@ -133,35 +130,31 @@ class TargetMonitorsPageTarget(BaseModel):
     """Public HTTP(S) URL of the page to watch."""
 
     actions: Optional[List[TargetMonitorsPageTargetAction]] = None
-    """Browser actions to run in order after the page loads and before each capture.
+    """Browser actions to run, in order, before each check.
 
     Requires a paid plan. Changing it resets the baseline.
     """
 
     exclude_selectors: Optional[List[str]] = None
-    """CSS selectors for regions to ignore, applied after `include_selectors`.
+    """CSS selectors for the parts of the page to ignore.
 
     Changing it resets the baseline.
     """
 
     include_selectors: Optional[List[str]] = None
-    """CSS selectors for the regions to watch.
+    """CSS selectors for the parts of the page to watch.
 
-    Omit or leave empty to watch the main content. Changing it resets the baseline.
+    Defaults to the main content. Changing it resets the baseline.
     """
 
     instructions: Optional[str] = None
-    """Plain-language description of the changes that matter.
+    """Describe the changes you care about, in plain language.
 
-    Requires `semantic` detection, which is selected when `change_detection` is
-    omitted.
+    Uses `semantic` detection.
     """
 
     normalize_whitespace: Optional[bool] = None
-    """
-    Collapse whitespace before comparing text, so spacing-only edits are not
-    reported.
-    """
+    """Ignore edits that only change spacing."""
 
 
 class TargetMonitorsSitemapTarget(BaseModel):
@@ -184,21 +177,19 @@ class TargetMonitorsSitemapTarget(BaseModel):
 
 
 class TargetMonitorsExtractTarget(BaseModel):
-    """
-    Extract structured data from the most relevant pages of a site and report meaningful changes. Pages are chosen from `schema` and `instructions`, and the page set is refreshed periodically.
+    """Watch structured data across a site and get alerted to meaningful changes.
+
+    Pages are picked from your `schema` and `instructions` and refreshed over time.
     """
 
     instructions: str
-    """
-    Plain-language description of the pages and facts to track and the changes to
-    report.
-    """
+    """Describe the facts to track and the changes to report, in plain language."""
 
     type: Literal["extract"]
     """Use `extract` to watch structured data across selected pages."""
 
     url: str
-    """Public HTTP(S) URL where page discovery starts, usually the site home page."""
+    """Public HTTP(S) URL where page discovery starts, usually the home page."""
 
     follow_subdomains: Optional[bool] = None
     """Also discover pages on subdomains of the site."""
@@ -210,15 +201,17 @@ class TargetMonitorsExtractTarget(BaseModel):
     """Maximum number of pages to track."""
 
     schema_: Optional[Dict[str, object]] = FieldInfo(alias="schema", default=None)
-    """
-    JSON Schema for the data to extract, up to 20,000 characters; it also guides
-    which pages are tracked. Defaults to a `summary` string and a `key_points` list.
+    """JSON Schema for the data to extract, up to 20,000 characters.
+
+    Also guides which pages are tracked. Defaults to a `summary` and a `key_points`
+    list.
     """
 
 
 class TargetMonitorsSearchTarget(BaseModel):
-    """
-    Search the web on every run and report results not seen before, listed in the change's `matched_urls` and `evidence`. `semantic` detection reports only results about a new development that matches `instructions`; `exact` detection reports every new result.
+    """Search the web on every run and report new results.
+
+    `semantic` reports only new developments that match your `instructions`; `exact` reports every new result.
     """
 
     query: str
@@ -231,9 +224,9 @@ class TargetMonitorsSearchTarget(BaseModel):
     """Use `search` to watch the web for new results about a topic."""
 
     instructions: Optional[str] = None
-    """Plain-language description of the new results that matter.
+    """Describe the new results that matter, in plain language.
 
-    Defaults to `query`. Not allowed with `exact` detection.
+    Defaults to `query`. Can't be used with `exact` detection.
     """
 
 
@@ -246,7 +239,7 @@ Target: TypeAlias = Annotated[
 
 
 class BaselineMonitorsPageBaseline(BaseModel):
-    """Baseline for a `page` target: the page's visible text from the last capture."""
+    """The page's visible text from the last capture."""
 
     captured_at: datetime
     """When the baseline was last captured or updated."""
@@ -256,9 +249,7 @@ class BaselineMonitorsPageBaseline(BaseModel):
 
 
 class BaselineMonitorsSitemapBaseline(BaseModel):
-    """
-    Baseline for a `sitemap` target: the normalized set of URLs from the last capture.
-    """
+    """The sitemap's URLs from the last capture."""
 
     captured_at: datetime
     """When the baseline was last captured or updated."""
@@ -271,17 +262,15 @@ class BaselineMonitorsSitemapBaseline(BaseModel):
 
 
 class BaselineMonitorsExtractBaseline(BaseModel):
-    """
-    Baseline for an `extract` target: the tracked pages and the data last extracted from them.
-    """
+    """The pages being tracked and the data last extracted from them."""
 
     captured_at: datetime
     """When `data` was last extracted."""
 
     data: object
-    """Latest extracted data, matching the target's `schema`.
+    """Latest extracted data, in the shape of your `schema`.
 
-    Refreshed at most once a day; `null` before the first capture.
+    Refreshed at most once a day. `null` before the first capture.
     """
 
     urls_analyzed: List[str]
@@ -303,7 +292,7 @@ class BaselineMonitorsSearchBaselineResult(BaseModel):
 
 
 class BaselineMonitorsSearchBaseline(BaseModel):
-    """Baseline for a `search` target: the results from the last capture."""
+    """The search results from the last capture."""
 
     captured_at: datetime
     """When the baseline was last captured or updated."""
@@ -342,16 +331,12 @@ class LastError(BaseModel):
 
 
 class Schedule(BaseModel):
-    """Run the monitor at a fixed interval, such as every 6 hours or every 2 days.
-
-    The interval must be between 10 minutes and 1 year.
-    """
+    """Run at a fixed interval, anywhere from every 10 minutes to once a year."""
 
     frequency: int
-    """Number of `unit` periods between runs.
+    """Number of `unit`s between runs, such as `6` with `hours`.
 
-    The interval must be between 10 minutes and 1 year, so at least `10` with
-    `minutes` and at most `365` with `days`.
+    The total must be between 10 minutes and 1 year.
     """
 
     type: Literal["interval"]
@@ -373,24 +358,24 @@ class Webhook(BaseModel):
     events: Optional[List[Literal["change.detected", "run.completed"]]] = None
     """Events to send.
 
-    Defaults to `change.detected`. Add `run.completed` to get a delivery after every
-    completed run, including runs with no change.
+    Defaults to `change.detected`. Add `run.completed` to hear about every completed
+    run, even when nothing changed.
     """
 
     retry: Optional[RetryConfig] = None
     """Automatic retry settings. Pass `{}` for the default schedule."""
 
     secret: Optional[str] = None
-    """Signing secret for verifying deliveries, generated by Context.dev.
+    """Secret for verifying deliveries.
 
     Returned only to API keys with full access or the `monitors:write` permission.
     """
 
 
 class WebhookFailure(BaseModel):
-    """Details of failing webhook deliveries.
+    """Details when webhook deliveries are failing.
 
-    `null` when deliveries succeed or no webhook is configured; cleared by the next successful delivery or a new webhook URL.
+    `null` when they succeed or no webhook is set.
     """
 
     consecutive_failures: int
@@ -404,9 +389,8 @@ class WebhookFailure(BaseModel):
 
     last_status: Literal["rejected", "failed", "skipped_unsafe_url"]
     """
-    Outcome of the most recent failed delivery: `rejected` (non-2xx response),
-    `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public
-    endpoint).
+    How the last failed delivery ended: `rejected` (non-2xx response), `failed` (no
+    response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
     """
 
 
@@ -417,18 +401,18 @@ class MonitorCreateResponse(BaseModel):
     change_detection: ChangeDetection
     """How changes are judged.
 
-    Defaults to `semantic` for extract and search targets and for page targets with
-    `instructions`; otherwise `exact`. Sitemap targets support only `exact`, and
-    extract targets only `semantic`.
+    Defaults to `semantic` for extract targets, search targets, and pages with
+    `instructions`; otherwise `exact`. Sitemaps support only `exact`, and extract
+    targets only `semantic`.
     """
 
     created_at: datetime
     """When the monitor was created."""
 
     initial_run_id: Optional[str] = None
-    """ID of the baseline run queued at creation.
+    """ID of the first run, which records the baseline.
 
-    `null` if the baseline runs at the next scheduled time instead.
+    `null` if it waits for the next scheduled time.
     """
 
     mode: Literal["web"]
@@ -444,11 +428,11 @@ class MonitorCreateResponse(BaseModel):
     """
 
     status: Literal["active", "paused", "failed"]
-    """`active` monitors run on schedule.
+    """`active` runs on schedule.
 
-    `failed` monitors keep running after a failed run and return to `active` on the
-    next success. `paused` monitors don't run until you set `status` to `active`;
-    Context.dev also pauses monitors after repeated failures or credit shortfalls.
+    `failed` keeps running and returns to `active` on the next success. `paused`
+    waits until you set it to `active`; repeated failures or low credits also pause
+    a monitor.
     """
 
     target: Target
@@ -463,8 +447,8 @@ class MonitorCreateResponse(BaseModel):
     baseline: Optional[Baseline] = None
     """What the next run compares against.
 
-    Returned only by `GET /monitors/{monitor_id}`; `null` until the first capture
-    finishes or after the target changes.
+    Returned only by `GET /monitors/{monitor_id}`. `null` until the first capture,
+    or after the target changes.
     """
 
     key_metadata: Optional[KeyMetadata] = None
@@ -486,10 +470,7 @@ class MonitorCreateResponse(BaseModel):
     """Access policy IDs applied to every run."""
 
     schedule: Optional[Schedule] = None
-    """Run the monitor at a fixed interval, such as every 6 hours or every 2 days.
-
-    The interval must be between 10 minutes and 1 year.
-    """
+    """Run at a fixed interval, anywhere from every 10 minutes to once a year."""
 
     tags: Optional[List[str]] = None
     """Labels for grouping monitors.
@@ -501,8 +482,7 @@ class MonitorCreateResponse(BaseModel):
     """Webhook that receives monitor events. `null` when no webhook is configured."""
 
     webhook_failure: Optional[WebhookFailure] = None
-    """Details of failing webhook deliveries.
+    """Details when webhook deliveries are failing.
 
-    `null` when deliveries succeed or no webhook is configured; cleared by the next
-    successful delivery or a new webhook URL.
+    `null` when they succeed or no webhook is set.
     """

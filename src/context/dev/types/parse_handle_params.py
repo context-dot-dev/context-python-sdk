@@ -16,10 +16,9 @@ class ParseHandleParams(TypedDict, total=False):
 
     describe_figures: Annotated[bool, PropertyInfo(alias="describeFigures")]
     """
-    Describe each chart, diagram, map or picture in a PDF in words, so figures are
-    searchable. Each description follows the figure's caption as a
-    `> **[Figure description]**` quote, and states only what the figure shows, never
-    values read off it. Adds 1 credit per page with a described figure.
+    Describe charts, diagrams, maps, and pictures in a PDF in words, so figures are
+    searchable. Added after each caption as a `> **[Figure description]**` quote,
+    without exact values. Adds 1 credit per page with a described figure.
     """
 
     extension: Literal[
@@ -97,16 +96,14 @@ class ParseHandleParams(TypedDict, total=False):
         "pnm",
     ]
     """
-    File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
-    `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
-    `Content-Type` header is missing or generic.
+    File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or
+    `warc.gz`. Send it when `Content-Type` is missing or generic.
     """
 
     force_ocr: Annotated[bool, PropertyInfo(alias="forceOcr")]
-    """
-    OCR every PDF page in the `pdf` page range, even pages with a readable text
-    layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
-    per page read.
+    """Read every PDF page with OCR, even pages that already have text.
+
+    Turns on `ocr`. Adds 1 credit per page read.
     """
 
     include_images: Annotated[bool, PropertyInfo(alias="includeImages")]
@@ -117,15 +114,12 @@ class ParseHandleParams(TypedDict, total=False):
 
     include_numbered_pages: Annotated[bool, PropertyInfo(alias="includeNumberedPages")]
     """
-    Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-    the original 1-based page number.
+    Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+    page number.
     """
 
     ocr: bool
-    """
-    Read text from images and scanned PDF pages with OCR, within the `pdf` page
-    range. Adds 1 credit per page read.
-    """
+    """Read text in images and scanned PDF pages. Adds 1 credit per page read."""
 
     pdf: Pdf
     """PDF page range as a JSON object, such as `{"start": 2, "end": 5}`."""
@@ -134,15 +128,15 @@ class ParseHandleParams(TypedDict, total=False):
     """Shorten inline base64 image data."""
 
     tags: SequenceNotStr[str]
-    """Comma-separated labels for this request, such as `production,team-alpha`.
+    """Comma-separated labels, such as `production,team-alpha`.
 
-    Filter usage and request logs by them.
+    Filter usage and logs by them.
     """
 
     use_main_content_only: Annotated[bool, PropertyInfo(alias="useMainContentOnly")]
     """Keep only the main content, without navigation, headers, footers, or sidebars.
 
-    Applies to HTML-like inputs.
+    Works on HTML-like files.
     """
 
     zdr: Literal["enabled", "disabled"]
@@ -156,7 +150,7 @@ class Pdf(TypedDict, total=False):
     """PDF page range as a JSON object, such as `{"start": 2, "end": 5}`."""
 
     end: int
-    """Last page to parse. Defaults to the last page. Must be at least `start`."""
+    """Last page to parse. Defaults to the end of the document."""
 
     start: int
     """First page to parse, starting at 1."""

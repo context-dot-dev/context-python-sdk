@@ -719,7 +719,4 @@ class BrandRetrieveResponse(BaseModel):
     """Credits this request used and your remaining balance."""
 
     partial: Optional[bool] = None
-    """`true` when the `timeoutOpts` deadline ended processing early.
-
-    The response holds the data completed so far; unfinished fields are omitted.
-    """
+    """`true` when time ran out, so only the fields that finished are included."""

@@ -49,7 +49,9 @@ __all__ = ["MonitorsResource", "AsyncMonitorsResource"]
 
 
 class MonitorsResource(SyncAPIResource):
-    """Watch websites on a schedule for exact or meaningful changes."""
+    """
+    Watch pages, sitemaps, searches, and site data, and get alerted when something changes.
+    """
 
     @cached_property
     def with_raw_response(self) -> MonitorsResourceWithRawResponse:
@@ -89,9 +91,11 @@ class MonitorsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorCreateResponse:
         """
-        Watch a web page, a sitemap, data extracted from a site, or web search results
-        on a schedule, and get a webhook when something changes. Creating a monitor
-        queues its baseline run right away.
+        Get alerted when a page, a sitemap, search results, or data on a site changes.
+        Check as often as every 10 minutes and get a webhook for every change.
+
+        Pass `webhook` to get notified. The first run starts right away and records a
+        baseline.
 
         Args:
           name: Display name for the monitor.
@@ -99,17 +103,16 @@ class MonitorsResource(SyncAPIResource):
           target: What to watch: a page, a sitemap, data extracted from a site, or web search
               results.
 
-          change_detection: How changes are judged. Defaults to `semantic` for extract and search targets
-              and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-              support only `exact`, and extract targets only `semantic`.
+          change_detection: How changes are judged. Defaults to `semantic` for extract targets, search
+              targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+              `exact`, and extract targets only `semantic`.
 
           mode: Monitor category. Always `web`.
 
-          policies: Access policy IDs to apply to every run. Requires access policies enabled for
-              your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply to every run. Access policies must be enabled
+              for your organization.
 
-          schedule: Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-              interval must be between 10 minutes and 1 year.
+          schedule: Run at a fixed interval, anywhere from every 10 minutes to once a year.
 
           tags: Labels for grouping monitors. Filter monitors, changes, and credit usage by tag.
 
@@ -156,7 +159,8 @@ class MonitorsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorRetrieveResponse:
         """
-        Retrieve a monitor's configuration, status, and current baseline.
+        See what a monitor is watching, whether it's healthy, and the baseline it
+        compares against.
 
         Args:
           monitor_id: ID of the monitor.
@@ -198,29 +202,30 @@ class MonitorsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorUpdateResponse:
-        """Change a monitor's settings, or pause and resume it.
+        """Change what you watch, how often, or who gets alerted.
 
-        Changing the target or
-        change detection replaces the baseline and queues a new baseline run.
+        Pause and resume any
+        time.
+
+        Changing the target or change detection replaces the baseline and queues a new
+        baseline run.
 
         Args:
           monitor_id: ID of the monitor.
 
-          change_detection: How changes are judged. Defaults to `semantic` for extract and search targets
-              and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-              support only `exact`, and extract targets only `semantic`.
+          change_detection: How changes are judged. Defaults to `semantic` for extract targets, search
+              targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+              `exact`, and extract targets only `semantic`.
 
           name: Display name for the monitor.
 
-          policies: Access policy IDs to apply to every run, or an empty list to remove them.
-              Requires access policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply to every run. Send an empty list to remove them.
+              Access policies must be enabled for your organization.
 
-          schedule: Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-              interval must be between 10 minutes and 1 year.
+          schedule: Run at a fixed interval, anywhere from every 10 minutes to once a year.
 
-          status: Set `paused` to stop scheduled runs or `active` to resume them. A resumed
-              monitor runs promptly instead of waiting a full interval.
+          status: `paused` stops scheduled runs. `active` resumes them and runs the monitor
+              promptly.
 
           tags: Labels for grouping monitors. Filter monitors, changes, and credit usage by tag.
 
@@ -279,10 +284,10 @@ class MonitorsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorListResponse:
-        """List your monitors, newest first.
+        """See everything you're watching, newest first.
 
-        Search by name, URL, or instructions, and
-        filter by status, target type, detection type, or tags.
+        Search by name, URL, or
+        instructions, and filter by status, type, or tag.
 
         Args:
           change_detection_type: Filter by change detection type.
@@ -293,11 +298,11 @@ class MonitorsResource(SyncAPIResource):
 
           q: Text to search for in the fields listed in `search_by`.
 
-          search_by: Comma-separated fields to search with `q`. Defaults to all fields. For search
-              targets, `url` matches the target's `query`.
+          search_by: Comma-separated fields to search with `q`. Defaults to all. For search monitors,
+              `url` matches the query.
 
-          search_type: How `q` matches. `prefix` matches the start of words and tolerates one typo, for
-              search as you type; `exact` matches whole words only. Defaults to `prefix`.
+          search_type: How `q` matches. `prefix` (default) matches the start of words and allows one
+              typo. `exact` matches whole words.
 
           status: Filter by monitor status.
 
@@ -388,16 +393,18 @@ class MonitorsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorGetCreditUsageResponse:
-        """
-        List credits charged per monitor, highest first, from up to the 10,000 most
-        recent runs in the time window. Pass `tag` to report on one group of monitors,
-        such as a single customer's.
+        """See which monitors use the most credits.
+
+        Filter by tag to split costs by
+        customer, team, or project.
+
+        Covers up to the 10,000 most recent runs in the time window.
 
         Args:
           since: Count only runs created at or after this time.
 
-          tag: Return usage only for monitors that currently have this tag. Deleted monitors
-              are excluded.
+          tag: Only include monitors that currently have this tag. Deleted monitors are left
+              out.
 
           until: Count only runs created at or before this time.
 
@@ -438,7 +445,7 @@ class MonitorsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorGetLimitsResponse:
-        """Retrieve how many monitors your organization has and how many your plan allows."""
+        """See how many monitors you have and how many your plan allows."""
         return self._get(
             "/monitors/limits",
             options=make_request_options(
@@ -465,10 +472,10 @@ class MonitorsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorListAccountChangesResponse:
-        """List detected changes across all your monitors, newest first.
+        """See every change across all your monitors in one feed, newest first.
 
-        Filter by monitor,
-        target type, detection type, tag, or time range.
+        Filter by
+        monitor, type, tag, or time.
 
         Args:
           change_detection_type: Filter by change detection type.
@@ -533,7 +540,7 @@ class MonitorsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorListAccountRunsResponse:
         """
-        List runs across all your monitors, newest first.
+        See every run across all your monitors in one feed, newest first.
 
         Args:
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
@@ -585,10 +592,9 @@ class MonitorsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorListChangesResponse:
-        """List a monitor's detected changes, newest first.
-
-        Each change includes its full
-        diff and evidence.
+        """
+        See every change a monitor has caught, newest first, with the full diff and
+        evidence.
 
         Args:
           monitor_id: ID of the monitor.
@@ -649,7 +655,8 @@ class MonitorsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorListRunsResponse:
         """
-        List a monitor's runs, newest first.
+        See every check a monitor has run, newest first, with its status, timing, and
+        credits.
 
         Args:
           monitor_id: ID of the monitor.
@@ -701,7 +708,8 @@ class MonitorsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorRetrieveChangeResponse:
         """
-        Retrieve a detected change with its summary, diff, URLs, and evidence.
+        See exactly what changed: a plain-language summary, the diff, the URLs, and the
+        evidence behind it.
 
         Args:
           change_id: ID of the change.
@@ -736,10 +744,9 @@ class MonitorsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorRetrieveRunResponse:
-        """Retrieve a run's status, timing, credit charge, and webhook deliveries.
-
-        If the
-        run found a change, `change_id` points to it.
+        """
+        See how a run went: status, timing, credits, webhook deliveries, and the change
+        it found, if any.
 
         Args:
           monitor_id: ID of the monitor.
@@ -777,10 +784,10 @@ class MonitorsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorRotateWebhookSecretResponse:
-        """Replace the monitor's webhook signing secret.
+        """Replace a monitor's webhook signing secret.
 
-        The new secret signs every
-        delivery attempt from now on, including retries.
+        The new one signs every delivery
+        from now on, including retries.
 
         Args:
           monitor_id: ID of the monitor.
@@ -814,10 +821,12 @@ class MonitorsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorRunResponse:
-        """Queue a run now without changing the monitor's schedule.
+        """Check for changes right now, without touching the schedule.
 
-        Returns the run ID to
-        poll. Paused monitors return `409`.
+        Returns a run ID to
+        poll.
+
+        Paused monitors return `409`.
 
         Args:
           monitor_id: ID of the monitor.
@@ -842,7 +851,9 @@ class MonitorsResource(SyncAPIResource):
 
 
 class AsyncMonitorsResource(AsyncAPIResource):
-    """Watch websites on a schedule for exact or meaningful changes."""
+    """
+    Watch pages, sitemaps, searches, and site data, and get alerted when something changes.
+    """
 
     @cached_property
     def with_raw_response(self) -> AsyncMonitorsResourceWithRawResponse:
@@ -882,9 +893,11 @@ class AsyncMonitorsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorCreateResponse:
         """
-        Watch a web page, a sitemap, data extracted from a site, or web search results
-        on a schedule, and get a webhook when something changes. Creating a monitor
-        queues its baseline run right away.
+        Get alerted when a page, a sitemap, search results, or data on a site changes.
+        Check as often as every 10 minutes and get a webhook for every change.
+
+        Pass `webhook` to get notified. The first run starts right away and records a
+        baseline.
 
         Args:
           name: Display name for the monitor.
@@ -892,17 +905,16 @@ class AsyncMonitorsResource(AsyncAPIResource):
           target: What to watch: a page, a sitemap, data extracted from a site, or web search
               results.
 
-          change_detection: How changes are judged. Defaults to `semantic` for extract and search targets
-              and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-              support only `exact`, and extract targets only `semantic`.
+          change_detection: How changes are judged. Defaults to `semantic` for extract targets, search
+              targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+              `exact`, and extract targets only `semantic`.
 
           mode: Monitor category. Always `web`.
 
-          policies: Access policy IDs to apply to every run. Requires access policies enabled for
-              your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply to every run. Access policies must be enabled
+              for your organization.
 
-          schedule: Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-              interval must be between 10 minutes and 1 year.
+          schedule: Run at a fixed interval, anywhere from every 10 minutes to once a year.
 
           tags: Labels for grouping monitors. Filter monitors, changes, and credit usage by tag.
 
@@ -949,7 +961,8 @@ class AsyncMonitorsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorRetrieveResponse:
         """
-        Retrieve a monitor's configuration, status, and current baseline.
+        See what a monitor is watching, whether it's healthy, and the baseline it
+        compares against.
 
         Args:
           monitor_id: ID of the monitor.
@@ -991,29 +1004,30 @@ class AsyncMonitorsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorUpdateResponse:
-        """Change a monitor's settings, or pause and resume it.
+        """Change what you watch, how often, or who gets alerted.
 
-        Changing the target or
-        change detection replaces the baseline and queues a new baseline run.
+        Pause and resume any
+        time.
+
+        Changing the target or change detection replaces the baseline and queues a new
+        baseline run.
 
         Args:
           monitor_id: ID of the monitor.
 
-          change_detection: How changes are judged. Defaults to `semantic` for extract and search targets
-              and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-              support only `exact`, and extract targets only `semantic`.
+          change_detection: How changes are judged. Defaults to `semantic` for extract targets, search
+              targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+              `exact`, and extract targets only `semantic`.
 
           name: Display name for the monitor.
 
-          policies: Access policy IDs to apply to every run, or an empty list to remove them.
-              Requires access policies enabled for your organization; otherwise returns
-              `ACCESS_POLICIES_NOT_ENABLED`.
+          policies: IDs of access policies to apply to every run. Send an empty list to remove them.
+              Access policies must be enabled for your organization.
 
-          schedule: Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-              interval must be between 10 minutes and 1 year.
+          schedule: Run at a fixed interval, anywhere from every 10 minutes to once a year.
 
-          status: Set `paused` to stop scheduled runs or `active` to resume them. A resumed
-              monitor runs promptly instead of waiting a full interval.
+          status: `paused` stops scheduled runs. `active` resumes them and runs the monitor
+              promptly.
 
           tags: Labels for grouping monitors. Filter monitors, changes, and credit usage by tag.
 
@@ -1072,10 +1086,10 @@ class AsyncMonitorsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorListResponse:
-        """List your monitors, newest first.
+        """See everything you're watching, newest first.
 
-        Search by name, URL, or instructions, and
-        filter by status, target type, detection type, or tags.
+        Search by name, URL, or
+        instructions, and filter by status, type, or tag.
 
         Args:
           change_detection_type: Filter by change detection type.
@@ -1086,11 +1100,11 @@ class AsyncMonitorsResource(AsyncAPIResource):
 
           q: Text to search for in the fields listed in `search_by`.
 
-          search_by: Comma-separated fields to search with `q`. Defaults to all fields. For search
-              targets, `url` matches the target's `query`.
+          search_by: Comma-separated fields to search with `q`. Defaults to all. For search monitors,
+              `url` matches the query.
 
-          search_type: How `q` matches. `prefix` matches the start of words and tolerates one typo, for
-              search as you type; `exact` matches whole words only. Defaults to `prefix`.
+          search_type: How `q` matches. `prefix` (default) matches the start of words and allows one
+              typo. `exact` matches whole words.
 
           status: Filter by monitor status.
 
@@ -1181,16 +1195,18 @@ class AsyncMonitorsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorGetCreditUsageResponse:
-        """
-        List credits charged per monitor, highest first, from up to the 10,000 most
-        recent runs in the time window. Pass `tag` to report on one group of monitors,
-        such as a single customer's.
+        """See which monitors use the most credits.
+
+        Filter by tag to split costs by
+        customer, team, or project.
+
+        Covers up to the 10,000 most recent runs in the time window.
 
         Args:
           since: Count only runs created at or after this time.
 
-          tag: Return usage only for monitors that currently have this tag. Deleted monitors
-              are excluded.
+          tag: Only include monitors that currently have this tag. Deleted monitors are left
+              out.
 
           until: Count only runs created at or before this time.
 
@@ -1231,7 +1247,7 @@ class AsyncMonitorsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorGetLimitsResponse:
-        """Retrieve how many monitors your organization has and how many your plan allows."""
+        """See how many monitors you have and how many your plan allows."""
         return await self._get(
             "/monitors/limits",
             options=make_request_options(
@@ -1258,10 +1274,10 @@ class AsyncMonitorsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorListAccountChangesResponse:
-        """List detected changes across all your monitors, newest first.
+        """See every change across all your monitors in one feed, newest first.
 
-        Filter by monitor,
-        target type, detection type, tag, or time range.
+        Filter by
+        monitor, type, tag, or time.
 
         Args:
           change_detection_type: Filter by change detection type.
@@ -1326,7 +1342,7 @@ class AsyncMonitorsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorListAccountRunsResponse:
         """
-        List runs across all your monitors, newest first.
+        See every run across all your monitors in one feed, newest first.
 
         Args:
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
@@ -1378,10 +1394,9 @@ class AsyncMonitorsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorListChangesResponse:
-        """List a monitor's detected changes, newest first.
-
-        Each change includes its full
-        diff and evidence.
+        """
+        See every change a monitor has caught, newest first, with the full diff and
+        evidence.
 
         Args:
           monitor_id: ID of the monitor.
@@ -1442,7 +1457,8 @@ class AsyncMonitorsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorListRunsResponse:
         """
-        List a monitor's runs, newest first.
+        See every check a monitor has run, newest first, with its status, timing, and
+        credits.
 
         Args:
           monitor_id: ID of the monitor.
@@ -1494,7 +1510,8 @@ class AsyncMonitorsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorRetrieveChangeResponse:
         """
-        Retrieve a detected change with its summary, diff, URLs, and evidence.
+        See exactly what changed: a plain-language summary, the diff, the URLs, and the
+        evidence behind it.
 
         Args:
           change_id: ID of the change.
@@ -1529,10 +1546,9 @@ class AsyncMonitorsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorRetrieveRunResponse:
-        """Retrieve a run's status, timing, credit charge, and webhook deliveries.
-
-        If the
-        run found a change, `change_id` points to it.
+        """
+        See how a run went: status, timing, credits, webhook deliveries, and the change
+        it found, if any.
 
         Args:
           monitor_id: ID of the monitor.
@@ -1570,10 +1586,10 @@ class AsyncMonitorsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorRotateWebhookSecretResponse:
-        """Replace the monitor's webhook signing secret.
+        """Replace a monitor's webhook signing secret.
 
-        The new secret signs every
-        delivery attempt from now on, including retries.
+        The new one signs every delivery
+        from now on, including retries.
 
         Args:
           monitor_id: ID of the monitor.
@@ -1607,10 +1623,12 @@ class AsyncMonitorsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MonitorRunResponse:
-        """Queue a run now without changing the monitor's schedule.
+        """Check for changes right now, without touching the schedule.
 
-        Returns the run ID to
-        poll. Paused monitors return `409`.
+        Returns a run ID to
+        poll.
+
+        Paused monitors return `409`.
 
         Args:
           monitor_id: ID of the monitor.

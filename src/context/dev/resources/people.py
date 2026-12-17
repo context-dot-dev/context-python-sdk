@@ -27,7 +27,7 @@ __all__ = ["PeopleResource", "AsyncPeopleResource"]
 
 class PeopleResource(SyncAPIResource):
     """
-    Enrich a person from identity clues, or find people with a natural-language query.
+    Search 1 billion people, or turn a work email or profile URL into a full professional profile.
     """
 
     @cached_property
@@ -69,10 +69,11 @@ class PeopleResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PersonEnrichResponse:
         """
-        Match a person from a work email, a profile URL, or a name with company,
-        education, or location context, and get their profile with an identity-match
-        score from 0 to 100. The best candidate is returned even when the match is weak,
-        so set a score threshold for your workflow. `not_found` results are free.
+        Turn a work email, profile URL, or name into a full professional profile, with
+        work history, education, and a match score from 0 to 100.
+
+        You always get the best candidate, even a weak one, so set a score threshold.
+        `not_found` results are free.
 
         Args:
           company: Company associated with the person. Send a `name`, a `domain`, or both.
@@ -85,16 +86,15 @@ class PeopleResource(SyncAPIResource):
           location: Location associated with the person. Send at least one of `city`, `region`, or
               `country`.
 
-          name: Name of the person. Without an email or profile URL, send both `first` and
-              `last` plus `company`, `education`, or `location`.
+          name: Name of the person. Without an email or profile URL, send `first`, `last`, and
+              `company`, `education`, or `location`.
 
-          social_urls: Public profile URLs for the person. A person-profile URL is enough to identify
-              them without a name.
+          social_urls: Public profile URLs for the person. One is enough to identify them.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -148,29 +148,27 @@ class PeopleResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PersonSearchResponse:
         """
-        Find people from a plain-language description, such as
-        `VPs of sales at solar companies in California` (`semantic`, the default), or
-        from exact filters such as titles, location and years of experience
-        (`explicit`). Each result includes the current role and employer, location,
-        years of experience, skills, schools, and public profile URLs. Pages with no
-        matches are free.
+        Search 1 billion people in plain language, such as
+        `VPs of sales at solar companies in California`, or with exact filters. Get
+        their role, employer, skills, and profiles.
+
+        Pages with no matches are free.
 
         Args:
-          query: Plain-language description of the people to find. Up to 500 characters in `fast`
+          query: Describe the people you want, in plain language. Up to 500 characters in `fast`
               mode and 5000 in `ultra` mode.
 
-          cursor: Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-              same `query`, `mode`, and `filters` with it.
+          cursor: `next_cursor` from the previous page. Keep the same `query`, `mode`, and
+              `filters`.
 
-          filters: Constraints every result must match, in addition to `query`.
+          filters: Filters every result must match.
 
-          mode: `fast` matches people on basic criteria such as role, location, or background;
-              `ultra` runs a deeper search, checks every candidate against each criterion in
-              your query, and adds a `match` score. Complex `ultra` searches can take up to 30
-              seconds, so set your client timeout to match.
+          mode: `fast` (10 credits) matches role, location, and background. `ultra` (50 credits)
+              checks every person against each part of your query and adds a `match` score. It
+              can take up to 30 seconds, so set your client timeout to match.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           type: Search from a plain-language description.
 
@@ -256,12 +254,11 @@ class PeopleResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PersonSearchResponse:
         """
-        Find people from a plain-language description, such as
-        `VPs of sales at solar companies in California` (`semantic`, the default), or
-        from exact filters such as titles, location and years of experience
-        (`explicit`). Each result includes the current role and employer, location,
-        years of experience, skills, schools, and public profile URLs. Pages with no
-        matches are free.
+        Search 1 billion people in plain language, such as
+        `VPs of sales at solar companies in California`, or with exact filters. Get
+        their role, employer, skills, and profiles.
+
+        Pages with no matches are free.
 
         Args:
           type: Search with exact filters. Every result matches all of them.
@@ -272,8 +269,7 @@ class PeopleResource(SyncAPIResource):
 
           countries: Countries people live in, as ISO 3166-1 alpha-2 codes such as `US`.
 
-          cursor: Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-              same filters with it.
+          cursor: `next_cursor` from the previous page. Keep the same filters.
 
           excluded_company_domains: Website domains of current employers to exclude.
 
@@ -285,11 +281,11 @@ class PeopleResource(SyncAPIResource):
 
           skills: Skills listed on the profile; any one matches.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          titles: Current job titles; a title matches when it contains every word of any one entry
-              (`vp sales` matches `VP of Sales, EMEA`).
+          titles: Current job titles. A title matches when it contains every word of an entry, so
+              `vp sales` matches `VP of Sales, EMEA`.
 
           years_of_experience_max: Maximum years of professional experience.
 
@@ -413,7 +409,7 @@ class PeopleResource(SyncAPIResource):
 
 class AsyncPeopleResource(AsyncAPIResource):
     """
-    Enrich a person from identity clues, or find people with a natural-language query.
+    Search 1 billion people, or turn a work email or profile URL into a full professional profile.
     """
 
     @cached_property
@@ -455,10 +451,11 @@ class AsyncPeopleResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PersonEnrichResponse:
         """
-        Match a person from a work email, a profile URL, or a name with company,
-        education, or location context, and get their profile with an identity-match
-        score from 0 to 100. The best candidate is returned even when the match is weak,
-        so set a score threshold for your workflow. `not_found` results are free.
+        Turn a work email, profile URL, or name into a full professional profile, with
+        work history, education, and a match score from 0 to 100.
+
+        You always get the best candidate, even a weak one, so set a score threshold.
+        `not_found` results are free.
 
         Args:
           company: Company associated with the person. Send a `name`, a `domain`, or both.
@@ -471,16 +468,15 @@ class AsyncPeopleResource(AsyncAPIResource):
           location: Location associated with the person. Send at least one of `city`, `region`, or
               `country`.
 
-          name: Name of the person. Without an email or profile URL, send both `first` and
-              `last` plus `company`, `education`, or `location`.
+          name: Name of the person. Without an email or profile URL, send `first`, `last`, and
+              `company`, `education`, or `location`.
 
-          social_urls: Public profile URLs for the person. A person-profile URL is enough to identify
-              them without a name.
+          social_urls: Public profile URLs for the person. One is enough to identify them.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          timeout_opts: Request deadline and what to return when it passes.
+          timeout_opts: How long to wait, and what to return when time runs out.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -534,29 +530,27 @@ class AsyncPeopleResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PersonSearchResponse:
         """
-        Find people from a plain-language description, such as
-        `VPs of sales at solar companies in California` (`semantic`, the default), or
-        from exact filters such as titles, location and years of experience
-        (`explicit`). Each result includes the current role and employer, location,
-        years of experience, skills, schools, and public profile URLs. Pages with no
-        matches are free.
+        Search 1 billion people in plain language, such as
+        `VPs of sales at solar companies in California`, or with exact filters. Get
+        their role, employer, skills, and profiles.
+
+        Pages with no matches are free.
 
         Args:
-          query: Plain-language description of the people to find. Up to 500 characters in `fast`
+          query: Describe the people you want, in plain language. Up to 500 characters in `fast`
               mode and 5000 in `ultra` mode.
 
-          cursor: Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-              same `query`, `mode`, and `filters` with it.
+          cursor: `next_cursor` from the previous page. Keep the same `query`, `mode`, and
+              `filters`.
 
-          filters: Constraints every result must match, in addition to `query`.
+          filters: Filters every result must match.
 
-          mode: `fast` matches people on basic criteria such as role, location, or background;
-              `ultra` runs a deeper search, checks every candidate against each criterion in
-              your query, and adds a `match` score. Complex `ultra` searches can take up to 30
-              seconds, so set your client timeout to match.
+          mode: `fast` (10 credits) matches role, location, and background. `ultra` (50 credits)
+              checks every person against each part of your query and adds a `match` score. It
+              can take up to 30 seconds, so set your client timeout to match.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
           type: Search from a plain-language description.
 
@@ -642,12 +636,11 @@ class AsyncPeopleResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PersonSearchResponse:
         """
-        Find people from a plain-language description, such as
-        `VPs of sales at solar companies in California` (`semantic`, the default), or
-        from exact filters such as titles, location and years of experience
-        (`explicit`). Each result includes the current role and employer, location,
-        years of experience, skills, schools, and public profile URLs. Pages with no
-        matches are free.
+        Search 1 billion people in plain language, such as
+        `VPs of sales at solar companies in California`, or with exact filters. Get
+        their role, employer, skills, and profiles.
+
+        Pages with no matches are free.
 
         Args:
           type: Search with exact filters. Every result matches all of them.
@@ -658,8 +651,7 @@ class AsyncPeopleResource(AsyncAPIResource):
 
           countries: Countries people live in, as ISO 3166-1 alpha-2 codes such as `US`.
 
-          cursor: Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-              same filters with it.
+          cursor: `next_cursor` from the previous page. Keep the same filters.
 
           excluded_company_domains: Website domains of current employers to exclude.
 
@@ -671,11 +663,11 @@ class AsyncPeopleResource(AsyncAPIResource):
 
           skills: Skills listed on the profile; any one matches.
 
-          tags: Labels for this request. Filter usage and request logs by them in the dashboard
-              or with `GET /org/logs`.
+          tags: Labels for this request. Filter usage and logs by them in the dashboard or with
+              `GET /org/logs`.
 
-          titles: Current job titles; a title matches when it contains every word of any one entry
-              (`vp sales` matches `VP of Sales, EMEA`).
+          titles: Current job titles. A title matches when it contains every word of an entry, so
+              `vp sales` matches `VP of Sales, EMEA`.
 
           years_of_experience_max: Maximum years of professional experience.
 

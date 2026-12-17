@@ -38,7 +38,9 @@ __all__ = ["ParseResource", "AsyncParseResource"]
 
 
 class ParseResource(SyncAPIResource):
-    """Convert uploaded files, such as PDFs and Office documents, into Markdown."""
+    """
+    Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
+    """
 
     @cached_property
     def with_raw_response(self) -> ParseResourceWithRawResponse:
@@ -157,47 +159,43 @@ class ParseResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ParseHandleResponse:
-        """Convert a file to Markdown.
+        """
+        Turn PDFs, Word, Excel, PowerPoint, images, and 40+ other file types into clean
+        Markdown. Set `ocr=true` to read scanned pages and images.
 
-        Handles PDF, Word, Excel, PowerPoint, HTML, XML,
-        CSV, JSON, YAML, source code, subtitles, images, and WARC archives. Send the raw
-        bytes as the request body; set `ocr=true` to read scanned pages and images.
+        Send the raw file bytes as the request body.
 
         Args:
           client: Client identifier for usage attribution.
 
-          describe_figures: Describe each chart, diagram, map or picture in a PDF in words, so figures are
-              searchable. Each description follows the figure's caption as a
-              `> **[Figure description]**` quote, and states only what the figure shows, never
-              values read off it. Adds 1 credit per page with a described figure.
+          describe_figures: Describe charts, diagrams, maps, and pictures in a PDF in words, so figures are
+              searchable. Added after each caption as a `> **[Figure description]**` quote,
+              without exact values. Adds 1 credit per page with a described figure.
 
-          extension: File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
-              `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
-              `Content-Type` header is missing or generic.
+          extension: File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or
+              `warc.gz`. Send it when `Content-Type` is missing or generic.
 
-          force_ocr: OCR every PDF page in the `pdf` page range, even pages with a readable text
-              layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
-              per page read.
+          force_ocr: Read every PDF page with OCR, even pages that already have text. Turns on `ocr`.
+              Adds 1 credit per page read.
 
           include_images: Include image references in the Markdown.
 
           include_links: Keep link URLs in the Markdown.
 
-          include_numbered_pages: Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-              the original 1-based page number.
+          include_numbered_pages: Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+              page number.
 
-          ocr: Read text from images and scanned PDF pages with OCR, within the `pdf` page
-              range. Adds 1 credit per page read.
+          ocr: Read text in images and scanned PDF pages. Adds 1 credit per page read.
 
           pdf: PDF page range as a JSON object, such as `{"start": 2, "end": 5}`.
 
           shorten_base64_images: Shorten inline base64 image data.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
           use_main_content_only: Keep only the main content, without navigation, headers, footers, or sidebars.
-              Applies to HTML-like inputs.
+              Works on HTML-like files.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
@@ -243,7 +241,9 @@ class ParseResource(SyncAPIResource):
 
 
 class AsyncParseResource(AsyncAPIResource):
-    """Convert uploaded files, such as PDFs and Office documents, into Markdown."""
+    """
+    Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
+    """
 
     @cached_property
     def with_raw_response(self) -> AsyncParseResourceWithRawResponse:
@@ -362,47 +362,43 @@ class AsyncParseResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ParseHandleResponse:
-        """Convert a file to Markdown.
+        """
+        Turn PDFs, Word, Excel, PowerPoint, images, and 40+ other file types into clean
+        Markdown. Set `ocr=true` to read scanned pages and images.
 
-        Handles PDF, Word, Excel, PowerPoint, HTML, XML,
-        CSV, JSON, YAML, source code, subtitles, images, and WARC archives. Send the raw
-        bytes as the request body; set `ocr=true` to read scanned pages and images.
+        Send the raw file bytes as the request body.
 
         Args:
           client: Client identifier for usage attribution.
 
-          describe_figures: Describe each chart, diagram, map or picture in a PDF in words, so figures are
-              searchable. Each description follows the figure's caption as a
-              `> **[Figure description]**` quote, and states only what the figure shows, never
-              values read off it. Adds 1 credit per page with a described figure.
+          describe_figures: Describe charts, diagrams, maps, and pictures in a PDF in words, so figures are
+              searchable. Added after each caption as a `> **[Figure description]**` quote,
+              without exact values. Adds 1 credit per page with a described figure.
 
-          extension: File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
-              `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
-              `Content-Type` header is missing or generic.
+          extension: File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or
+              `warc.gz`. Send it when `Content-Type` is missing or generic.
 
-          force_ocr: OCR every PDF page in the `pdf` page range, even pages with a readable text
-              layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
-              per page read.
+          force_ocr: Read every PDF page with OCR, even pages that already have text. Turns on `ocr`.
+              Adds 1 credit per page read.
 
           include_images: Include image references in the Markdown.
 
           include_links: Keep link URLs in the Markdown.
 
-          include_numbered_pages: Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-              the original 1-based page number.
+          include_numbered_pages: Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+              page number.
 
-          ocr: Read text from images and scanned PDF pages with OCR, within the `pdf` page
-              range. Adds 1 credit per page read.
+          ocr: Read text in images and scanned PDF pages. Adds 1 credit per page read.
 
           pdf: PDF page range as a JSON object, such as `{"start": 2, "end": 5}`.
 
           shorten_base64_images: Shorten inline base64 image data.
 
-          tags: Comma-separated labels for this request, such as `production,team-alpha`. Filter
-              usage and request logs by them.
+          tags: Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+              by them.
 
           use_main_content_only: Keep only the main content, without navigation, headers, footers, or sidebars.
-              Applies to HTML-like inputs.
+              Works on HTML-like files.
 
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.

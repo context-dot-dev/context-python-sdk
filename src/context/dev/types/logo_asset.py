@@ -24,10 +24,7 @@ class LogoAsset(BaseModel):
     """Height, in pixels."""
 
     mode: Literal["light", "dark", "has_opaque_background"]
-    """Background the image suits.
-
-    `has_opaque_background` suits both, because the image has its own.
-    """
+    """Background the image suits. `has_opaque_background` works on both."""
 
     type: Literal["logo", "icon"]
     """`logo` is the wide version, `icon` the square one."""

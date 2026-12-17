@@ -16,7 +16,7 @@ class WebScreenshotParams(TypedDict, total=False):
     """Dismiss cookie banners and close other popups and overlays before capture."""
 
     color_scheme: Annotated[Literal["light", "dark"], PropertyInfo(alias="colorScheme")]
-    """Emulate a light or dark color scheme."""
+    """View the page in light or dark mode."""
 
     country: Literal[
         "ad",
@@ -254,8 +254,7 @@ class WebScreenshotParams(TypedDict, total=False):
     max_age_ms: Annotated[Optional[int], PropertyInfo(alias="maxAgeMs")]
     """Maximum age of a cached result, in milliseconds.
 
-    `0` always fetches fresh. Defaults to 1 day (86400000 ms). Maximum: 30 days
-    (2592000000 ms).
+    `0` always fetches fresh. Defaults to 1 day.
     """
 
     page: Literal["login", "signup", "blog", "careers", "pricing", "terms", "privacy", "contact"]
@@ -273,13 +272,13 @@ class WebScreenshotParams(TypedDict, total=False):
     """
 
     tags: SequenceNotStr[str]
-    """Comma-separated labels for this request, such as `production,team-alpha`.
+    """Comma-separated labels, such as `production,team-alpha`.
 
-    Filter usage and request logs by them.
+    Filter usage and logs by them.
     """
 
     timeout_opts: Annotated[TimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     viewport: Viewport
     """Browser viewport size in pixels."""
@@ -287,8 +286,8 @@ class WebScreenshotParams(TypedDict, total=False):
     wait_for_ms: Annotated[Optional[int], PropertyInfo(alias="waitForMs")]
     """Time to wait after the page loads before capturing, in milliseconds.
 
-    `0` waits 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus
-    10000 ms, or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+    `0` waits 500 ms. `timeoutOpts.milliseconds` must be at least 10000 ms longer,
+    or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
     """
 
     zdr: Literal["enabled", "disabled"]
@@ -299,19 +298,17 @@ class WebScreenshotParams(TypedDict, total=False):
 
 
 class TimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, an
-    output that is not ready in time fails with `REQUEST_TIMEOUT` inside a 200
-    response under either behavior; 408 means the whole request could not respond by
-    the deadline.
+    `return-partial` returns whatever finished in time. `return-partial` requires at
+    least 5000 ms. On `POST /web/scrape`, a single late output fails with
+    `REQUEST_TIMEOUT` inside a 200 response either way.
     """
 
 

@@ -26,14 +26,14 @@ class MonitorListParams(TypedDict, total=False):
     search_by: Optional[List[Literal["name", "url", "instructions", "tags"]]]
     """Comma-separated fields to search with `q`.
 
-    Defaults to all fields. For search targets, `url` matches the target's `query`.
+    Defaults to all. For search monitors, `url` matches the query.
     """
 
     search_type: Literal["exact", "prefix"]
     """How `q` matches.
 
-    `prefix` matches the start of words and tolerates one typo, for search as you
-    type; `exact` matches whole words only. Defaults to `prefix`.
+    `prefix` (default) matches the start of words and allows one typo. `exact`
+    matches whole words.
     """
 
     status: Literal["active", "paused", "failed"]

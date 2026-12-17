@@ -167,10 +167,10 @@ class BatchSubmitParams(TypedDict, total=False):
     """What to scrape: a list of URLs (`scrape`) or a site crawl (`crawl`)."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply to every page; each URL must pass all of them.
+    """IDs of access policies to apply to every page.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
@@ -179,29 +179,27 @@ class BatchSubmitParams(TypedDict, total=False):
     webhook: Webhook
     """Webhook to notify when the batch finishes.
 
-    Omit `retry` for a single attempt, or pass `retry: {}` for the default retry
-    schedule.
+    Pass `retry: {}` for automatic retries, or omit `retry` for a single attempt.
     """
 
     idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
     """Unique key for this submission.
 
-    Retrying with the same key and body returns the original batch instead of
-    creating another; a different body returns `409`.
+    Retrying with the same key and body returns the original batch instead of a new
+    one.
     """
 
 
 class InputScrapeDataBatchUnifiedScrapeDataFormats(TypedDict, total=False):
-    """Outputs to return. Set at least one to `true`."""
+    """Outputs to return. Turn on as many as you need in one request."""
 
     bytes: bool
-    """Return the original HTTP response body."""
+    """Return the original file or response body, untouched."""
 
     changes: bool
-    """
-    Report whether the page changed since your last scrape of this URL with the same
-    content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-    available with ZDR.
+    """Report whether the page changed since your last scrape.
+
+    Always reads the live page, so `maxAgeMs` is ignored. Not available with ZDR.
     """
 
     highlights: bool
@@ -214,24 +212,20 @@ class InputScrapeDataBatchUnifiedScrapeDataFormats(TypedDict, total=False):
     """Return the images found on the page."""
 
     json: bool
-    """
-    Return an object matching `jsonParams.schema`, extracted from the page text and
-    embedded data such as JSON-LD, meta tags, and framework state.
-    """
+    """Return structured data that matches your own schema (`jsonParams.schema`)."""
 
     markdown: bool
-    """Return the page content, or a video transcript, as Markdown."""
+    """Return clean Markdown of the page, or a video's transcript."""
 
     network: bool
     """
-    Return the responses from URLs matching `networkParams.urls` that finished
-    loading before the page was captured, such as the JSON behind prices. Raise
-    `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-    the cache.
+    Return the API responses a page loads, such as the JSON behind prices, from URLs
+    matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+    1 credit and skips the cache.
     """
 
     parse: bool
-    """Return fields extracted with custom rules or a prebuilt parser, as `parsed`."""
+    """Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`."""
 
     product: bool
     """Return product details such as name, price, and availability."""
@@ -257,13 +251,13 @@ class InputScrapeDataBatchUnifiedScrapeDataURL(TypedDict, total=False):
 
 
 class InputScrapeDataBatchUnifiedScrapeDataChangesParams(TypedDict, total=False):
-    """Options for the `changes` output. Requires `formats.changes: true`."""
+    """Options for the `changes` output. Use with `formats.changes: true`."""
 
     compare_by: Annotated[List[Literal["content", "etag"]], PropertyInfo(alias="compareBy")]
     """
-    Checks that decide `changes.data.status`: `content` compares the page content,
-    `etag` compares its `ETag` header. The page is `changed` when any listed check
-    changed. An `etag` check falls back to `content` when the page has no `ETag`.
+    What counts as a change: `content` compares the page content, `etag` compares
+    its `ETag` header. Any one can trigger it. `etag` falls back to `content` when
+    the page has none.
     """
 
     diff: bool
@@ -273,17 +267,14 @@ class InputScrapeDataBatchUnifiedScrapeDataChangesParams(TypedDict, total=False)
     """
 
     stream_id: Annotated[str, PropertyInfo(alias="streamId")]
-    """Keeps a separate change history for this URL.
+    """Name for a separate change history.
 
-    A scrape is compared only with your last scrape that used the same `streamId`.
+    Scrapes are compared only with others that use the same `streamId`.
     """
 
 
 class InputScrapeDataBatchUnifiedScrapeDataHighlightsParams(TypedDict, total=False):
-    """Query for the `highlights` output.
-
-    Required when `formats.highlights` is `true`, and allowed only then.
-    """
+    """Query for the `highlights` output. Required with `formats.highlights: true`."""
 
     query: Required[str]
     """Question or topic to find relevant passages for."""
@@ -293,37 +284,37 @@ class InputScrapeDataBatchUnifiedScrapeDataHighlightsParams(TypedDict, total=Fal
 
 
 class InputScrapeDataBatchUnifiedScrapeDataImageParams(TypedDict, total=False):
-    """Options for the `images` output. Requires `formats.images: true`."""
+    """Options for the `images` output. Use with `formats.images: true`."""
 
     dedupe: Literal["none", "visual"]
-    """Set to `visual` to drop visually duplicate images, keeping the largest copy."""
+    """`visual` drops duplicate images and keeps the largest copy."""
 
     enrich: List[Literal["dimensions", "classification", "file"]]
     """
-    Extra data to add to each image: `dimensions` adds `width` and `height`,
-    `classification` adds `classification`, and `file` adds a hosted `fileUrl`.
+    Extra details for each image: `dimensions` adds `width` and `height`,
+    `classification` says what it shows, and `file` adds a hosted `fileUrl`.
     """
 
 
 class InputScrapeDataBatchUnifiedScrapeDataJsonParams(TypedDict, total=False):
     """Schema and instructions for the `json` output.
 
-    Required when `formats.json` is `true`, and allowed only then.
+    Required with `formats.json: true`.
     """
 
     schema: Required[Dict[str, object]]
-    """JSON Schema for the object to extract, not an example object.
+    """JSON Schema for the object you want back, not an example.
 
-    Must describe a top-level object, up to 50 KB. Make fields optional or nullable
-    when the page may not state them.
+    Must describe a top-level object, up to 50 KB. Make fields nullable when a page
+    may not state them.
     """
 
     instructions: str
-    """Extra guidance, such as which facts to prefer or how to read a field."""
+    """Extra guidance, such as which facts to prefer."""
 
 
 class InputScrapeDataBatchUnifiedScrapeDataMarkdownParams(TypedDict, total=False):
-    """Options for the `markdown` output. Requires `formats.markdown: true`."""
+    """Options for the `markdown` output. Use with `formats.markdown: true`."""
 
     include_images: Annotated[bool, PropertyInfo(alias="includeImages")]
     """Include image references in the Markdown (`html-conversion` only)."""
@@ -333,24 +324,22 @@ class InputScrapeDataBatchUnifiedScrapeDataMarkdownParams(TypedDict, total=False
 
     inline_images: Annotated[Literal["placeholder", "preserve"], PropertyInfo(alias="inlineImages")]
     """
-    How to write base64 images when `includeImages` is `true`: `placeholder`
-    shortens the data, `preserve` keeps it in full (`html-conversion` only).
+    How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+    in full. Needs `includeImages` (`html-conversion` only).
     """
 
     source_preference: Annotated[
         List[Literal["html-conversion", "markdown-direct"]], PropertyInfo(alias="sourcePreference")
     ]
-    """
-    Markdown sources in order of preference: `html-conversion` converts the page
-    HTML, `markdown-direct` uses Markdown the site publishes.
+    """Where to get the Markdown, in order of preference.
+
+    `html-conversion` converts the page; `markdown-direct` uses Markdown the site
+    publishes.
     """
 
 
 class InputScrapeDataBatchUnifiedScrapeDataNetworkParams(TypedDict, total=False):
-    """URL patterns for the `network` output.
-
-    Required when `formats.network` is `true`, and allowed only then.
-    """
+    """URL patterns for the `network` output. Required with `formats.network: true`."""
 
     urls: Required[SequenceNotStr[str]]
     """Full-URL patterns where `*` matches any characters."""
@@ -378,7 +367,7 @@ InputScrapeDataBatchUnifiedScrapeDataParseParamsCustomParserRules: TypeAlias = U
 class InputScrapeDataBatchUnifiedScrapeDataParseParamsCustomParser(TypedDict, total=False):
     rules: Required[Dict[str, InputScrapeDataBatchUnifiedScrapeDataParseParamsCustomParserRules]]
     """
-    Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule
+    Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule
     object. Up to 100 fields, nested up to 5 levels.
     """
 
@@ -600,17 +589,15 @@ class InputScrapeDataBatchUnifiedScrapeDataParseParamsPrebuiltParser(TypedDict, 
     """Use a prebuilt parser instead of custom rules."""
 
     limit: int
-    """
-    Maximum number of reviews (`google-maps-reviews`, default 100), comments
-    (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`,
-    and `reddit-user`, default 100) to return. Only these parsers accept it.
+    """Maximum number of reviews, comments, or posts to return.
+
+    Defaults to 100. Works with `google-maps-reviews` and the Reddit parsers.
     """
 
     sort: Literal["newest", "oldest", "relevant", "highest", "lowest"]
-    """Order of `data.reviews` for `google-maps-reviews`, default `newest`.
-
-    `newest`, `relevant`, `highest`, and `lowest` use the same orders as Google
-    Maps; `oldest` returns the earliest reviews first. Only this parser accepts it.
+    """
+    Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+    `relevant`, `highest`, or `lowest`. Only this parser accepts it.
     """
 
 
@@ -621,10 +608,10 @@ InputScrapeDataBatchUnifiedScrapeDataParseParams: TypeAlias = Union[
 
 
 class InputScrapeDataBatchUnifiedScrapeDataProductParams(TypedDict, total=False):
-    """Options for the `product` output. Requires `formats.product: true`."""
+    """Options for the `product` output. Use with `formats.product: true`."""
 
     dedupe_images: Annotated[bool, PropertyInfo(alias="dedupeImages")]
-    """Drop visually duplicate product images, keeping the largest copy."""
+    """Drop duplicate product images and keep the largest copy."""
 
     use_ai_fallback: Annotated[bool, PropertyInfo(alias="useAIFallback")]
     """Ignored. The AI fallback runs automatically."""
@@ -659,7 +646,7 @@ InputScrapeDataBatchUnifiedScrapeDataScreenshotParamsArea: TypeAlias = Union[
 
 
 class InputScrapeDataBatchUnifiedScrapeDataScreenshotParams(TypedDict, total=False):
-    """Options for the `screenshot` output. Requires `formats.screenshot: true`."""
+    """Options for the `screenshot` output. Use with `formats.screenshot: true`."""
 
     area: InputScrapeDataBatchUnifiedScrapeDataScreenshotParamsArea
     """What to capture: `viewport`, `fullPage`, one element, or a rectangle.
@@ -726,7 +713,7 @@ InputScrapeDataBatchUnifiedScrapeDataSharedParamsAction: TypeAlias = Union[
 class InputScrapeDataBatchUnifiedScrapeDataSharedParamsCustomProxy(TypedDict, total=False):
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+    The page is fetched only through it, uncached. Can't be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
     """
 
     host: Required[str]
@@ -746,16 +733,16 @@ class InputScrapeDataBatchUnifiedScrapeDataSharedParamsParsersPdf(TypedDict, tot
     """Page range, OCR, and page markers for PDFs."""
 
     end_page: Annotated[int, PropertyInfo(alias="endPage")]
-    """Last page to parse. Defaults to the last page. Must be at least `startPage`."""
+    """Last page to parse. Defaults to the end of the document."""
 
     include_numbered_pages: Annotated[bool, PropertyInfo(alias="includeNumberedPages")]
     """
-    Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-    the original 1-based page number. These responses are never served from cache.
+    Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+    page number. Skips the cache.
     """
 
     ocr: Literal["off", "auto"]
-    """Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read."""
+    """`auto` reads scanned pages with OCR. Adds 1 credit per page read."""
 
     start_page: Annotated[int, PropertyInfo(alias="startPage")]
     """First page to parse, starting at 1."""
@@ -797,9 +784,9 @@ InputScrapeDataBatchUnifiedScrapeDataSharedParamsProfile: TypeAlias = Union[
 
 
 class InputScrapeDataBatchUnifiedScrapeDataSharedParamsViewport(TypedDict, total=False):
-    """Browser viewport in pixels.
+    """Browser window size in pixels.
 
-    Defaults to 1920 × 1080. If you pass `viewport`, a missing `width` defaults to 1440 and a missing `height` to 900.
+    Defaults to 1920 × 1080. If you set only one side, `width` defaults to 1440 and `height` to 900.
     """
 
     height: int
@@ -810,28 +797,25 @@ class InputScrapeDataBatchUnifiedScrapeDataSharedParamsViewport(TypedDict, total
 
 
 class InputScrapeDataBatchUnifiedScrapeDataSharedParams(TypedDict, total=False):
-    """Browser and content settings shared by all outputs."""
+    """Browser and content settings for every output."""
 
     actions: Iterable[InputScrapeDataBatchUnifiedScrapeDataSharedParamsAction]
-    """Browser steps to run in order before capture.
+    """Browser steps to run, in order, before capture.
 
     Requires a paid plan. Skips the cache.
     """
 
     country: str
-    """Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`.
-
-    Case-insensitive.
-    """
+    """Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`."""
 
     custom_proxy: Annotated[
         InputScrapeDataBatchUnifiedScrapeDataSharedParamsCustomProxy, PropertyInfo(alias="customProxy")
     ]
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Cannot be combined with
-    `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other
-    than `emails`, `phone-numbers`, and `links`.
+    The page is fetched only through it, uncached. Can't be combined with `country`,
+    `profile`, `productParams.dedupeImages`, or prebuilt parsers other than
+    `emails`, `phone-numbers`, and `links`.
     """
 
     dismiss_cookies: Annotated[bool, PropertyInfo(alias="dismissCookies")]
@@ -844,15 +828,13 @@ class InputScrapeDataBatchUnifiedScrapeDataSharedParams(TypedDict, total=False):
     """Remove elements matching these CSS selectors. Overrides `includeSelectors`."""
 
     headers: Dict[str, str]
-    """HTTP headers to send to the target site. Requests with headers skip the cache."""
+    """HTTP headers to send to the site. Skips the cache."""
 
     include_frames: Annotated[Union[bool, Literal["auto"]], PropertyInfo(alias="includeFrames")]
-    """Which iframes to inline in HTML and text outputs.
+    """Which iframes to include in HTML and text outputs.
 
-    Screenshots always show visible frames. `auto` inlines only iframes that hold
-    page content, such as same-site documents, framesets, job boards, forms, and
-    embedded documents, and skips ads and widgets. `true` inlines every iframe;
-    `false` inlines none.
+    `auto` includes the ones that hold page content and skips ads and widgets.
+    `true` includes every iframe; `false` includes none.
     """
 
     include_selectors: Annotated[SequenceNotStr[str], PropertyInfo(alias="includeSelectors")]
@@ -871,30 +853,26 @@ class InputScrapeDataBatchUnifiedScrapeDataSharedParams(TypedDict, total=False):
     """Scrape as a signed-in user.
 
     Create a profile with `type: "new"` and your credentials, then reuse it with
-    `type: "existing"`. Requires a paid plan and an HTTPS URL. Profiles keep their
-    session between requests, skip the cache, and cannot be combined with ZDR,
-    custom headers, `formats.bytes`, or prebuilt parsers other than `emails`,
-    `phone-numbers`, and `links`.
+    `type: "existing"`. Requires a paid plan and an HTTPS URL. Can't be combined
+    with ZDR, custom headers, `formats.bytes`, or prebuilt parsers other than
+    `emails`, `phone-numbers`, and `links`.
     """
 
     settle_animations: Annotated[bool, PropertyInfo(alias="settleAnimations")]
-    """Wait for CSS animations to finish before capture.
-
-    Defaults to `true` when `formats.screenshot` is `true`.
-    """
+    """Let CSS animations finish before capture. Defaults to `true` for screenshots."""
 
     theme: Literal["light", "dark"]
-    """Emulate a light or dark color scheme."""
+    """View the page in light or dark mode."""
 
     viewport: InputScrapeDataBatchUnifiedScrapeDataSharedParamsViewport
-    """Browser viewport in pixels.
+    """Browser window size in pixels.
 
-    Defaults to 1920 × 1080. If you pass `viewport`, a missing `width` defaults to
-    1440 and a missing `height` to 900.
+    Defaults to 1920 × 1080. If you set only one side, `width` defaults to 1440 and
+    `height` to 900.
     """
 
     wait_for: Annotated[Union[int, str], PropertyInfo(alias="waitFor")]
-    """Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+    """Time to wait before capture, in milliseconds, or a CSS selector to wait for.
 
     Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
     `.xml`.
@@ -907,16 +885,14 @@ class InputScrapeDataBatchUnifiedScrapeDataTimeoutOpts(TypedDict, total=False):
     """
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, an
-    output that is not ready in time fails with `REQUEST_TIMEOUT` inside a 200
-    response under either behavior; 408 means the whole request could not respond by
-    the deadline.
+    `return-partial` returns whatever finished in time. `return-partial` requires at
+    least 5000 ms. On `POST /web/scrape`, a single late output fails with
+    `REQUEST_TIMEOUT` inside a 200 response either way.
     """
 
 
@@ -926,70 +902,63 @@ class InputScrapeDataBatchUnifiedScrapeData(TypedDict, total=False):
     """
 
     formats: Required[InputScrapeDataBatchUnifiedScrapeDataFormats]
-    """Outputs to return. Set at least one to `true`."""
+    """Outputs to return. Turn on as many as you need in one request."""
 
     urls: Required[Iterable[InputScrapeDataBatchUnifiedScrapeDataURL]]
     """Pages to scrape, up to 100,000."""
 
     changes_params: Annotated[InputScrapeDataBatchUnifiedScrapeDataChangesParams, PropertyInfo(alias="changesParams")]
-    """Options for the `changes` output. Requires `formats.changes: true`."""
+    """Options for the `changes` output. Use with `formats.changes: true`."""
 
     highlights_params: Annotated[
         InputScrapeDataBatchUnifiedScrapeDataHighlightsParams, PropertyInfo(alias="highlightsParams")
     ]
-    """Query for the `highlights` output.
-
-    Required when `formats.highlights` is `true`, and allowed only then.
-    """
+    """Query for the `highlights` output. Required with `formats.highlights: true`."""
 
     image_params: Annotated[InputScrapeDataBatchUnifiedScrapeDataImageParams, PropertyInfo(alias="imageParams")]
-    """Options for the `images` output. Requires `formats.images: true`."""
+    """Options for the `images` output. Use with `formats.images: true`."""
 
     json_params: Annotated[InputScrapeDataBatchUnifiedScrapeDataJsonParams, PropertyInfo(alias="jsonParams")]
     """Schema and instructions for the `json` output.
 
-    Required when `formats.json` is `true`, and allowed only then.
+    Required with `formats.json: true`.
     """
 
     markdown_params: Annotated[
         InputScrapeDataBatchUnifiedScrapeDataMarkdownParams, PropertyInfo(alias="markdownParams")
     ]
-    """Options for the `markdown` output. Requires `formats.markdown: true`."""
+    """Options for the `markdown` output. Use with `formats.markdown: true`."""
 
     max_age_ms: Annotated[int, PropertyInfo(alias="maxAgeMs")]
     """Maximum age of a cached result, in milliseconds.
 
-    `0` always fetches fresh. Defaults to 3 days (259200000 ms). Maximum: 1 year
-    (31536000000 ms).
+    `0` always fetches fresh. Defaults to 3 days.
     """
 
     network_params: Annotated[InputScrapeDataBatchUnifiedScrapeDataNetworkParams, PropertyInfo(alias="networkParams")]
-    """URL patterns for the `network` output.
-
-    Required when `formats.network` is `true`, and allowed only then.
-    """
+    """URL patterns for the `network` output. Required with `formats.network: true`."""
 
     parse_params: Annotated[InputScrapeDataBatchUnifiedScrapeDataParseParams, PropertyInfo(alias="parseParams")]
-    """Custom rules or a prebuilt parser for the `parsed` output.
+    """Your own CSS rules or a prebuilt parser, for the `parsed` output.
 
-    Required when `formats.parse` is `true`, and allowed only then.
+    Required with `formats.parse: true`.
     """
 
     product_params: Annotated[InputScrapeDataBatchUnifiedScrapeDataProductParams, PropertyInfo(alias="productParams")]
-    """Options for the `product` output. Requires `formats.product: true`."""
+    """Options for the `product` output. Use with `formats.product: true`."""
 
     screenshot_params: Annotated[
         InputScrapeDataBatchUnifiedScrapeDataScreenshotParams, PropertyInfo(alias="screenshotParams")
     ]
-    """Options for the `screenshot` output. Requires `formats.screenshot: true`."""
+    """Options for the `screenshot` output. Use with `formats.screenshot: true`."""
 
     shared_params: Annotated[InputScrapeDataBatchUnifiedScrapeDataSharedParams, PropertyInfo(alias="sharedParams")]
-    """Browser and content settings shared by all outputs."""
+    """Browser and content settings for every output."""
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[InputScrapeDataBatchUnifiedScrapeDataTimeoutOpts, PropertyInfo(alias="timeoutOpts")]
@@ -999,9 +968,9 @@ class InputScrapeDataBatchUnifiedScrapeData(TypedDict, total=False):
     """
 
     zdr: Literal["disabled"]
-    """
-    Zero data retention is not available for batches, because batches store their
-    results. Sending `enabled` returns `ZDR_NOT_SUPPORTED`.
+    """Not available for batches, because batches store their results.
+
+    `enabled` returns `ZDR_NOT_SUPPORTED`.
     """
 
 
@@ -1025,7 +994,7 @@ class InputScrapeDataMarkdownOptionsPdf(TypedDict, total=False):
     """Whether to parse PDFs and which pages to read."""
 
     end: int
-    """Last page to parse. Defaults to the last page. Must be at least `start`."""
+    """Last page to parse. Defaults to the end of the document."""
 
     ocr: bool
     """Read scanned PDF pages with OCR. Pages that already have text are kept as is."""
@@ -1288,9 +1257,10 @@ class InputScrapeDataMarkdownOptions(TypedDict, total=False):
     source_preference: Annotated[
         List[Literal["html-conversion", "markdown-direct"]], PropertyInfo(alias="sourcePreference")
     ]
-    """
-    Markdown sources in order of preference: `html-conversion` converts the page
-    HTML, `markdown-direct` uses Markdown the site publishes.
+    """Where to get the Markdown, in order of preference.
+
+    `html-conversion` converts the page; `markdown-direct` uses Markdown the site
+    publishes.
     """
 
     use_main_content_only: Annotated[bool, PropertyInfo(alias="useMainContentOnly")]
@@ -1333,7 +1303,7 @@ class InputScrapeDataHTMLOptionsPdf(TypedDict, total=False):
     """Whether to parse PDFs and which pages to read."""
 
     end: int
-    """Last page to parse. Defaults to the last page. Must be at least `start`."""
+    """Last page to parse. Defaults to the end of the document."""
 
     ocr: bool
     """Read scanned PDF pages with OCR. Pages that already have text are kept as is."""
@@ -1615,16 +1585,15 @@ class InputScrape(TypedDict, total=False):
 
 
 class InputCrawlDataBatchUnifiedCrawlDataFormats(TypedDict, total=False):
-    """Outputs to return. Set at least one to `true`."""
+    """Outputs to return. Turn on as many as you need in one request."""
 
     bytes: bool
-    """Return the original HTTP response body."""
+    """Return the original file or response body, untouched."""
 
     changes: bool
-    """
-    Report whether the page changed since your last scrape of this URL with the same
-    content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-    available with ZDR.
+    """Report whether the page changed since your last scrape.
+
+    Always reads the live page, so `maxAgeMs` is ignored. Not available with ZDR.
     """
 
     highlights: bool
@@ -1637,24 +1606,20 @@ class InputCrawlDataBatchUnifiedCrawlDataFormats(TypedDict, total=False):
     """Return the images found on the page."""
 
     json: bool
-    """
-    Return an object matching `jsonParams.schema`, extracted from the page text and
-    embedded data such as JSON-LD, meta tags, and framework state.
-    """
+    """Return structured data that matches your own schema (`jsonParams.schema`)."""
 
     markdown: bool
-    """Return the page content, or a video transcript, as Markdown."""
+    """Return clean Markdown of the page, or a video's transcript."""
 
     network: bool
     """
-    Return the responses from URLs matching `networkParams.urls` that finished
-    loading before the page was captured, such as the JSON behind prices. Raise
-    `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-    the cache.
+    Return the API responses a page loads, such as the JSON behind prices, from URLs
+    matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+    1 credit and skips the cache.
     """
 
     parse: bool
-    """Return fields extracted with custom rules or a prebuilt parser, as `parsed`."""
+    """Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`."""
 
     product: bool
     """Return product details such as name, price, and availability."""
@@ -1697,7 +1662,7 @@ class InputCrawlDataBatchUnifiedCrawlDataSourceStartURLControlsFollowCrawlRegexM
 
 
 class InputCrawlDataBatchUnifiedCrawlDataSourceStartURLControlsFollowCrawlPaginationMatcher(TypedDict, total=False):
-    """Further pages of a paginated list, such as page 2 of a catalog."""
+    """More pages of a paginated list, such as page 2 of a catalog."""
 
     kind: Required[Literal["pagination"]]
     """Match the further pages of a paginated list."""
@@ -1747,10 +1712,7 @@ class InputCrawlDataBatchUnifiedCrawlDataSourceStartURLControls(TypedDict, total
     """Pages to skip entirely, even when they match `follow` or `scrape`."""
 
     follow: Iterable[InputCrawlDataBatchUnifiedCrawlDataSourceStartURLControlsFollow]
-    """Links to follow from each page; every followed page is checked for links again.
-
-    Follows all links when omitted.
-    """
+    """Links to follow from each page. Follows all links when omitted."""
 
     follow_subdomains: Annotated[bool, PropertyInfo(alias="followSubdomains")]
     """Follow links to subdomains."""
@@ -1837,8 +1799,8 @@ class InputCrawlDataBatchUnifiedCrawlDataSourceStartURLControls(TypedDict, total
         ],
     ]
     """
-    Only follow pages in these languages, or pass `same_as_start_url` to match the
-    start page. Follows all languages when omitted.
+    Only follow pages in these languages, or `same_as_start_url` to match the start
+    page. Follows all when omitted.
     """
 
     max_depth: Annotated[int, PropertyInfo(alias="maxDepth")]
@@ -1847,11 +1809,11 @@ class InputCrawlDataBatchUnifiedCrawlDataSourceStartURLControls(TypedDict, total
     max_urls: Annotated[int, PropertyInfo(alias="maxUrls")]
     """Maximum number of pages to fetch, up to 100,000.
 
-    Credits are reserved for this many pages and the unused part is refunded.
+    Credits are reserved for this many pages, and unused ones are refunded.
     """
 
     scrape: Iterable[InputCrawlDataBatchUnifiedCrawlDataSourceStartURLControlsScrape]
-    """Pages to return in the results. Returns every fetched page when omitted."""
+    """Pages to return in the results. Returns every page when omitted."""
 
 
 class InputCrawlDataBatchUnifiedCrawlDataSourceStartURL(TypedDict, total=False):
@@ -1914,25 +1876,21 @@ InputCrawlDataBatchUnifiedCrawlDataSourceSitemapControlsScrape: TypeAlias = Unio
 
 
 class InputCrawlDataBatchUnifiedCrawlDataSourceSitemapControls(TypedDict, total=False):
-    """Limits and filters for the sitemap URLs.
-
-    Links on sitemap pages are never followed.
-    """
+    """Limits and filters for the sitemap URLs."""
 
     exclude: Iterable[InputCrawlDataBatchUnifiedCrawlDataSourceSitemapControlsExclude]
     """Sitemap pages to skip, even when they match `scrape`."""
 
     exclude_paths: Annotated[SequenceNotStr[str], PropertyInfo(alias="excludePaths")]
-    """Path fragments that exclude a sitemap URL.
-
-    Applies in addition to `scrape` and `exclude`; pass `[]` to keep every listed
-    URL.
+    """
+    Skip sitemap URLs that contain these path fragments, on top of `scrape` and
+    `exclude`. `[]` keeps every URL.
     """
 
     max_urls: Annotated[int, PropertyInfo(alias="maxUrls")]
     """Maximum number of pages to fetch, up to 100,000.
 
-    Credits are reserved for this many pages and the unused part is refunded.
+    Credits are reserved for this many pages, and unused ones are refunded.
     """
 
     scrape: Iterable[InputCrawlDataBatchUnifiedCrawlDataSourceSitemapControlsScrape]
@@ -1940,10 +1898,7 @@ class InputCrawlDataBatchUnifiedCrawlDataSourceSitemapControls(TypedDict, total=
 
 
 class InputCrawlDataBatchUnifiedCrawlDataSourceSitemap(TypedDict, total=False):
-    """Scrape the pages listed in a domain's sitemap.
-
-    Links on those pages are not followed.
-    """
+    """Scrape every page in a domain's sitemap. Links on those pages are not followed."""
 
     domain: Required[str]
     """Domain whose sitemap lists the pages to scrape.
@@ -1955,10 +1910,7 @@ class InputCrawlDataBatchUnifiedCrawlDataSourceSitemap(TypedDict, total=False):
     """Scrape the URLs in the domain's sitemap."""
 
     controls: InputCrawlDataBatchUnifiedCrawlDataSourceSitemapControls
-    """Limits and filters for the sitemap URLs.
-
-    Links on sitemap pages are never followed.
-    """
+    """Limits and filters for the sitemap URLs."""
 
 
 InputCrawlDataBatchUnifiedCrawlDataSource: TypeAlias = Union[
@@ -1967,13 +1919,13 @@ InputCrawlDataBatchUnifiedCrawlDataSource: TypeAlias = Union[
 
 
 class InputCrawlDataBatchUnifiedCrawlDataChangesParams(TypedDict, total=False):
-    """Options for the `changes` output. Requires `formats.changes: true`."""
+    """Options for the `changes` output. Use with `formats.changes: true`."""
 
     compare_by: Annotated[List[Literal["content", "etag"]], PropertyInfo(alias="compareBy")]
     """
-    Checks that decide `changes.data.status`: `content` compares the page content,
-    `etag` compares its `ETag` header. The page is `changed` when any listed check
-    changed. An `etag` check falls back to `content` when the page has no `ETag`.
+    What counts as a change: `content` compares the page content, `etag` compares
+    its `ETag` header. Any one can trigger it. `etag` falls back to `content` when
+    the page has none.
     """
 
     diff: bool
@@ -1983,17 +1935,14 @@ class InputCrawlDataBatchUnifiedCrawlDataChangesParams(TypedDict, total=False):
     """
 
     stream_id: Annotated[str, PropertyInfo(alias="streamId")]
-    """Keeps a separate change history for this URL.
+    """Name for a separate change history.
 
-    A scrape is compared only with your last scrape that used the same `streamId`.
+    Scrapes are compared only with others that use the same `streamId`.
     """
 
 
 class InputCrawlDataBatchUnifiedCrawlDataHighlightsParams(TypedDict, total=False):
-    """Query for the `highlights` output.
-
-    Required when `formats.highlights` is `true`, and allowed only then.
-    """
+    """Query for the `highlights` output. Required with `formats.highlights: true`."""
 
     query: Required[str]
     """Question or topic to find relevant passages for."""
@@ -2003,37 +1952,37 @@ class InputCrawlDataBatchUnifiedCrawlDataHighlightsParams(TypedDict, total=False
 
 
 class InputCrawlDataBatchUnifiedCrawlDataImageParams(TypedDict, total=False):
-    """Options for the `images` output. Requires `formats.images: true`."""
+    """Options for the `images` output. Use with `formats.images: true`."""
 
     dedupe: Literal["none", "visual"]
-    """Set to `visual` to drop visually duplicate images, keeping the largest copy."""
+    """`visual` drops duplicate images and keeps the largest copy."""
 
     enrich: List[Literal["dimensions", "classification", "file"]]
     """
-    Extra data to add to each image: `dimensions` adds `width` and `height`,
-    `classification` adds `classification`, and `file` adds a hosted `fileUrl`.
+    Extra details for each image: `dimensions` adds `width` and `height`,
+    `classification` says what it shows, and `file` adds a hosted `fileUrl`.
     """
 
 
 class InputCrawlDataBatchUnifiedCrawlDataJsonParams(TypedDict, total=False):
     """Schema and instructions for the `json` output.
 
-    Required when `formats.json` is `true`, and allowed only then.
+    Required with `formats.json: true`.
     """
 
     schema: Required[Dict[str, object]]
-    """JSON Schema for the object to extract, not an example object.
+    """JSON Schema for the object you want back, not an example.
 
-    Must describe a top-level object, up to 50 KB. Make fields optional or nullable
-    when the page may not state them.
+    Must describe a top-level object, up to 50 KB. Make fields nullable when a page
+    may not state them.
     """
 
     instructions: str
-    """Extra guidance, such as which facts to prefer or how to read a field."""
+    """Extra guidance, such as which facts to prefer."""
 
 
 class InputCrawlDataBatchUnifiedCrawlDataMarkdownParams(TypedDict, total=False):
-    """Options for the `markdown` output. Requires `formats.markdown: true`."""
+    """Options for the `markdown` output. Use with `formats.markdown: true`."""
 
     include_images: Annotated[bool, PropertyInfo(alias="includeImages")]
     """Include image references in the Markdown (`html-conversion` only)."""
@@ -2043,24 +1992,22 @@ class InputCrawlDataBatchUnifiedCrawlDataMarkdownParams(TypedDict, total=False):
 
     inline_images: Annotated[Literal["placeholder", "preserve"], PropertyInfo(alias="inlineImages")]
     """
-    How to write base64 images when `includeImages` is `true`: `placeholder`
-    shortens the data, `preserve` keeps it in full (`html-conversion` only).
+    How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+    in full. Needs `includeImages` (`html-conversion` only).
     """
 
     source_preference: Annotated[
         List[Literal["html-conversion", "markdown-direct"]], PropertyInfo(alias="sourcePreference")
     ]
-    """
-    Markdown sources in order of preference: `html-conversion` converts the page
-    HTML, `markdown-direct` uses Markdown the site publishes.
+    """Where to get the Markdown, in order of preference.
+
+    `html-conversion` converts the page; `markdown-direct` uses Markdown the site
+    publishes.
     """
 
 
 class InputCrawlDataBatchUnifiedCrawlDataNetworkParams(TypedDict, total=False):
-    """URL patterns for the `network` output.
-
-    Required when `formats.network` is `true`, and allowed only then.
-    """
+    """URL patterns for the `network` output. Required with `formats.network: true`."""
 
     urls: Required[SequenceNotStr[str]]
     """Full-URL patterns where `*` matches any characters."""
@@ -2088,7 +2035,7 @@ InputCrawlDataBatchUnifiedCrawlDataParseParamsCustomParserRules: TypeAlias = Uni
 class InputCrawlDataBatchUnifiedCrawlDataParseParamsCustomParser(TypedDict, total=False):
     rules: Required[Dict[str, InputCrawlDataBatchUnifiedCrawlDataParseParamsCustomParserRules]]
     """
-    Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule
+    Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule
     object. Up to 100 fields, nested up to 5 levels.
     """
 
@@ -2310,17 +2257,15 @@ class InputCrawlDataBatchUnifiedCrawlDataParseParamsPrebuiltParser(TypedDict, to
     """Use a prebuilt parser instead of custom rules."""
 
     limit: int
-    """
-    Maximum number of reviews (`google-maps-reviews`, default 100), comments
-    (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`,
-    and `reddit-user`, default 100) to return. Only these parsers accept it.
+    """Maximum number of reviews, comments, or posts to return.
+
+    Defaults to 100. Works with `google-maps-reviews` and the Reddit parsers.
     """
 
     sort: Literal["newest", "oldest", "relevant", "highest", "lowest"]
-    """Order of `data.reviews` for `google-maps-reviews`, default `newest`.
-
-    `newest`, `relevant`, `highest`, and `lowest` use the same orders as Google
-    Maps; `oldest` returns the earliest reviews first. Only this parser accepts it.
+    """
+    Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+    `relevant`, `highest`, or `lowest`. Only this parser accepts it.
     """
 
 
@@ -2331,10 +2276,10 @@ InputCrawlDataBatchUnifiedCrawlDataParseParams: TypeAlias = Union[
 
 
 class InputCrawlDataBatchUnifiedCrawlDataProductParams(TypedDict, total=False):
-    """Options for the `product` output. Requires `formats.product: true`."""
+    """Options for the `product` output. Use with `formats.product: true`."""
 
     dedupe_images: Annotated[bool, PropertyInfo(alias="dedupeImages")]
-    """Drop visually duplicate product images, keeping the largest copy."""
+    """Drop duplicate product images and keep the largest copy."""
 
     use_ai_fallback: Annotated[bool, PropertyInfo(alias="useAIFallback")]
     """Ignored. The AI fallback runs automatically."""
@@ -2369,7 +2314,7 @@ InputCrawlDataBatchUnifiedCrawlDataScreenshotParamsArea: TypeAlias = Union[
 
 
 class InputCrawlDataBatchUnifiedCrawlDataScreenshotParams(TypedDict, total=False):
-    """Options for the `screenshot` output. Requires `formats.screenshot: true`."""
+    """Options for the `screenshot` output. Use with `formats.screenshot: true`."""
 
     area: InputCrawlDataBatchUnifiedCrawlDataScreenshotParamsArea
     """What to capture: `viewport`, `fullPage`, one element, or a rectangle.
@@ -2436,7 +2381,7 @@ InputCrawlDataBatchUnifiedCrawlDataSharedParamsAction: TypeAlias = Union[
 class InputCrawlDataBatchUnifiedCrawlDataSharedParamsCustomProxy(TypedDict, total=False):
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+    The page is fetched only through it, uncached. Can't be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
     """
 
     host: Required[str]
@@ -2456,16 +2401,16 @@ class InputCrawlDataBatchUnifiedCrawlDataSharedParamsParsersPdf(TypedDict, total
     """Page range, OCR, and page markers for PDFs."""
 
     end_page: Annotated[int, PropertyInfo(alias="endPage")]
-    """Last page to parse. Defaults to the last page. Must be at least `startPage`."""
+    """Last page to parse. Defaults to the end of the document."""
 
     include_numbered_pages: Annotated[bool, PropertyInfo(alias="includeNumberedPages")]
     """
-    Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-    the original 1-based page number. These responses are never served from cache.
+    Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+    page number. Skips the cache.
     """
 
     ocr: Literal["off", "auto"]
-    """Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read."""
+    """`auto` reads scanned pages with OCR. Adds 1 credit per page read."""
 
     start_page: Annotated[int, PropertyInfo(alias="startPage")]
     """First page to parse, starting at 1."""
@@ -2507,9 +2452,9 @@ InputCrawlDataBatchUnifiedCrawlDataSharedParamsProfile: TypeAlias = Union[
 
 
 class InputCrawlDataBatchUnifiedCrawlDataSharedParamsViewport(TypedDict, total=False):
-    """Browser viewport in pixels.
+    """Browser window size in pixels.
 
-    Defaults to 1920 × 1080. If you pass `viewport`, a missing `width` defaults to 1440 and a missing `height` to 900.
+    Defaults to 1920 × 1080. If you set only one side, `width` defaults to 1440 and `height` to 900.
     """
 
     height: int
@@ -2520,28 +2465,25 @@ class InputCrawlDataBatchUnifiedCrawlDataSharedParamsViewport(TypedDict, total=F
 
 
 class InputCrawlDataBatchUnifiedCrawlDataSharedParams(TypedDict, total=False):
-    """Browser and content settings shared by all outputs."""
+    """Browser and content settings for every output."""
 
     actions: Iterable[InputCrawlDataBatchUnifiedCrawlDataSharedParamsAction]
-    """Browser steps to run in order before capture.
+    """Browser steps to run, in order, before capture.
 
     Requires a paid plan. Skips the cache.
     """
 
     country: str
-    """Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`.
-
-    Case-insensitive.
-    """
+    """Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`."""
 
     custom_proxy: Annotated[
         InputCrawlDataBatchUnifiedCrawlDataSharedParamsCustomProxy, PropertyInfo(alias="customProxy")
     ]
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Cannot be combined with
-    `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other
-    than `emails`, `phone-numbers`, and `links`.
+    The page is fetched only through it, uncached. Can't be combined with `country`,
+    `profile`, `productParams.dedupeImages`, or prebuilt parsers other than
+    `emails`, `phone-numbers`, and `links`.
     """
 
     dismiss_cookies: Annotated[bool, PropertyInfo(alias="dismissCookies")]
@@ -2554,15 +2496,13 @@ class InputCrawlDataBatchUnifiedCrawlDataSharedParams(TypedDict, total=False):
     """Remove elements matching these CSS selectors. Overrides `includeSelectors`."""
 
     headers: Dict[str, str]
-    """HTTP headers to send to the target site. Requests with headers skip the cache."""
+    """HTTP headers to send to the site. Skips the cache."""
 
     include_frames: Annotated[Union[bool, Literal["auto"]], PropertyInfo(alias="includeFrames")]
-    """Which iframes to inline in HTML and text outputs.
+    """Which iframes to include in HTML and text outputs.
 
-    Screenshots always show visible frames. `auto` inlines only iframes that hold
-    page content, such as same-site documents, framesets, job boards, forms, and
-    embedded documents, and skips ads and widgets. `true` inlines every iframe;
-    `false` inlines none.
+    `auto` includes the ones that hold page content and skips ads and widgets.
+    `true` includes every iframe; `false` includes none.
     """
 
     include_selectors: Annotated[SequenceNotStr[str], PropertyInfo(alias="includeSelectors")]
@@ -2581,30 +2521,26 @@ class InputCrawlDataBatchUnifiedCrawlDataSharedParams(TypedDict, total=False):
     """Scrape as a signed-in user.
 
     Create a profile with `type: "new"` and your credentials, then reuse it with
-    `type: "existing"`. Requires a paid plan and an HTTPS URL. Profiles keep their
-    session between requests, skip the cache, and cannot be combined with ZDR,
-    custom headers, `formats.bytes`, or prebuilt parsers other than `emails`,
-    `phone-numbers`, and `links`.
+    `type: "existing"`. Requires a paid plan and an HTTPS URL. Can't be combined
+    with ZDR, custom headers, `formats.bytes`, or prebuilt parsers other than
+    `emails`, `phone-numbers`, and `links`.
     """
 
     settle_animations: Annotated[bool, PropertyInfo(alias="settleAnimations")]
-    """Wait for CSS animations to finish before capture.
-
-    Defaults to `true` when `formats.screenshot` is `true`.
-    """
+    """Let CSS animations finish before capture. Defaults to `true` for screenshots."""
 
     theme: Literal["light", "dark"]
-    """Emulate a light or dark color scheme."""
+    """View the page in light or dark mode."""
 
     viewport: InputCrawlDataBatchUnifiedCrawlDataSharedParamsViewport
-    """Browser viewport in pixels.
+    """Browser window size in pixels.
 
-    Defaults to 1920 × 1080. If you pass `viewport`, a missing `width` defaults to
-    1440 and a missing `height` to 900.
+    Defaults to 1920 × 1080. If you set only one side, `width` defaults to 1440 and
+    `height` to 900.
     """
 
     wait_for: Annotated[Union[int, str], PropertyInfo(alias="waitFor")]
-    """Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+    """Time to wait before capture, in milliseconds, or a CSS selector to wait for.
 
     Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
     `.xml`.
@@ -2617,16 +2553,14 @@ class InputCrawlDataBatchUnifiedCrawlDataTimeoutOpts(TypedDict, total=False):
     """
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, an
-    output that is not ready in time fails with `REQUEST_TIMEOUT` inside a 200
-    response under either behavior; 408 means the whole request could not respond by
-    the deadline.
+    `return-partial` returns whatever finished in time. `return-partial` requires at
+    least 5000 ms. On `POST /web/scrape`, a single late output fails with
+    `REQUEST_TIMEOUT` inside a 200 response either way.
     """
 
 
@@ -2636,68 +2570,61 @@ class InputCrawlDataBatchUnifiedCrawlData(TypedDict, total=False):
     """
 
     formats: Required[InputCrawlDataBatchUnifiedCrawlDataFormats]
-    """Outputs to return. Set at least one to `true`."""
+    """Outputs to return. Turn on as many as you need in one request."""
 
     source: Required[InputCrawlDataBatchUnifiedCrawlDataSource]
     """How to find pages to crawl."""
 
     changes_params: Annotated[InputCrawlDataBatchUnifiedCrawlDataChangesParams, PropertyInfo(alias="changesParams")]
-    """Options for the `changes` output. Requires `formats.changes: true`."""
+    """Options for the `changes` output. Use with `formats.changes: true`."""
 
     highlights_params: Annotated[
         InputCrawlDataBatchUnifiedCrawlDataHighlightsParams, PropertyInfo(alias="highlightsParams")
     ]
-    """Query for the `highlights` output.
-
-    Required when `formats.highlights` is `true`, and allowed only then.
-    """
+    """Query for the `highlights` output. Required with `formats.highlights: true`."""
 
     image_params: Annotated[InputCrawlDataBatchUnifiedCrawlDataImageParams, PropertyInfo(alias="imageParams")]
-    """Options for the `images` output. Requires `formats.images: true`."""
+    """Options for the `images` output. Use with `formats.images: true`."""
 
     json_params: Annotated[InputCrawlDataBatchUnifiedCrawlDataJsonParams, PropertyInfo(alias="jsonParams")]
     """Schema and instructions for the `json` output.
 
-    Required when `formats.json` is `true`, and allowed only then.
+    Required with `formats.json: true`.
     """
 
     markdown_params: Annotated[InputCrawlDataBatchUnifiedCrawlDataMarkdownParams, PropertyInfo(alias="markdownParams")]
-    """Options for the `markdown` output. Requires `formats.markdown: true`."""
+    """Options for the `markdown` output. Use with `formats.markdown: true`."""
 
     max_age_ms: Annotated[int, PropertyInfo(alias="maxAgeMs")]
     """Maximum age of a cached result, in milliseconds.
 
-    `0` always fetches fresh. Defaults to 3 days (259200000 ms). Maximum: 1 year
-    (31536000000 ms).
+    `0` always fetches fresh. Defaults to 3 days.
     """
 
     network_params: Annotated[InputCrawlDataBatchUnifiedCrawlDataNetworkParams, PropertyInfo(alias="networkParams")]
-    """URL patterns for the `network` output.
-
-    Required when `formats.network` is `true`, and allowed only then.
-    """
+    """URL patterns for the `network` output. Required with `formats.network: true`."""
 
     parse_params: Annotated[InputCrawlDataBatchUnifiedCrawlDataParseParams, PropertyInfo(alias="parseParams")]
-    """Custom rules or a prebuilt parser for the `parsed` output.
+    """Your own CSS rules or a prebuilt parser, for the `parsed` output.
 
-    Required when `formats.parse` is `true`, and allowed only then.
+    Required with `formats.parse: true`.
     """
 
     product_params: Annotated[InputCrawlDataBatchUnifiedCrawlDataProductParams, PropertyInfo(alias="productParams")]
-    """Options for the `product` output. Requires `formats.product: true`."""
+    """Options for the `product` output. Use with `formats.product: true`."""
 
     screenshot_params: Annotated[
         InputCrawlDataBatchUnifiedCrawlDataScreenshotParams, PropertyInfo(alias="screenshotParams")
     ]
-    """Options for the `screenshot` output. Requires `formats.screenshot: true`."""
+    """Options for the `screenshot` output. Use with `formats.screenshot: true`."""
 
     shared_params: Annotated[InputCrawlDataBatchUnifiedCrawlDataSharedParams, PropertyInfo(alias="sharedParams")]
-    """Browser and content settings shared by all outputs."""
+    """Browser and content settings for every output."""
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[InputCrawlDataBatchUnifiedCrawlDataTimeoutOpts, PropertyInfo(alias="timeoutOpts")]
@@ -2707,9 +2634,9 @@ class InputCrawlDataBatchUnifiedCrawlData(TypedDict, total=False):
     """
 
     zdr: Literal["disabled"]
-    """
-    Zero data retention is not available for batches, because batches store their
-    results. Sending `enabled` returns `ZDR_NOT_SUPPORTED`.
+    """Not available for batches, because batches store their results.
+
+    `enabled` returns `ZDR_NOT_SUPPORTED`.
     """
 
 
@@ -2747,7 +2674,7 @@ class InputCrawlDataMarkdownSourceStartURLControlsFollowCrawlRegexMatcher(TypedD
 
 
 class InputCrawlDataMarkdownSourceStartURLControlsFollowCrawlPaginationMatcher(TypedDict, total=False):
-    """Further pages of a paginated list, such as page 2 of a catalog."""
+    """More pages of a paginated list, such as page 2 of a catalog."""
 
     kind: Required[Literal["pagination"]]
     """Match the further pages of a paginated list."""
@@ -2797,10 +2724,7 @@ class InputCrawlDataMarkdownSourceStartURLControls(TypedDict, total=False):
     """Pages to skip entirely, even when they match `follow` or `scrape`."""
 
     follow: Iterable[InputCrawlDataMarkdownSourceStartURLControlsFollow]
-    """Links to follow from each page; every followed page is checked for links again.
-
-    Follows all links when omitted.
-    """
+    """Links to follow from each page. Follows all links when omitted."""
 
     follow_subdomains: Annotated[bool, PropertyInfo(alias="followSubdomains")]
     """Follow links to subdomains."""
@@ -2887,8 +2811,8 @@ class InputCrawlDataMarkdownSourceStartURLControls(TypedDict, total=False):
         ],
     ]
     """
-    Only follow pages in these languages, or pass `same_as_start_url` to match the
-    start page. Follows all languages when omitted.
+    Only follow pages in these languages, or `same_as_start_url` to match the start
+    page. Follows all when omitted.
     """
 
     max_depth: Annotated[int, PropertyInfo(alias="maxDepth")]
@@ -2897,11 +2821,11 @@ class InputCrawlDataMarkdownSourceStartURLControls(TypedDict, total=False):
     max_urls: Annotated[int, PropertyInfo(alias="maxUrls")]
     """Maximum number of pages to fetch, up to 100,000.
 
-    Credits are reserved for this many pages and the unused part is refunded.
+    Credits are reserved for this many pages, and unused ones are refunded.
     """
 
     scrape: Iterable[InputCrawlDataMarkdownSourceStartURLControlsScrape]
-    """Pages to return in the results. Returns every fetched page when omitted."""
+    """Pages to return in the results. Returns every page when omitted."""
 
 
 class InputCrawlDataMarkdownSourceStartURL(TypedDict, total=False):
@@ -2964,25 +2888,21 @@ InputCrawlDataMarkdownSourceSitemapControlsScrape: TypeAlias = Union[
 
 
 class InputCrawlDataMarkdownSourceSitemapControls(TypedDict, total=False):
-    """Limits and filters for the sitemap URLs.
-
-    Links on sitemap pages are never followed.
-    """
+    """Limits and filters for the sitemap URLs."""
 
     exclude: Iterable[InputCrawlDataMarkdownSourceSitemapControlsExclude]
     """Sitemap pages to skip, even when they match `scrape`."""
 
     exclude_paths: Annotated[SequenceNotStr[str], PropertyInfo(alias="excludePaths")]
-    """Path fragments that exclude a sitemap URL.
-
-    Applies in addition to `scrape` and `exclude`; pass `[]` to keep every listed
-    URL.
+    """
+    Skip sitemap URLs that contain these path fragments, on top of `scrape` and
+    `exclude`. `[]` keeps every URL.
     """
 
     max_urls: Annotated[int, PropertyInfo(alias="maxUrls")]
     """Maximum number of pages to fetch, up to 100,000.
 
-    Credits are reserved for this many pages and the unused part is refunded.
+    Credits are reserved for this many pages, and unused ones are refunded.
     """
 
     scrape: Iterable[InputCrawlDataMarkdownSourceSitemapControlsScrape]
@@ -2990,10 +2910,7 @@ class InputCrawlDataMarkdownSourceSitemapControls(TypedDict, total=False):
 
 
 class InputCrawlDataMarkdownSourceSitemap(TypedDict, total=False):
-    """Scrape the pages listed in a domain's sitemap.
-
-    Links on those pages are not followed.
-    """
+    """Scrape every page in a domain's sitemap. Links on those pages are not followed."""
 
     domain: Required[str]
     """Domain whose sitemap lists the pages to scrape.
@@ -3005,10 +2922,7 @@ class InputCrawlDataMarkdownSourceSitemap(TypedDict, total=False):
     """Scrape the URLs in the domain's sitemap."""
 
     controls: InputCrawlDataMarkdownSourceSitemapControls
-    """Limits and filters for the sitemap URLs.
-
-    Links on sitemap pages are never followed.
-    """
+    """Limits and filters for the sitemap URLs."""
 
 
 InputCrawlDataMarkdownSource: TypeAlias = Union[
@@ -3020,7 +2934,7 @@ class InputCrawlDataMarkdownOptionsPdf(TypedDict, total=False):
     """Whether to parse PDFs and which pages to read."""
 
     end: int
-    """Last page to parse. Defaults to the last page. Must be at least `start`."""
+    """Last page to parse. Defaults to the end of the document."""
 
     ocr: bool
     """Read scanned PDF pages with OCR. Pages that already have text are kept as is."""
@@ -3283,9 +3197,10 @@ class InputCrawlDataMarkdownOptions(TypedDict, total=False):
     source_preference: Annotated[
         List[Literal["html-conversion", "markdown-direct"]], PropertyInfo(alias="sourcePreference")
     ]
-    """
-    Markdown sources in order of preference: `html-conversion` converts the page
-    HTML, `markdown-direct` uses Markdown the site publishes.
+    """Where to get the Markdown, in order of preference.
+
+    `html-conversion` converts the page; `markdown-direct` uses Markdown the site
+    publishes.
     """
 
     use_main_content_only: Annotated[bool, PropertyInfo(alias="useMainContentOnly")]
@@ -3342,7 +3257,7 @@ class InputCrawlDataHTMLSourceStartURLControlsFollowCrawlRegexMatcher(TypedDict,
 
 
 class InputCrawlDataHTMLSourceStartURLControlsFollowCrawlPaginationMatcher(TypedDict, total=False):
-    """Further pages of a paginated list, such as page 2 of a catalog."""
+    """More pages of a paginated list, such as page 2 of a catalog."""
 
     kind: Required[Literal["pagination"]]
     """Match the further pages of a paginated list."""
@@ -3392,10 +3307,7 @@ class InputCrawlDataHTMLSourceStartURLControls(TypedDict, total=False):
     """Pages to skip entirely, even when they match `follow` or `scrape`."""
 
     follow: Iterable[InputCrawlDataHTMLSourceStartURLControlsFollow]
-    """Links to follow from each page; every followed page is checked for links again.
-
-    Follows all links when omitted.
-    """
+    """Links to follow from each page. Follows all links when omitted."""
 
     follow_subdomains: Annotated[bool, PropertyInfo(alias="followSubdomains")]
     """Follow links to subdomains."""
@@ -3482,8 +3394,8 @@ class InputCrawlDataHTMLSourceStartURLControls(TypedDict, total=False):
         ],
     ]
     """
-    Only follow pages in these languages, or pass `same_as_start_url` to match the
-    start page. Follows all languages when omitted.
+    Only follow pages in these languages, or `same_as_start_url` to match the start
+    page. Follows all when omitted.
     """
 
     max_depth: Annotated[int, PropertyInfo(alias="maxDepth")]
@@ -3492,11 +3404,11 @@ class InputCrawlDataHTMLSourceStartURLControls(TypedDict, total=False):
     max_urls: Annotated[int, PropertyInfo(alias="maxUrls")]
     """Maximum number of pages to fetch, up to 100,000.
 
-    Credits are reserved for this many pages and the unused part is refunded.
+    Credits are reserved for this many pages, and unused ones are refunded.
     """
 
     scrape: Iterable[InputCrawlDataHTMLSourceStartURLControlsScrape]
-    """Pages to return in the results. Returns every fetched page when omitted."""
+    """Pages to return in the results. Returns every page when omitted."""
 
 
 class InputCrawlDataHTMLSourceStartURL(TypedDict, total=False):
@@ -3559,25 +3471,21 @@ InputCrawlDataHTMLSourceSitemapControlsScrape: TypeAlias = Union[
 
 
 class InputCrawlDataHTMLSourceSitemapControls(TypedDict, total=False):
-    """Limits and filters for the sitemap URLs.
-
-    Links on sitemap pages are never followed.
-    """
+    """Limits and filters for the sitemap URLs."""
 
     exclude: Iterable[InputCrawlDataHTMLSourceSitemapControlsExclude]
     """Sitemap pages to skip, even when they match `scrape`."""
 
     exclude_paths: Annotated[SequenceNotStr[str], PropertyInfo(alias="excludePaths")]
-    """Path fragments that exclude a sitemap URL.
-
-    Applies in addition to `scrape` and `exclude`; pass `[]` to keep every listed
-    URL.
+    """
+    Skip sitemap URLs that contain these path fragments, on top of `scrape` and
+    `exclude`. `[]` keeps every URL.
     """
 
     max_urls: Annotated[int, PropertyInfo(alias="maxUrls")]
     """Maximum number of pages to fetch, up to 100,000.
 
-    Credits are reserved for this many pages and the unused part is refunded.
+    Credits are reserved for this many pages, and unused ones are refunded.
     """
 
     scrape: Iterable[InputCrawlDataHTMLSourceSitemapControlsScrape]
@@ -3585,10 +3493,7 @@ class InputCrawlDataHTMLSourceSitemapControls(TypedDict, total=False):
 
 
 class InputCrawlDataHTMLSourceSitemap(TypedDict, total=False):
-    """Scrape the pages listed in a domain's sitemap.
-
-    Links on those pages are not followed.
-    """
+    """Scrape every page in a domain's sitemap. Links on those pages are not followed."""
 
     domain: Required[str]
     """Domain whose sitemap lists the pages to scrape.
@@ -3600,10 +3505,7 @@ class InputCrawlDataHTMLSourceSitemap(TypedDict, total=False):
     """Scrape the URLs in the domain's sitemap."""
 
     controls: InputCrawlDataHTMLSourceSitemapControls
-    """Limits and filters for the sitemap URLs.
-
-    Links on sitemap pages are never followed.
-    """
+    """Limits and filters for the sitemap URLs."""
 
 
 InputCrawlDataHTMLSource: TypeAlias = Union[InputCrawlDataHTMLSourceStartURL, InputCrawlDataHTMLSourceSitemap]
@@ -3613,7 +3515,7 @@ class InputCrawlDataHTMLOptionsPdf(TypedDict, total=False):
     """Whether to parse PDFs and which pages to read."""
 
     end: int
-    """Last page to parse. Defaults to the last page. Must be at least `start`."""
+    """Last page to parse. Defaults to the end of the document."""
 
     ocr: bool
     """Read scanned PDF pages with OCR. Pages that already have text are kept as is."""
@@ -3900,7 +3802,7 @@ Input: TypeAlias = Union[InputScrape, InputCrawl]
 class Webhook(TypedDict, total=False):
     """Webhook to notify when the batch finishes.
 
-    Omit `retry` for a single attempt, or pass `retry: {}` for the default retry schedule.
+    Pass `retry: {}` for automatic retries, or omit `retry` for a single attempt.
     """
 
     url: Required[str]

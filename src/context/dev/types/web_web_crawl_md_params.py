@@ -226,7 +226,7 @@ class WebWebCrawlMdParams(TypedDict, total=False):
     custom_proxy: Annotated[CustomProxy, PropertyInfo(alias="customProxy")]
     """Your own HTTP proxy.
 
-    Pages are fetched only through it and skip the cache. Cannot be combined with
+    Every page is fetched only through it, uncached. Can't be combined with
     `country`.
     """
 
@@ -234,24 +234,19 @@ class WebWebCrawlMdParams(TypedDict, total=False):
     """Remove elements matching these CSS selectors. Overrides `includeSelectors`."""
 
     exclude_url_regex: Annotated[str, PropertyInfo(alias="excludeUrlRegex")]
-    """Never follow or scrape URLs matching this regex, even when they match
-    `urlRegex`.
+    """Skip URLs matching this regex, even when they match `urlRegex`.
 
     The start URL is always scraped.
     """
 
     follow_subdomains: Annotated[bool, PropertyInfo(alias="followSubdomains")]
-    """
-    Follow links to subdomains of the start URL's domain, such as `docs.example.com`
-    from `example.com`. `www` and the apex domain always count as the same site.
-    """
+    """Follow links to subdomains, such as `docs.example.com` from `example.com`."""
 
     include_frames: Annotated[Union[bool, Literal["auto"]], PropertyInfo(alias="includeFrames")]
-    """Which iframe contents to include in each page's Markdown.
+    """Which iframes to include in each page's Markdown.
 
-    `auto` inlines only iframes that hold page content, such as same-site documents,
-    framesets, job boards, forms, and embedded documents, and skips ads and widgets.
-    `true` inlines every iframe; `false` inlines none.
+    `auto` includes the ones that hold page content and skips ads and widgets.
+    `true` includes every iframe; `false` includes none.
     """
 
     include_images: Annotated[bool, PropertyInfo(alias="includeImages")]
@@ -266,8 +261,7 @@ class WebWebCrawlMdParams(TypedDict, total=False):
     max_age_ms: Annotated[Optional[int], PropertyInfo(alias="maxAgeMs")]
     """Maximum age of a cached result, in milliseconds.
 
-    `0` always fetches fresh. Defaults to 1 day (86400000 ms). Maximum: 30 days
-    (2592000000 ms).
+    `0` always fetches fresh. Defaults to 1 day.
     """
 
     max_depth: Annotated[int, PropertyInfo(alias="maxDepth")]
@@ -283,17 +277,14 @@ class WebWebCrawlMdParams(TypedDict, total=False):
     """Whether to parse PDFs and which pages to read."""
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     settle_animations: Annotated[bool, PropertyInfo(alias="settleAnimations")]
-    """
-    Wait briefly for CSS animations and transitions to settle before reading each
-    page.
-    """
+    """Let CSS animations and transitions settle before reading each page."""
 
     shorten_base64_images: Annotated[bool, PropertyInfo(alias="shortenBase64Images")]
     """Shorten inline base64 image data (`html-conversion` only)."""
@@ -301,42 +292,38 @@ class WebWebCrawlMdParams(TypedDict, total=False):
     source_preference: Annotated[
         List[Literal["html-conversion", "markdown-direct"]], PropertyInfo(alias="sourcePreference")
     ]
-    """
-    Markdown sources in order of preference: `html-conversion` converts the page
-    HTML, `markdown-direct` uses Markdown the site publishes.
+    """Where to get the Markdown, in order of preference.
+
+    `html-conversion` converts the page; `markdown-direct` uses Markdown the site
+    publishes.
     """
 
     stop_after_ms: Annotated[int, PropertyInfo(alias="stopAfterMs")]
-    """Soft time budget for the crawl, in milliseconds.
+    """Time budget for the crawl, in milliseconds.
 
-    When it runs out, the crawl returns the pages collected so far. Larger values
-    are capped at 110 seconds.
+    When it runs out, you get the pages collected so far.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[TimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     url_regex: Annotated[str, PropertyInfo(alias="urlRegex")]
-    """Only follow and scrape URLs matching this regex.
-
-    A prefix pattern of the form `^<start URL>` also follows a redirect of the start
-    page.
-    """
+    """Only crawl URLs matching this regex."""
 
     use_main_content_only: Annotated[bool, PropertyInfo(alias="useMainContentOnly")]
     """Keep only the main content, without navigation, headers, footers, or sidebars."""
 
     wait_for_ms: Annotated[Optional[int], PropertyInfo(alias="waitForMs")]
-    """Time to wait after each page loads before reading it, in milliseconds.
+    """Time to wait after each page loads, in milliseconds.
 
-    `0` waits 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus
-    10000 ms, or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+    `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the request
+    fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
     """
 
     zdr: Literal["enabled", "disabled"]
@@ -349,7 +336,7 @@ class WebWebCrawlMdParams(TypedDict, total=False):
 class CustomProxy(TypedDict, total=False):
     """Your own HTTP proxy.
 
-    Pages are fetched only through it and skip the cache. Cannot be combined with `country`.
+    Every page is fetched only through it, uncached. Can't be combined with `country`.
     """
 
     host: Required[str]
@@ -369,15 +356,15 @@ class Pdf(TypedDict, total=False):
     """Whether to parse PDFs and which pages to read."""
 
     end: int
-    """Last page to parse. Defaults to the last page. Must be at least `start`."""
+    """Last page to parse. Defaults to the end of the document."""
 
     ocr: bool
     """Read scanned PDF pages with OCR. Pages that already have text are kept as is."""
 
     should_parse: Annotated[bool, PropertyInfo(alias="shouldParse")]
-    """Parse PDF pages.
+    """Parse PDFs.
 
-    When `false`, PDFs are left out of the results and not counted as failures.
+    When `false`, PDFs are left out of the results and don't count as failures.
     """
 
     start: int
@@ -385,14 +372,13 @@ class Pdf(TypedDict, total=False):
 
 
 class TimeoutOpts(TypedDict, total=False):
-    """Request deadline and what to return when it passes."""
+    """How long to wait, and what to return when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail", "return-partial"]
     """`fail` returns 408 at the deadline.
 
-    `return-partial` returns the results collected so far and marks the response as
-    partial.
+    `return-partial` returns whatever finished in time.
     """

@@ -17,7 +17,7 @@ class DeliveryListAttemptsParams(TypedDict, total=False):
     """Maximum number of attempts to return per page."""
 
     tags: SequenceNotStr[str]
-    """Comma-separated labels for this request, such as `production,team-alpha`.
+    """Comma-separated labels, such as `production,team-alpha`.
 
-    Filter usage and request logs by them.
+    Filter usage and logs by them.
     """

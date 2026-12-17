@@ -22,27 +22,27 @@ class UtilityPrefetchParams(TypedDict, total=False):
     """Domain or work email to prefetch. Provide exactly one."""
 
     type: Required[Literal["brand", "styleguide"]]
-    """Data to prefetch.
+    """What to prefetch.
 
-    `brand` prepares everything `POST /brand` returns; `styleguide` prepares only
-    the styleguide.
+    `brand` covers everything `POST /brand` returns; `styleguide` covers only the
+    styleguide.
     """
 
     policies: SequenceNotStr[str]
-    """Access policy IDs to apply; each URL must pass all of them.
+    """IDs of access policies to apply.
 
-    Requires access policies enabled for your organization; otherwise returns
-    `ACCESS_POLICIES_NOT_ENABLED`.
+    A URL must pass all of them. Access policies must be enabled for your
+    organization.
     """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
 
-    Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+    Filter usage and logs by them in the dashboard or with `GET /org/logs`.
     """
 
     timeout_opts: Annotated[TimeoutOpts, PropertyInfo(alias="timeoutOpts")]
-    """Request deadline. The request fails with 408 when it passes."""
+    """Time limit for the request. It fails with 408 when time runs out."""
 
 
 class IdentifierUtilityPrefetchDomainIdentifier(TypedDict, total=False):
@@ -58,8 +58,7 @@ class IdentifierUtilityPrefetchEmailIdentifier(TypedDict, total=False):
     email: Required[str]
     """Work email whose domain to prefetch.
 
-    Free email providers such as `gmail.com` and disposable addresses are rejected
-    with 422.
+    Free and disposable email providers return 422.
     """
 
 
@@ -67,10 +66,10 @@ Identifier: TypeAlias = Union[IdentifierUtilityPrefetchDomainIdentifier, Identif
 
 
 class TimeoutOpts(TypedDict, total=False):
-    """Request deadline. The request fails with 408 when it passes."""
+    """Time limit for the request. It fails with 408 when time runs out."""
 
     milliseconds: Required[int]
-    """Deadline in milliseconds."""
+    """Time limit in milliseconds."""
 
     behavior: Literal["fail"]
     """Only `fail` is supported: the request returns 408 at the deadline."""

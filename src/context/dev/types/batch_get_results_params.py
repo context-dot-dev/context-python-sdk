@@ -14,6 +14,5 @@ class BatchGetResultsParams(TypedDict, total=False):
     limit: int
     """Maximum number of results to return per page.
 
-    A page can hold fewer to stay under about 8 MB, so page with `next_cursor`
-    instead of counting records.
+    Pages can hold fewer to stay under about 8 MB, so rely on `next_cursor`.
     """

@@ -22,7 +22,7 @@ __all__ = ["ProfilesResource", "AsyncProfilesResource"]
 
 
 class ProfilesResource(SyncAPIResource):
-    """List the authenticated browser profiles your organization created."""
+    """See the saved sign-ins your organization can scrape with."""
 
     @cached_property
     def with_raw_response(self) -> ProfilesResourceWithRawResponse:
@@ -55,10 +55,11 @@ class ProfilesResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ProfileListResponse:
-        """
-        List the browser profiles your organization saved through `POST /web/scrape`,
-        newest first. Pass a profile `id` as `sharedParams.profile.profileId` to scrape
-        as that signed-in user.
+        """See every saved sign-in your organization can scrape with, newest first.
+
+        Pass a
+        profile's `id` to `POST /web/scrape` as `sharedParams.profile.profileId` to
+        scrape as that user.
 
         Args:
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
@@ -93,7 +94,7 @@ class ProfilesResource(SyncAPIResource):
 
 
 class AsyncProfilesResource(AsyncAPIResource):
-    """List the authenticated browser profiles your organization created."""
+    """See the saved sign-ins your organization can scrape with."""
 
     @cached_property
     def with_raw_response(self) -> AsyncProfilesResourceWithRawResponse:
@@ -126,10 +127,11 @@ class AsyncProfilesResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ProfileListResponse:
-        """
-        List the browser profiles your organization saved through `POST /web/scrape`,
-        newest first. Pass a profile `id` as `sharedParams.profile.profileId` to scrape
-        as that signed-in user.
+        """See every saved sign-in your organization can scrape with, newest first.
+
+        Pass a
+        profile's `id` to `POST /web/scrape` as `sharedParams.profile.profileId` to
+        scrape as that user.
 
         Args:
           cursor: Cursor from the previous page's `next_cursor`. Omit for the first page.
