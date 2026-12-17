@@ -158,7 +158,7 @@ class DataOkResultChangesData(BaseModel):
 
 class DataOkResultChanges(BaseModel):
     """
-    Whether the page's content changed since your last scrape with the same content options.
+    Whether the page's content changed since your last scrape with the same content options. If the page appears incomplete, `changes` can fail with `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is preserved. Retry the scrape.
     """
 
     data: Optional[DataOkResultChangesData] = None
@@ -703,7 +703,9 @@ class DataOkResult(BaseModel):
     changes: DataOkResultChanges
     """
     Whether the page's content changed since your last scrape with the same content
-    options.
+    options. If the page appears incomplete, `changes` can fail with
+    `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+    preserved. Retry the scrape.
     """
 
     highlights: DataOkResultHighlights
@@ -893,7 +895,7 @@ class DataErrorResultChangesData(BaseModel):
 
 class DataErrorResultChanges(BaseModel):
     """
-    Whether the page's content changed since your last scrape with the same content options.
+    Whether the page's content changed since your last scrape with the same content options. If the page appears incomplete, `changes` can fail with `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is preserved. Retry the scrape.
     """
 
     data: Optional[DataErrorResultChangesData] = None
@@ -1438,7 +1440,9 @@ class DataErrorResult(BaseModel):
     changes: DataErrorResultChanges
     """
     Whether the page's content changed since your last scrape with the same content
-    options.
+    options. If the page appears incomplete, `changes` can fail with
+    `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+    preserved. Retry the scrape.
     """
 
     highlights: DataErrorResultHighlights

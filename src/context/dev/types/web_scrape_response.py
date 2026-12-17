@@ -125,7 +125,7 @@ class ChangesData(BaseModel):
 
 class Changes(BaseModel):
     """
-    Whether the page's content changed since your last scrape with the same content options.
+    Whether the page's content changed since your last scrape with the same content options. If the page appears incomplete, `changes` can fail with `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is preserved. Retry the scrape.
     """
 
     data: Optional[ChangesData] = None
@@ -668,7 +668,9 @@ class WebScrapeResponse(BaseModel):
     changes: Changes
     """
     Whether the page's content changed since your last scrape with the same content
-    options.
+    options. If the page appears incomplete, `changes` can fail with
+    `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+    preserved. Retry the scrape.
     """
 
     highlights: Highlights
