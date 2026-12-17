@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.63.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.62.1...v2.63.0) (2026-12-17)
+
+
+### Features
+
+* **news:** allow seven more publisher countries in search ([#4134](https://github.com/context-dot-dev/context-python-sdk/issues/4134)) ([652fead](https://github.com/context-dot-dev/context-python-sdk/commit/652fead25bebcd15e1d07dbc76664a55b0da5871))
+
+
+### Chores
+
+* **ml:** merge main and use shared TEI authentication for Modal ingestion ([652fead](https://github.com/context-dot-dev/context-python-sdk/commit/652fead25bebcd15e1d07dbc76664a55b0da5871))
+
+
+### Refactors
+
+* **scholar:** keep the ingestion deployment separate in the shared Modal script ([652fead](https://github.com/context-dot-dev/context-python-sdk/commit/652fead25bebcd15e1d07dbc76664a55b0da5871))
+
 ## [2.62.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.62.0...v2.62.1) (2026-12-17)
 
 
