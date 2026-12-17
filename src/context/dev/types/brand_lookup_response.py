@@ -15,6 +15,7 @@ __all__ = [
     "BrandColors",
     "BrandColorsPalette",
     "BrandEmployees",
+    "BrandFavicon",
     "BrandFont",
     "BrandFontFace",
     "BrandIcon",
@@ -132,6 +133,22 @@ class BrandEmployees(BaseModel):
 
     min: Optional[int] = None
     """Lower bound of the headcount range."""
+
+
+class BrandFavicon(BaseModel):
+    """Icon browsers show in the tab of the brand's website.
+
+    `null` when the website has none of its own.
+    """
+
+    height: int
+    """Height, in pixels."""
+
+    url: str
+    """URL of the hosted image."""
+
+    width: int
+    """Width, in pixels."""
 
 
 class BrandFontFace(BaseModel):
@@ -929,6 +946,12 @@ class Brand(BaseModel):
 
     employees: BrandEmployees
     """Employee headcount."""
+
+    favicon: Optional[BrandFavicon] = None
+    """Icon browsers show in the tab of the brand's website.
+
+    `null` when the website has none of its own.
+    """
 
     fonts: List[BrandFont]
     """Fonts the website uses."""
