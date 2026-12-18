@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.63.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.63.0...v2.63.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **search:** improve quoted and OR queries, publication dates and company news ([#4190](https://github.com/context-dot-dev/context-python-sdk/issues/4190)) ([4eabdfd](https://github.com/context-dot-dev/context-python-sdk/commit/4eabdfd4440cfaa7a47a95fdbd8f99d94a9243f2))
+
 ## [2.63.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.62.1...v2.63.0) (2026-12-17)
 
 
