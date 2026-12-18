@@ -328,6 +328,12 @@ class FilterBy(TypedDict, total=False):
     date: FilterByDate
     """Publish date range, in epoch milliseconds. `from` must not be later than `to`."""
 
+    primary_only: Annotated[bool, PropertyInfo(alias="primaryOnly")]
+    """For company searches, return only articles with `match.level` set to `primary`.
+
+    Defaults to false.
+    """
+
     source_country: Annotated[
         List[
             Literal[
