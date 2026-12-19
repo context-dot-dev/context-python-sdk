@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.65.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.64.2...v2.65.0) (2026-12-19)
+
+
+### Features
+
+* **batch:** publish S3 delivery and organization defaults in OpenAPI and SDKs ([#4265](https://github.com/context-dot-dev/context-python-sdk/issues/4265)) ([6c41258](https://github.com/context-dot-dev/context-python-sdk/commit/6c41258970ddfad33407461612856576107547a3))
+* **scrape:** return every ad on amazon search pages with Amazon's ad, campaign and advertiser IDs ([#4246](https://github.com/context-dot-dev/context-python-sdk/issues/4246)) ([6c41258](https://github.com/context-dot-dev/context-python-sdk/commit/6c41258970ddfad33407461612856576107547a3))
+
 ## [2.64.2](https://github.com/context-dot-dev/context-python-sdk/compare/v2.64.1...v2.64.2) (2026-12-19)
 
 
