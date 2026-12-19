@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.64.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.64.0...v2.64.1) (2026-12-19)
+
+
+### Documentation
+
+* update the Context.dev Python SDK README banner ([5e4ec46](https://github.com/context-dot-dev/context-python-sdk/commit/5e4ec4660f3428ec3fa741d9181d43d16e619265))
+
 ## [2.64.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.63.1...v2.64.0) (2026-12-19)
 
 
