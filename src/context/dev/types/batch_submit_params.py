@@ -7,6 +7,7 @@ from typing_extensions import Literal, Required, Annotated, TypeAlias, TypedDict
 
 from .._types import SequenceNotStr
 from .._utils import PropertyInfo
+from .storage_param import StorageParam
 from .retry_config_param import RetryConfigParam
 
 __all__ = [
@@ -171,6 +172,15 @@ class BatchSubmitParams(TypedDict, total=False):
 
     A URL must pass all of them. Access policies must be enabled for your
     organization.
+    """
+
+    storage: StorageParam
+    """Amazon S3 destination for batch results.
+
+    Allow the Context.dev delivery role to use `s3:PutObject` on the prefix only
+    when `aws:PrincipalTag/organization_id` equals your Context.dev organization ID.
+    Results remain available from `GET /batch/{batch_id}/results` even if an upload
+    fails.
     """
 
     tags: SequenceNotStr[str]
@@ -588,9 +598,15 @@ class InputScrapeDataBatchUnifiedScrapeDataParseParamsPrebuiltParser(TypedDict, 
       postal code in that marketplace. Prices come back in the marketplace's
       currency. Returns ranked results in `data.organic` and sponsored product ads
       in `data.paid`, each with `pos`, `asin`, `title`, `url`, `price`, `currency`,
-      `rating`, `reviews_count`, `is_prime`, and `url_image`, plus `delivery_zip`,
-      `ads_rendered` (`false` when the page came back without sponsored results;
-      such pages are not billed), and `html` (the localized raw page).
+      `rating`, `reviews_count`, `is_prime`, and `url_image`; paid results also
+      carry Amazon's `ad_id` and `placement` (such as `sp_atf`, top of search).
+      `data.ads` lists every other ad unit on the page in page order: Sponsored
+      Brands banners, Sponsored Brands videos, sponsored product carousels, and
+      display ads, each with `pos`, `type`, `placement`, `brand`, `headline`,
+      `campaign_id`, `ad_id`, `advertiser_id`, `video_url`, and the advertised
+      `products` in the result shape. Also returns `delivery_zip`, `ads_rendered`
+      (`false` when the page came back without any ads; such pages are not billed),
+      and `html` (the localized raw page).
     - `amazon-product`: Amazon product URLs on amazon.com, amazon.ca, amazon.co.uk,
       or amazon.de (`amazon.com/dp/{ASIN}`); the optional `zip` localizes price,
       availability, and delivery to a delivery ZIP or postal code in that
@@ -2325,9 +2341,15 @@ class InputCrawlDataBatchUnifiedCrawlDataParseParamsPrebuiltParser(TypedDict, to
       postal code in that marketplace. Prices come back in the marketplace's
       currency. Returns ranked results in `data.organic` and sponsored product ads
       in `data.paid`, each with `pos`, `asin`, `title`, `url`, `price`, `currency`,
-      `rating`, `reviews_count`, `is_prime`, and `url_image`, plus `delivery_zip`,
-      `ads_rendered` (`false` when the page came back without sponsored results;
-      such pages are not billed), and `html` (the localized raw page).
+      `rating`, `reviews_count`, `is_prime`, and `url_image`; paid results also
+      carry Amazon's `ad_id` and `placement` (such as `sp_atf`, top of search).
+      `data.ads` lists every other ad unit on the page in page order: Sponsored
+      Brands banners, Sponsored Brands videos, sponsored product carousels, and
+      display ads, each with `pos`, `type`, `placement`, `brand`, `headline`,
+      `campaign_id`, `ad_id`, `advertiser_id`, `video_url`, and the advertised
+      `products` in the result shape. Also returns `delivery_zip`, `ads_rendered`
+      (`false` when the page came back without any ads; such pages are not billed),
+      and `html` (the localized raw page).
     - `amazon-product`: Amazon product URLs on amazon.com, amazon.ca, amazon.co.uk,
       or amazon.de (`amazon.com/dp/{ASIN}`); the optional `zip` localizes price,
       availability, and delivery to a delivery ZIP or postal code in that

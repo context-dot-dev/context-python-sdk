@@ -7,7 +7,7 @@ from typing_extensions import Literal
 
 import httpx
 
-from ..types import batch_list_params, batch_submit_params, batch_get_results_params
+from ..types import batch_list_params, batch_submit_params, batch_get_results_params, batch_set_storage_params
 from .._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from .._utils import path_template, maybe_transform, strip_not_given, async_maybe_transform
 from .._compat import cached_property
@@ -19,12 +19,15 @@ from .._response import (
     async_to_streamed_response_wrapper,
 )
 from .._base_client import make_request_options
+from ..types.storage_param import StorageParam
 from ..types.batch_list_response import BatchListResponse
 from ..types.batch_cancel_response import BatchCancelResponse
 from ..types.batch_delete_response import BatchDeleteResponse
 from ..types.batch_submit_response import BatchSubmitResponse
 from ..types.batch_retrieve_response import BatchRetrieveResponse
 from ..types.batch_get_results_response import BatchGetResultsResponse
+from ..types.batch_set_storage_response import BatchSetStorageResponse
+from ..types.batch_clear_storage_response import BatchClearStorageResponse
 
 __all__ = ["BatchResource", "AsyncBatchResource"]
 
@@ -226,6 +229,30 @@ class BatchResource(SyncAPIResource):
             cast_to=BatchCancelResponse,
         )
 
+    def clear_storage(
+        self,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BatchClearStorageResponse:
+        """Remove the organization default.
+
+        Batches can still specify their own `storage`.
+        This leaves files in S3 and destinations for already prepared batches unchanged.
+        Requires `batches:write`.
+        """
+        return self._delete(
+            "/batch/storage",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=BatchClearStorageResponse,
+        )
+
     def get_results(
         self,
         batch_id: str,
@@ -279,11 +306,61 @@ class BatchResource(SyncAPIResource):
             cast_to=BatchGetResultsResponse,
         )
 
+    def set_storage(
+        self,
+        *,
+        type: Literal["s3"],
+        url: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BatchSetStorageResponse:
+        """Save or replace the S3 destination for batches in your organization.
+
+        Context.dev
+        writes `.context-dev-write-check` under the prefix before saving. Batches
+        without an explicit `storage` use this default when prepared. Requires
+        `batches:write`.
+
+        Args:
+          type: Destination service for batch result files.
+
+          url: S3 bucket and optional prefix. Each gzipped NDJSON file is written under the
+              batch ID, for example
+              `s3://my-bucket/context-dev/batch_9f2c8a/part-0.ndjson.gz`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._put(
+            "/batch/storage",
+            body=maybe_transform(
+                {
+                    "type": type,
+                    "url": url,
+                },
+                batch_set_storage_params.BatchSetStorageParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=BatchSetStorageResponse,
+        )
+
     def submit(
         self,
         *,
         input: batch_submit_params.Input,
         policies: SequenceNotStr[str] | Omit = omit,
+        storage: StorageParam | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         webhook: batch_submit_params.Webhook | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -298,6 +375,10 @@ class BatchResource(SyncAPIResource):
         Scrape up to 100,000 URLs or crawl a whole site in one request, with every
         Scrape Anything format. Get a webhook when it's done.
 
+        Pass `storage` to send results to S3 for this batch only. It overrides the
+        organization default set with `PUT /batch/storage`. If S3 refuses the test
+        write, submission returns 400. Omit `storage` to use the default, if configured.
+
         Pass `webhook` to get notified, or track progress with `GET /batch/{batch_id}`.
         URLs and credits are checked after the batch is accepted, so a batch that fails
         those checks ends as `failed` with a `failure` code.
@@ -307,6 +388,11 @@ class BatchResource(SyncAPIResource):
 
           policies: IDs of access policies to apply to every page. A URL must pass all of them.
               Access policies must be enabled for your organization.
+
+          storage: Amazon S3 destination for batch results. Allow the Context.dev delivery role to
+              use `s3:PutObject` on the prefix only when `aws:PrincipalTag/organization_id`
+              equals your Context.dev organization ID. Results remain available from
+              `GET /batch/{batch_id}/results` even if an upload fails.
 
           tags: Tags to store on the batch. Filter `GET /batch/list` by them later.
 
@@ -331,6 +417,7 @@ class BatchResource(SyncAPIResource):
                 {
                     "input": input,
                     "policies": policies,
+                    "storage": storage,
                     "tags": tags,
                     "webhook": webhook,
                 },
@@ -540,6 +627,30 @@ class AsyncBatchResource(AsyncAPIResource):
             cast_to=BatchCancelResponse,
         )
 
+    async def clear_storage(
+        self,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BatchClearStorageResponse:
+        """Remove the organization default.
+
+        Batches can still specify their own `storage`.
+        This leaves files in S3 and destinations for already prepared batches unchanged.
+        Requires `batches:write`.
+        """
+        return await self._delete(
+            "/batch/storage",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=BatchClearStorageResponse,
+        )
+
     async def get_results(
         self,
         batch_id: str,
@@ -593,11 +704,61 @@ class AsyncBatchResource(AsyncAPIResource):
             cast_to=BatchGetResultsResponse,
         )
 
+    async def set_storage(
+        self,
+        *,
+        type: Literal["s3"],
+        url: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BatchSetStorageResponse:
+        """Save or replace the S3 destination for batches in your organization.
+
+        Context.dev
+        writes `.context-dev-write-check` under the prefix before saving. Batches
+        without an explicit `storage` use this default when prepared. Requires
+        `batches:write`.
+
+        Args:
+          type: Destination service for batch result files.
+
+          url: S3 bucket and optional prefix. Each gzipped NDJSON file is written under the
+              batch ID, for example
+              `s3://my-bucket/context-dev/batch_9f2c8a/part-0.ndjson.gz`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._put(
+            "/batch/storage",
+            body=await async_maybe_transform(
+                {
+                    "type": type,
+                    "url": url,
+                },
+                batch_set_storage_params.BatchSetStorageParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=BatchSetStorageResponse,
+        )
+
     async def submit(
         self,
         *,
         input: batch_submit_params.Input,
         policies: SequenceNotStr[str] | Omit = omit,
+        storage: StorageParam | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         webhook: batch_submit_params.Webhook | Omit = omit,
         idempotency_key: str | Omit = omit,
@@ -612,6 +773,10 @@ class AsyncBatchResource(AsyncAPIResource):
         Scrape up to 100,000 URLs or crawl a whole site in one request, with every
         Scrape Anything format. Get a webhook when it's done.
 
+        Pass `storage` to send results to S3 for this batch only. It overrides the
+        organization default set with `PUT /batch/storage`. If S3 refuses the test
+        write, submission returns 400. Omit `storage` to use the default, if configured.
+
         Pass `webhook` to get notified, or track progress with `GET /batch/{batch_id}`.
         URLs and credits are checked after the batch is accepted, so a batch that fails
         those checks ends as `failed` with a `failure` code.
@@ -621,6 +786,11 @@ class AsyncBatchResource(AsyncAPIResource):
 
           policies: IDs of access policies to apply to every page. A URL must pass all of them.
               Access policies must be enabled for your organization.
+
+          storage: Amazon S3 destination for batch results. Allow the Context.dev delivery role to
+              use `s3:PutObject` on the prefix only when `aws:PrincipalTag/organization_id`
+              equals your Context.dev organization ID. Results remain available from
+              `GET /batch/{batch_id}/results` even if an upload fails.
 
           tags: Tags to store on the batch. Filter `GET /batch/list` by them later.
 
@@ -645,6 +815,7 @@ class AsyncBatchResource(AsyncAPIResource):
                 {
                     "input": input,
                     "policies": policies,
+                    "storage": storage,
                     "tags": tags,
                     "webhook": webhook,
                 },
@@ -673,8 +844,14 @@ class BatchResourceWithRawResponse:
         self.cancel = to_raw_response_wrapper(
             batch.cancel,
         )
+        self.clear_storage = to_raw_response_wrapper(
+            batch.clear_storage,
+        )
         self.get_results = to_raw_response_wrapper(
             batch.get_results,
+        )
+        self.set_storage = to_raw_response_wrapper(
+            batch.set_storage,
         )
         self.submit = to_raw_response_wrapper(
             batch.submit,
@@ -697,8 +874,14 @@ class AsyncBatchResourceWithRawResponse:
         self.cancel = async_to_raw_response_wrapper(
             batch.cancel,
         )
+        self.clear_storage = async_to_raw_response_wrapper(
+            batch.clear_storage,
+        )
         self.get_results = async_to_raw_response_wrapper(
             batch.get_results,
+        )
+        self.set_storage = async_to_raw_response_wrapper(
+            batch.set_storage,
         )
         self.submit = async_to_raw_response_wrapper(
             batch.submit,
@@ -721,8 +904,14 @@ class BatchResourceWithStreamingResponse:
         self.cancel = to_streamed_response_wrapper(
             batch.cancel,
         )
+        self.clear_storage = to_streamed_response_wrapper(
+            batch.clear_storage,
+        )
         self.get_results = to_streamed_response_wrapper(
             batch.get_results,
+        )
+        self.set_storage = to_streamed_response_wrapper(
+            batch.set_storage,
         )
         self.submit = to_streamed_response_wrapper(
             batch.submit,
@@ -745,8 +934,14 @@ class AsyncBatchResourceWithStreamingResponse:
         self.cancel = async_to_streamed_response_wrapper(
             batch.cancel,
         )
+        self.clear_storage = async_to_streamed_response_wrapper(
+            batch.clear_storage,
+        )
         self.get_results = async_to_streamed_response_wrapper(
             batch.get_results,
+        )
+        self.set_storage = async_to_streamed_response_wrapper(
+            batch.set_storage,
         )
         self.submit = async_to_streamed_response_wrapper(
             batch.submit,

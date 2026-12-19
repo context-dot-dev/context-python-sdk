@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from .intake import Intake as Intake
 from .failure import Failure as Failure
+from .storage import Storage as Storage
 from .logo_asset import LogoAsset as LogoAsset
 from .retry_config import RetryConfig as RetryConfig
+from .storage_param import StorageParam as StorageParam
 from .crawl_controls import CrawlControls as CrawlControls
 from .log_list_params import LogListParams as LogListParams
 from .search_response import SearchResponse as SearchResponse
@@ -60,15 +62,18 @@ from .utility_prefetch_params import UtilityPrefetchParams as UtilityPrefetchPar
 from .web_screenshot_response import WebScreenshotResponse as WebScreenshotResponse
 from .web_web_crawl_md_params import WebWebCrawlMdParams as WebWebCrawlMdParams
 from .batch_get_results_params import BatchGetResultsParams as BatchGetResultsParams
+from .batch_set_storage_params import BatchSetStorageParams as BatchSetStorageParams
 from .feedback_submit_response import FeedbackSubmitResponse as FeedbackSubmitResponse
 from .monitor_list_runs_params import MonitorListRunsParams as MonitorListRunsParams
 from .monitor_retrieve_response import MonitorRetrieveResponse as MonitorRetrieveResponse
 from .utility_prefetch_response import UtilityPrefetchResponse as UtilityPrefetchResponse
 from .web_web_crawl_md_response import WebWebCrawlMdResponse as WebWebCrawlMdResponse
 from .batch_get_results_response import BatchGetResultsResponse as BatchGetResultsResponse
+from .batch_set_storage_response import BatchSetStorageResponse as BatchSetStorageResponse
 from .monitor_list_runs_response import MonitorListRunsResponse as MonitorListRunsResponse
 from .monitor_get_limits_response import MonitorGetLimitsResponse as MonitorGetLimitsResponse
 from .monitor_list_changes_params import MonitorListChangesParams as MonitorListChangesParams
+from .batch_clear_storage_response import BatchClearStorageResponse as BatchClearStorageResponse
 from .industry_retrieve_sic_params import IndustryRetrieveSicParams as IndustryRetrieveSicParams
 from .monitor_list_changes_response import MonitorListChangesResponse as MonitorListChangesResponse
 from .monitor_retrieve_run_response import MonitorRetrieveRunResponse as MonitorRetrieveRunResponse

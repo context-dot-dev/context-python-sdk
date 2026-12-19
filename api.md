@@ -143,6 +143,7 @@ Types:
 
 ```python
 from context.dev.types import (
+    Storage,
     PageErrorCount,
     Failure,
     CrawlControls,
@@ -151,7 +152,9 @@ from context.dev.types import (
     BatchListResponse,
     BatchDeleteResponse,
     BatchCancelResponse,
+    BatchClearStorageResponse,
     BatchGetResultsResponse,
+    BatchSetStorageResponse,
     BatchSubmitResponse,
 )
 ```
@@ -162,7 +165,9 @@ Methods:
 - <code title="get /batch/list">client.batch.<a href="./src/context/dev/resources/batch.py">list</a>(\*\*<a href="src/context/dev/types/batch_list_params.py">params</a>) -> <a href="./src/context/dev/types/batch_list_response.py">BatchListResponse</a></code>
 - <code title="delete /batch/{batch_id}">client.batch.<a href="./src/context/dev/resources/batch.py">delete</a>(batch_id) -> <a href="./src/context/dev/types/batch_delete_response.py">BatchDeleteResponse</a></code>
 - <code title="post /batch/{batch_id}/cancel">client.batch.<a href="./src/context/dev/resources/batch.py">cancel</a>(batch_id) -> <a href="./src/context/dev/types/batch_cancel_response.py">BatchCancelResponse</a></code>
+- <code title="delete /batch/storage">client.batch.<a href="./src/context/dev/resources/batch.py">clear_storage</a>() -> <a href="./src/context/dev/types/batch_clear_storage_response.py">BatchClearStorageResponse</a></code>
 - <code title="get /batch/{batch_id}/results">client.batch.<a href="./src/context/dev/resources/batch.py">get_results</a>(batch_id, \*\*<a href="src/context/dev/types/batch_get_results_params.py">params</a>) -> <a href="./src/context/dev/types/batch_get_results_response.py">BatchGetResultsResponse</a></code>
+- <code title="put /batch/storage">client.batch.<a href="./src/context/dev/resources/batch.py">set_storage</a>(\*\*<a href="src/context/dev/types/batch_set_storage_params.py">params</a>) -> <a href="./src/context/dev/types/batch_set_storage_response.py">BatchSetStorageResponse</a></code>
 - <code title="post /batch/submit">client.batch.<a href="./src/context/dev/resources/batch.py">submit</a>(\*\*<a href="src/context/dev/types/batch_submit_params.py">params</a>) -> <a href="./src/context/dev/types/batch_submit_response.py">BatchSubmitResponse</a></code>
 
 # Webhooks

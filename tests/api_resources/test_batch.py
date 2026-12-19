@@ -16,6 +16,8 @@ from context.dev.types import (
     BatchSubmitResponse,
     BatchRetrieveResponse,
     BatchGetResultsResponse,
+    BatchSetStorageResponse,
+    BatchClearStorageResponse,
 )
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -193,6 +195,34 @@ class TestBatch:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_clear_storage(self, client: ContextDev) -> None:
+        batch = client.batch.clear_storage()
+        assert_matches_type(BatchClearStorageResponse, batch, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_clear_storage(self, client: ContextDev) -> None:
+        response = client.batch.with_raw_response.clear_storage()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        batch = response.parse()
+        assert_matches_type(BatchClearStorageResponse, batch, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_clear_storage(self, client: ContextDev) -> None:
+        with client.batch.with_streaming_response.clear_storage() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            batch = response.parse()
+            assert_matches_type(BatchClearStorageResponse, batch, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_method_get_results(self, client: ContextDev) -> None:
         batch = client.batch.get_results(
             batch_id="batch_9f2c8a",
@@ -242,6 +272,43 @@ class TestBatch:
             client.batch.with_raw_response.get_results(
                 batch_id="",
             )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_set_storage(self, client: ContextDev) -> None:
+        batch = client.batch.set_storage(
+            type="s3",
+            url="s3://my-bucket/context-dev/",
+        )
+        assert_matches_type(BatchSetStorageResponse, batch, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_set_storage(self, client: ContextDev) -> None:
+        response = client.batch.with_raw_response.set_storage(
+            type="s3",
+            url="s3://my-bucket/context-dev/",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        batch = response.parse()
+        assert_matches_type(BatchSetStorageResponse, batch, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_set_storage(self, client: ContextDev) -> None:
+        with client.batch.with_streaming_response.set_storage(
+            type="s3",
+            url="s3://my-bucket/context-dev/",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            batch = response.parse()
+            assert_matches_type(BatchSetStorageResponse, batch, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -391,6 +458,10 @@ class TestBatch:
                 "mode": "scrape",
             },
             policies=["pol_3f9c2a7e5b8d4c1f9a6e0b2d7c4f8a1e"],
+            storage={
+                "type": "s3",
+                "url": "s3://my-bucket/context-dev/",
+            },
             tags=["docs", "competitor"],
             webhook={
                 "url": "https://example.com",
@@ -619,6 +690,34 @@ class TestAsyncBatch:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    async def test_method_clear_storage(self, async_client: AsyncContextDev) -> None:
+        batch = await async_client.batch.clear_storage()
+        assert_matches_type(BatchClearStorageResponse, batch, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_clear_storage(self, async_client: AsyncContextDev) -> None:
+        response = await async_client.batch.with_raw_response.clear_storage()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        batch = await response.parse()
+        assert_matches_type(BatchClearStorageResponse, batch, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_clear_storage(self, async_client: AsyncContextDev) -> None:
+        async with async_client.batch.with_streaming_response.clear_storage() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            batch = await response.parse()
+            assert_matches_type(BatchClearStorageResponse, batch, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     async def test_method_get_results(self, async_client: AsyncContextDev) -> None:
         batch = await async_client.batch.get_results(
             batch_id="batch_9f2c8a",
@@ -668,6 +767,43 @@ class TestAsyncBatch:
             await async_client.batch.with_raw_response.get_results(
                 batch_id="",
             )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_set_storage(self, async_client: AsyncContextDev) -> None:
+        batch = await async_client.batch.set_storage(
+            type="s3",
+            url="s3://my-bucket/context-dev/",
+        )
+        assert_matches_type(BatchSetStorageResponse, batch, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_set_storage(self, async_client: AsyncContextDev) -> None:
+        response = await async_client.batch.with_raw_response.set_storage(
+            type="s3",
+            url="s3://my-bucket/context-dev/",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        batch = await response.parse()
+        assert_matches_type(BatchSetStorageResponse, batch, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_set_storage(self, async_client: AsyncContextDev) -> None:
+        async with async_client.batch.with_streaming_response.set_storage(
+            type="s3",
+            url="s3://my-bucket/context-dev/",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            batch = await response.parse()
+            assert_matches_type(BatchSetStorageResponse, batch, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -817,6 +953,10 @@ class TestAsyncBatch:
                 "mode": "scrape",
             },
             policies=["pol_3f9c2a7e5b8d4c1f9a6e0b2d7c4f8a1e"],
+            storage={
+                "type": "s3",
+                "url": "s3://my-bucket/context-dev/",
+            },
             tags=["docs", "competitor"],
             webhook={
                 "url": "https://example.com",
