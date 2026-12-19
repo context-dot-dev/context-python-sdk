@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.65.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.65.0...v2.65.1) (2026-12-19)
+
+
+### Documentation
+
+* center README badges and reorder social links ([bff2f7e](https://github.com/context-dot-dev/context-python-sdk/commit/bff2f7e2dd141c2d4a399c7ed1d0f4176227567d))
+* fit all three README links on narrow mobile screens ([2a66428](https://github.com/context-dot-dev/context-python-sdk/commit/2a66428bd825a9a469c01e6e1a7d3e1f63b4947e))
+* refresh README badges and add Context.dev and social links ([bb06dd7](https://github.com/context-dot-dev/context-python-sdk/commit/bb06dd7d50ab2330355d660dc391ac1925690945))
+
 ## [2.65.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.64.2...v2.65.0) (2026-12-19)
 
 
