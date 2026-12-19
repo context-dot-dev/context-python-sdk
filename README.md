@@ -1,4 +1,4 @@
-# Context.dev Python SDK API library
+# [![Context.dev Python SDK](https://raw.githubusercontent.com/context-dot-dev/context-python-sdk/main/docs/assets/context-dev-python-sdk.png)](https://www.context.dev/)
 
 <!-- prettier-ignore -->
 [![PyPI version](https://img.shields.io/pypi/v/context.dev.svg?label=pypi%20(stable))](https://pypi.org/project/context.dev/)
