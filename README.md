@@ -19,7 +19,7 @@ python -m pip install context.dev
 
 You can try Scrape and Search without an API key. These requests are free and rate limited. For the other examples, [get an API key](https://www.context.dev/dashboard/api-keys) and set `CONTEXT_DEV_API_KEY` on your server. The SDK reads it automatically.
 
-Save any example as `example.py` and run `python example.py`. For async code, use `AsyncContextDev` and await each API call.
+Save any example as `example.py` and run `python example.py`. Use `ContextDev` in synchronous code or [`AsyncContextDev` with asyncio](#async-usage).
 
 ### Scrape
 
@@ -37,6 +37,50 @@ print(page.markdown.data)
 ```
 
 `page.url` is the final URL after redirects. Each requested format has its own `success` flag. If `page.is_partial` is true, check each format’s `error_code` and `message` before using its data.
+
+#### Async usage
+
+`AsyncContextDev` exposes the same methods as `ContextDev`. Await each call and reuse the client across requests. The `async with` block closes its connections when you finish.
+
+```python
+import asyncio
+
+from context.dev import AsyncContextDev
+
+
+async def main() -> None:
+    async with AsyncContextDev() as client:
+        page = await client.web.scrape(
+            url="https://example.com",
+            formats={"markdown": True},
+        )
+        if not page.markdown.success:
+            raise RuntimeError(page.markdown.message)
+        print(page.markdown.data)
+
+
+asyncio.run(main())
+```
+
+In a notebook with a running event loop, replace `asyncio.run(main())` with `await main()`. For synchronous code, `with ContextDev() as client:` also closes connections on exit.
+
+<details>
+<summary>Use aiohttp instead of the default HTTPX client</summary>
+
+Run `python -m pip install "context.dev[aiohttp]"`, import `DefaultAioHttpClient` from `context.dev`, and pass `http_client=DefaultAioHttpClient()` to `AsyncContextDev` inside `main()`.
+
+</details>
+
+<details>
+<summary>Python types, response headers, and exceptions</summary>
+
+- Nested parameters are `TypedDict` values. Use snake_case keys, for example `shared_params={"main_content_only": True}`.
+- Responses are Pydantic models. Use `page.to_dict()` or `page.to_json()` to serialize a response. When a field such as `page.markdown.data` is `None`, check `"data" in page.markdown.model_fields_set` to distinguish an explicit null from an omitted field.
+- To inspect HTTP headers, call `client.web.with_raw_response.scrape(...)`. Read `response.headers` and use `response.parse()` to get the page. With the async client, await both the request and `response.parse()`.
+- Catch `context.dev.APIConnectionError` for transport failures and `context.dev.APIStatusError` for HTTP errors. The latter exposes `status_code` and `response`.
+- Both clients accept `timeout` in seconds or an `httpx.Timeout`. The defaults are 120 seconds with a 5-second connect timeout and two retries for transient failures. Use `client.with_options(max_retries=0).web.scrape(...)` to disable retries for a call.
+
+</details>
 
 ### Search
 
