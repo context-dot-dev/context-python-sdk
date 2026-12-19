@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.64.2](https://github.com/context-dot-dev/context-python-sdk/compare/v2.64.1...v2.64.2) (2026-12-19)
+
+
+### Documentation
+
+* adopt the TypeScript README format and license the SDK under MIT ([cb34cd1](https://github.com/context-dot-dev/context-python-sdk/commit/cb34cd1ffd8b449b012d8107892a2dd8950c33ee))
+* direct security reports to security@context.dev ([50f6a5a](https://github.com/context-dot-dev/context-python-sdk/commit/50f6a5a21d5164f613b074ff270fcd2fb912bdb6))
+* restore asyncio and aiohttp examples with Python client guidance ([dd7889f](https://github.com/context-dot-dev/context-python-sdk/commit/dd7889fa34c581895105b85283c732f2c54889da))
+
 ## [2.64.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.64.0...v2.64.1) (2026-12-19)
 
 
