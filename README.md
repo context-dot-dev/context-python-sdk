@@ -3,478 +3,181 @@
 <!-- prettier-ignore -->
 [![PyPI version](https://img.shields.io/pypi/v/context.dev.svg?label=pypi%20(stable))](https://pypi.org/project/context.dev/)
 
-Context.dev is a web scraping API for AI agents and LLMs. This SDK turns any URL into clean, LLM-ready markdown, crawls whole sites, searches the web, takes screenshots and extracts structured JSON against a schema you define, all with one API key. Proxies, JavaScript rendering and anti-bot handling run on Context.dev's side, so there is no headless browser to host.
+Context.dev lets AI agents search the live web, read pages as Markdown, and get answers with sources. Every web page scrape includes JavaScript rendering, stealth mode, and automatic proxy selection at no extra charge. Context.dev reports a [99.96% scrape success rate](https://www.context.dev/).
 
-## Documentation
-
-The REST API documentation can be found on [docs.context.dev](https://docs.context.dev/). The full API of this library can be found in [api.md](api.md).
+This is the official Python SDK. Use it to scrape a single page, map a site, look up brand assets, monitor changes, or crawl and scrape pages in batches.
 
 ## Installation
 
+With Python 3.9 or later, run this command in your project directory.
+
 ```sh
-# install from PyPI
-pip install context.dev
+python -m pip install context.dev
 ```
 
 ## Usage
 
-Set `CONTEXT_DEV_API_KEY` to your API key; the client reads it automatically.
+You can try Scrape and Search without an API key. These requests are free and rate limited. For the other examples, [get an API key](https://www.context.dev/dashboard/api-keys) and set `CONTEXT_DEV_API_KEY` on your server. The SDK reads it automatically.
 
-### Scrape markdown and HTML
+Save any example as `example.py` and run `python example.py`. For async code, use `AsyncContextDev` and await each API call.
 
-The full API of this library can be found in [api.md](api.md).
+### Scrape
+
+[Read a page](https://docs.context.dev/api-reference/web-scraping/scrape) as Markdown. Replace `https://example.com` with the URL you want to read.
 
 ```python
 from context.dev import ContextDev
 
 client = ContextDev()
+page = client.web.scrape(url="https://example.com", formats={"markdown": True})
 
-page = client.web.scrape(
-    url="https://example.com",
-    formats={"markdown": True, "html": True},
-)
+if not page.markdown.success:
+    raise RuntimeError(page.markdown.message)
 print(page.markdown.data)
-print(page.html.data)
 ```
 
-### Extract structured JSON
+`page.url` is the final URL after redirects. Each requested format has its own `success` flag. If `page.is_partial` is true, check each format’s `error_code` and `message` before using its data.
+
+### Search
+
+[Search the web](https://docs.context.dev/api-reference/web-scraping/search) for up to three pages on MDN. Without a key, you can request up to 10 web results.
 
 ```python
 from context.dev import ContextDev
 
 client = ContextDev()
+search = client.search(
+    query="MDN AbortController",
+    index={"id": "web", "include_domains": ["developer.mozilla.org"]},
+    limit=3,
+)
 
-page = client.web.scrape(
-    url="https://example.com",
-    formats={"json": True},
-    json_params={
-        "schema": {
-            "type": "object",
-            "properties": {
-                "title": {"type": ["string", "null"]},
-                "description": {"type": ["string", "null"]},
+for result in search.results:
+    print(result.title, result.url)
+```
+
+Results are ranked by relevance. To verify a claim, pass the result’s `url` to [Scrape](#scrape) and read the supporting passage.
+
+### Map
+
+[Discover URLs](https://docs.context.dev/api-reference/web-scraping/map) on one domain. Use `max_links` to limit the number of links returned.
+
+```python
+from context.dev import ContextDev
+
+client = ContextDev()
+site = client.web.map_urls(domain="docs.context.dev", max_links=10)
+if site.partial:
+    print("The map is incomplete.")
+for link in site.urls:
+    print(link.url, link.title)
+```
+
+Page titles can be missing. To read selected URLs, pass them to [Batch scrape](#batch-scrape).
+
+### Answer
+
+[Research a question](https://docs.context.dev/api-reference/web-extraction/answers) across sources. Give `json_format` an example of the output you want.
+
+```python
+from context.dev import ContextDev
+
+client = ContextDev()
+answer = client.web.answers(
+    task="Which Python versions does the Context.dev SDK support? Use docs.context.dev.",
+    json_format={"minimum_python_version": ""},
+    mode="fast",
+)
+
+if answer.partial:
+    print("The answer is incomplete.")
+print(answer.json_content, answer.sources)
+```
+
+Missing values can be `None`. Check the listed sources before citing a specific claim.
+
+### Brand
+
+[Look up a company](https://docs.context.dev/api-reference/brand-intelligence/brand) by domain to get its name, logos, and colors.
+
+```python
+from context.dev import ContextDev
+
+client = ContextDev()
+result = client.brand.lookup(type="by_domain", domain="stripe.com")
+if result.partial:
+    print("Some brand fields may be missing.")
+print(result.brand.name, result.brand.logos, result.brand.colors)
+```
+
+For a company name, use `client.brand.lookup(type="by_name", name="Stripe")`.
+
+### Monitor
+
+[Watch a page](https://docs.context.dev/api-reference/monitors/create) for changes. **Running this example starts a recurring daily check that can consume credits.** The first run records a baseline.
+
+```python
+from context.dev import ContextDev
+
+client = ContextDev()
+monitor = client.monitors.create(
+    name="Context.dev pricing",
+    target={"type": "page", "url": "https://www.context.dev/pricing"},
+    schedule={"type": "interval", "frequency": 1, "unit": "days"},
+)
+print(monitor.id, monitor.status)
+```
+
+Save `monitor.id`. Read changes with `client.monitors.list_changes(monitor.id)` or pause checks with `client.monitors.update(monitor.id, status="paused")`.
+
+### Batch crawl
+
+Start with one URL and [follow links in the background](https://docs.context.dev/api-reference/batches/submit). This example fetches up to five pages, at most one link away from the starting page.
+
+```python
+from context.dev import ContextDev
+
+client = ContextDev()
+batch = client.batch.submit(
+    input={
+        "mode": "crawl",
+        "data": {
+            "source": {
+                "type": "start_url",
+                "url": "https://docs.context.dev",
+                "controls": {"max_urls": 5, "max_depth": 1},
             },
-            "required": ["title", "description"],
-            "additionalProperties": False,
+            "formats": {"markdown": True},
         },
-    },
+    }
 )
-print(page.json_.data)
+print(batch.id, batch.status)
 ```
 
-### Extract relevant highlights
+`max_urls` sets the page budget. Context.dev reserves credits for that many pages and refunds unused credits. Save `batch.id` to [check progress and read results](https://docs.context.dev/batches/results.md#check-status).
 
-Return the passages that answer a question about the page.
+### Batch scrape
+
+[Queue a list of known URLs](https://docs.context.dev/api-reference/batches/submit). The batch processes only the pages you supply.
 
 ```python
 from context.dev import ContextDev
 
 client = ContextDev()
-
-page = client.web.scrape(
-    url="https://example.com",
-    formats={"highlights": True},
-    highlights_params={"query": "What is this domain used for?"},
+batch = client.batch.submit(
+    input={
+        "mode": "scrape",
+        "data": {
+            "urls": [{"url": "https://example.com"}, {"url": "https://example.org"}],
+            "formats": {"markdown": True},
+        },
+    }
 )
-print(page.highlights.data)
+print(batch.id, batch.status)
 ```
 
-### Take a screenshot
+For either batch mode, check `client.batch.retrieve(batch.id)`. When `status` is `completed`, call `client.batch.get_results(batch.id)`. Read `data` for individual results and pass `next_cursor` as `cursor` to fetch the next page.
 
-The screenshot is returned as a base64 image data URL.
+---
 
-```python
-from context.dev import ContextDev
-
-client = ContextDev()
-
-page = client.web.scrape(
-    url="https://example.com",
-    formats={"screenshot": True},
-)
-print(page.screenshot.data)
-```
-
-## What you can do
-
-| Task | Method |
-| --- | --- |
-| Scrape a URL to markdown, HTML, JSON, highlights or a screenshot | `client.web.scrape` |
-| Crawl a site and get every page as markdown | `client.web.web_crawl_md` |
-| Map every URL on a domain | `client.web.map_urls` |
-| Search the web | `client.web.search` |
-| Take a screenshot of a page | `client.web.screenshot` |
-| Parse PDFs and documents | `client.parse.handle` |
-| Run thousands of URLs as a batch | `client.batch.submit` |
-| Watch a page for changes | `client.monitors.create` |
-| Look up a company's logo, colors and brand data | `client.brand.retrieve` |
-
-## Use it from an AI agent
-
-Context.dev also ships as a plugin for [Claude](https://github.com/context-dot-dev/claude-plugin), [Cursor](https://github.com/context-dot-dev/cursor-plugin) and [Gemini CLI](https://github.com/context-dot-dev/gemini-cli-context), and as tools for [LangChain](https://github.com/context-dot-dev/langchain-context) and [Haystack](https://github.com/context-dot-dev/context-haystack).
-
-While you can provide an `api_key` keyword argument,
-we recommend using [python-dotenv](https://pypi.org/project/python-dotenv/)
-to add `CONTEXT_DEV_API_KEY="My API Key"` to your `.env` file
-so that your API Key is not stored in source control.
-
-## Async usage
-
-Simply import `AsyncContextDev` instead of `ContextDev` and use `await` with each API call:
-
-```python
-import os
-import asyncio
-from context.dev import AsyncContextDev
-
-client = AsyncContextDev(
-    api_key=os.environ.get("CONTEXT_DEV_API_KEY"),  # This is the default and can be omitted
-)
-
-
-async def main() -> None:
-    page = await client.web.scrape(
-        url="https://example.com",
-        formats={"markdown": True},
-    )
-    print(page.markdown.data)
-
-
-asyncio.run(main())
-```
-
-Functionality between the synchronous and asynchronous clients is otherwise identical.
-
-### With aiohttp
-
-By default, the async client uses `httpx` for HTTP requests. However, for improved concurrency performance you may also use `aiohttp` as the HTTP backend.
-
-You can enable this by installing `aiohttp`:
-
-```sh
-# install from PyPI
-pip install context.dev[aiohttp]
-```
-
-Then you can enable it by instantiating the client with `http_client=DefaultAioHttpClient()`:
-
-```python
-import os
-import asyncio
-from context.dev import DefaultAioHttpClient
-from context.dev import AsyncContextDev
-
-
-async def main() -> None:
-    async with AsyncContextDev(
-        api_key=os.environ.get("CONTEXT_DEV_API_KEY"),  # This is the default and can be omitted
-        http_client=DefaultAioHttpClient(),
-    ) as client:
-        page = await client.web.scrape(
-            url="https://example.com",
-            formats={"markdown": True},
-        )
-        print(page.markdown.data)
-
-
-asyncio.run(main())
-```
-
-## Using types
-
-Nested request parameters are [TypedDicts](https://docs.python.org/3/library/typing.html#typing.TypedDict). Responses are [Pydantic models](https://docs.pydantic.dev) which also provide helper methods for things like:
-
-- Serializing back into JSON, `model.to_json()`
-- Converting to a dictionary, `model.to_dict()`
-
-Typed requests and responses provide autocomplete and documentation within your editor. If you would like to see type errors in VS Code to help catch bugs earlier, set `python.analysis.typeCheckingMode` to `basic`.
-
-## Nested params
-
-Nested parameters are dictionaries, typed using `TypedDict`, for example:
-
-```python
-from context.dev import ContextDev
-
-client = ContextDev()
-
-page = client.web.scrape(
-    url="https://example.com",
-    formats={"markdown": True},
-    timeout_opts={"milliseconds": 1000},
-)
-print(page.markdown.data)
-```
-
-## Handling errors
-
-When the library is unable to connect to the API (for example, due to network connection problems or a timeout), a subclass of `context.dev.APIConnectionError` is raised.
-
-When the API returns a non-success status code (that is, 4xx or 5xx
-response), a subclass of `context.dev.APIStatusError` is raised, containing `status_code` and `response` properties.
-
-All errors inherit from `context.dev.APIError`.
-
-```python
-import context.dev
-from context.dev import ContextDev
-
-client = ContextDev()
-
-try:
-    client.web.scrape(
-        url="https://example.com",
-        formats={"markdown": True},
-    )
-except context.dev.APIConnectionError as e:
-    print("The server could not be reached")
-    print(e.__cause__)  # an underlying Exception, likely raised within httpx.
-except context.dev.RateLimitError as e:
-    print("A 429 status code was received; we should back off a bit.")
-except context.dev.APIStatusError as e:
-    print("Another non-200-range status code was received")
-    print(e.status_code)
-    print(e.response)
-```
-
-Error codes are as follows:
-
-| Status Code | Error Type                 |
-| ----------- | -------------------------- |
-| 400         | `BadRequestError`          |
-| 401         | `AuthenticationError`      |
-| 403         | `PermissionDeniedError`    |
-| 404         | `NotFoundError`            |
-| 422         | `UnprocessableEntityError` |
-| 429         | `RateLimitError`           |
-| >=500       | `InternalServerError`      |
-| N/A         | `APIConnectionError`       |
-
-### Retries
-
-Certain errors are automatically retried 2 times by default, with a short exponential backoff.
-Connection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,
-429 Rate Limit, and >=500 Internal errors are all retried by default.
-
-You can use the `max_retries` option to configure or disable retry settings:
-
-```python
-from context.dev import ContextDev
-
-# Configure the default for all requests:
-client = ContextDev(
-    # default is 2
-    max_retries=0,
-)
-
-# Or, configure per-request:
-client.with_options(max_retries=5).web.scrape(
-    url="https://example.com",
-    formats={"markdown": True},
-)
-```
-
-### Timeouts
-
-By default requests time out after 2 minutes. You can configure this with a `timeout` option,
-which accepts a float or an [`httpx.Timeout`](https://www.python-httpx.org/advanced/timeouts/#fine-tuning-the-configuration) object:
-
-```python
-import httpx
-from context.dev import ContextDev
-
-# Configure the default for all requests:
-client = ContextDev(
-    # 20 seconds (default is 2 minutes)
-    timeout=20.0,
-)
-
-# More granular control:
-client = ContextDev(
-    timeout=httpx.Timeout(60.0, read=5.0, write=10.0, connect=2.0),
-)
-
-# Override per-request:
-client.with_options(timeout=5.0).web.scrape(
-    url="https://example.com",
-    formats={"markdown": True},
-)
-```
-
-On timeout, an `APITimeoutError` is thrown.
-
-Note that requests that time out are [retried twice by default](#retries).
-
-## Advanced
-
-### Logging
-
-We use the standard library [`logging`](https://docs.python.org/3/library/logging.html) module.
-
-You can enable logging by setting the environment variable `CONTEXT_DEV_LOG` to `info`.
-
-```shell
-$ export CONTEXT_DEV_LOG=info
-```
-
-Or to `debug` for more verbose logging.
-
-### How to tell whether `None` means `null` or missing
-
-In an API response, a field may be explicitly `null`, or missing entirely; in either case, its value is `None` in this library. You can differentiate the two cases with `.model_fields_set`:
-
-```py
-if response.my_field is None:
-  if 'my_field' not in response.model_fields_set:
-    print('Got json like {}, without a "my_field" key present at all.')
-  else:
-    print('Got json like {"my_field": null}.')
-```
-
-### Accessing raw response data (e.g. headers)
-
-The "raw" Response object can be accessed by prefixing `.with_raw_response.` to any HTTP method call, e.g.,
-
-```py
-from context.dev import ContextDev
-
-client = ContextDev()
-response = client.web.with_raw_response.scrape(
-    url="https://example.com",
-    formats={"markdown": True},
-)
-print(response.headers.get('X-My-Header'))
-
-page = response.parse()
-print(page.markdown.data)
-```
-
-These methods return an [`APIResponse`](https://github.com/context-dot-dev/context-python-sdk/tree/main/src/context/dev/_response.py) object.
-
-The async client returns an [`AsyncAPIResponse`](https://github.com/context-dot-dev/context-python-sdk/tree/main/src/context/dev/_response.py) with the same structure, the only difference being `await`able methods for reading the response content.
-
-#### `.with_streaming_response`
-
-The above interface eagerly reads the full response body when you make the request, which may not always be what you want.
-
-To stream the response body, use `.with_streaming_response` instead, which requires a context manager and only reads the response body once you call `.read()`, `.text()`, `.json()`, `.iter_bytes()`, `.iter_text()`, `.iter_lines()` or `.parse()`. In the async client, these are async methods.
-
-```python
-with client.web.with_streaming_response.scrape(
-    url="https://example.com",
-    formats={"markdown": True},
-) as response:
-    print(response.headers.get("X-My-Header"))
-
-    for line in response.iter_lines():
-        print(line)
-```
-
-The context manager is required so that the response will reliably be closed.
-
-### Making custom/undocumented requests
-
-This library is typed for convenient access to the documented API.
-
-If you need to access undocumented endpoints, params, or response properties, the library can still be used.
-
-#### Undocumented endpoints
-
-To make requests to undocumented endpoints, you can make requests using `client.get`, `client.post`, and other
-http verbs. Options on the client will be respected (such as retries) when making this request.
-
-```py
-import httpx
-
-response = client.post(
-    "/foo",
-    cast_to=httpx.Response,
-    body={"my_param": True},
-)
-
-print(response.headers.get("x-foo"))
-```
-
-#### Undocumented request params
-
-If you want to explicitly send an extra param, you can do so with the `extra_query`, `extra_body`, and `extra_headers` request
-options.
-
-#### Undocumented response properties
-
-To access undocumented response properties, you can access the extra fields like `response.unknown_prop`. You
-can also get all the extra fields on the Pydantic model as a dict with
-[`response.model_extra`](https://docs.pydantic.dev/latest/api/base_model/#pydantic.BaseModel.model_extra).
-
-### Configuring the HTTP client
-
-You can directly override the [httpx client](https://www.python-httpx.org/api/#client) to customize it for your use case, including:
-
-- Support for [proxies](https://www.python-httpx.org/advanced/proxies/)
-- Custom [transports](https://www.python-httpx.org/advanced/transports/)
-- Additional [advanced](https://www.python-httpx.org/advanced/clients/) functionality
-
-```python
-import httpx
-from context.dev import ContextDev, DefaultHttpxClient
-
-client = ContextDev(
-    # Or use the `CONTEXT_DEV_BASE_URL` env var
-    base_url="http://my.test.server.example.com:8083",
-    http_client=DefaultHttpxClient(
-        proxy="http://my.test.proxy.example.com",
-        transport=httpx.HTTPTransport(local_address="0.0.0.0"),
-    ),
-)
-```
-
-You can also customize the client on a per-request basis by using `with_options()`:
-
-```python
-client.with_options(http_client=DefaultHttpxClient(...))
-```
-
-### Managing HTTP resources
-
-By default the library closes underlying HTTP connections whenever the client is [garbage collected](https://docs.python.org/3/reference/datamodel.html#object.__del__). You can manually close the client using the `.close()` method if desired, or with a context manager that closes when exiting.
-
-```py
-from context.dev import ContextDev
-
-with ContextDev() as client:
-  # make requests here
-  ...
-
-# HTTP client is now closed
-```
-
-## Versioning
-
-This package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:
-
-1. Changes that only affect static types, without breaking runtime behavior.
-2. Changes to library internals which are technically public but not intended or documented for external use. _(Please open a GitHub issue to let us know if you are relying on such internals.)_
-3. Changes that we do not expect to impact the vast majority of users in practice.
-
-We take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.
-
-We are keen for your feedback; please open an [issue](https://www.github.com/context-dot-dev/context-python-sdk/issues) with questions, bugs, or suggestions.
-
-### Determining the installed version
-
-If you've upgraded to the latest version but aren't seeing any new features you were expecting then your python environment is likely still using an older version.
-
-You can determine the version that is being used at runtime with:
-
-```py
-import context.dev
-print(context.dev.__version__)
-```
-
-## Requirements
-
-Python 3.9 or higher.
-
-## Contributing
-
-See [the contributing documentation](./CONTRIBUTING.md).
+[MIT License](https://github.com/context-dot-dev/context-python-sdk/blob/main/LICENSE)
