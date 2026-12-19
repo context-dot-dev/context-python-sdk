@@ -28,6 +28,12 @@ class KeyMetadata(BaseModel):
     credits_remaining: int
     """Credits your organization has left after this request."""
 
+    burst: Optional[bool] = None
+    """
+    True when this request ran above the normal concurrency limit at 2× the usual
+    credit cost.
+    """
+
 
 class IndustryRetrieveNaicsResponse(BaseModel):
     request_id: str

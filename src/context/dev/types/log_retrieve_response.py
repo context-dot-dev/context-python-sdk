@@ -61,6 +61,12 @@ class Data(BaseModel):
     zdr: bool
     """Whether the request used zero data retention (ZDR)."""
 
+    burst: Optional[bool] = None
+    """
+    True when this request ran above the normal concurrency limit at 2× the usual
+    credit cost.
+    """
+
     response: Optional[object] = None
     """Retained JSON response with credentials redacted.
 
@@ -76,6 +82,12 @@ class KeyMetadata(BaseModel):
 
     credits_remaining: int
     """Credits your organization has left after this request."""
+
+    burst: Optional[bool] = None
+    """
+    True when this request ran above the normal concurrency limit at 2× the usual
+    credit cost.
+    """
 
 
 class LogRetrieveResponse(BaseModel):
