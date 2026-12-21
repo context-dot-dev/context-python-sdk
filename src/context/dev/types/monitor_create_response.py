@@ -132,7 +132,7 @@ class TargetMonitorsPageTarget(BaseModel):
     actions: Optional[List[TargetMonitorsPageTargetAction]] = None
     """Browser actions to run, in order, before each check.
 
-    Requires a paid plan. Changing it resets the baseline.
+    Requires pay as you go or a subscription. Changing it resets the baseline.
     """
 
     exclude_selectors: Optional[List[str]] = None

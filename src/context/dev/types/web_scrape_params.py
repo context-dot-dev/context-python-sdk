@@ -781,7 +781,7 @@ class SharedParams(TypedDict, total=False):
     actions: Iterable[SharedParamsAction]
     """Browser steps to run, in order, before capture.
 
-    Requires a paid plan. Skips the cache.
+    Requires pay as you go or a subscription. Skips the cache.
     """
 
     country: str
@@ -830,9 +830,9 @@ class SharedParams(TypedDict, total=False):
     """Scrape as a signed-in user.
 
     Create a profile with `type: "new"` and your credentials, then reuse it with
-    `type: "existing"`. Requires a paid plan and an HTTPS URL. Can't be combined
-    with ZDR, custom headers, `formats.bytes`, or prebuilt parsers other than
-    `emails`, `phone-numbers`, and `links`.
+    `type: "existing"`. Requires an HTTPS URL and either pay as you go or a
+    subscription. Can't be combined with ZDR, custom headers, `formats.bytes`, or
+    prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
     """
 
     settle_animations: Annotated[bool, PropertyInfo(alias="settleAnimations")]
