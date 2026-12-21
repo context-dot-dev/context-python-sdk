@@ -814,6 +814,15 @@ class DataOk(BaseModel):
     ocr_pages: Optional[int] = None
     """Number of PDF pages read with OCR. Omitted when OCR did not run."""
 
+    scraped_at: Optional[datetime] = None
+    """When the page was fetched, in UTC.
+
+    For a cache hit, when the cached copy was fetched; otherwise, when this batch
+    finished fetching the page, including attempts that failed. Omitted when the
+    batch never attempted the page, such as when it ran out of time or browser
+    capacity first.
+    """
+
 
 class DataErrorResultBytesData(BaseModel):
     base64: str
@@ -1559,6 +1568,15 @@ class DataError(BaseModel):
 
     result: Optional[DataErrorResult] = None
     """Errors for each format. Omitted when the page couldn't be scraped at all."""
+
+    scraped_at: Optional[datetime] = None
+    """When the page was fetched, in UTC.
+
+    For a cache hit, when the cached copy was fetched; otherwise, when this batch
+    finished fetching the page, including attempts that failed. Omitted when the
+    batch never attempted the page, such as when it ran out of time or browser
+    capacity first.
+    """
 
 
 Data: TypeAlias = Annotated[Union[DataOk, DataError], PropertyInfo(discriminator="status")]
