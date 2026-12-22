@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.67.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.66.0...v2.67.0) (2026-12-22)
+
+
+### Features
+
+* **scrape:** return supported keyless formats on opt-in mixed requests ([c984b57](https://github.com/context-dot-dev/context-python-sdk/commit/c984b57bc4ebb4c15be5ecea8cec2ecdc1272a35))
+
+
+### Bug Fixes
+
+* **api:** keep keyless guidance additive for existing error clients ([c984b57](https://github.com/context-dot-dev/context-python-sdk/commit/c984b57bc4ebb4c15be5ecea8cec2ecdc1272a35))
+* **keyless:** distinguish daily exhaustion from temporary 429s across the API and edge ([c984b57](https://github.com/context-dot-dev/context-python-sdk/commit/c984b57bc4ebb4c15be5ecea8cec2ecdc1272a35))
+
 ## [2.66.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.65.1...v2.66.0) (2026-12-22)
 
 
