@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.66.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.65.1...v2.66.0) (2026-12-22)
+
+
+### Features
+
+* **api:** allow browser actions, login profiles and prefetch on PAYG ([#4349](https://github.com/context-dot-dev/context-python-sdk/issues/4349)) ([d59f93a](https://github.com/context-dot-dev/context-python-sdk/commit/d59f93a90e05c236ecdf10b35c7810e63f96c325))
+* **api:** allow browser actions, login profiles and prefetch on PAYG ([#4349](https://github.com/context-dot-dev/context-python-sdk/issues/4349)) ([e4c1f93](https://github.com/context-dot-dev/context-python-sdk/commit/e4c1f93273fcfaea32e1a3a1eb3f88a125246b13))
+* **batch:** add scraped_at to every batch result row ([#4388](https://github.com/context-dot-dev/context-python-sdk/issues/4388)) ([d59f93a](https://github.com/context-dot-dev/context-python-sdk/commit/d59f93a90e05c236ecdf10b35c7810e63f96c325))
+
+
+### Chores
+
+* **crawler:** reconcile worker writes with shared Parquet rules ([d59f93a](https://github.com/context-dot-dev/context-python-sdk/commit/d59f93a90e05c236ecdf10b35c7810e63f96c325))
+
 ## [2.65.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.65.0...v2.65.1) (2026-12-19)
 
 
