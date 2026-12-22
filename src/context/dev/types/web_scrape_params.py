@@ -48,6 +48,14 @@ class WebScrapeParams(TypedDict, total=False):
     url: Required[str]
     """Public HTTP or HTTPS URL to scrape."""
 
+    allow_partial_formats: Annotated[bool, PropertyInfo(alias="allowPartialFormats")]
+    """
+    When keyless, return requested Markdown, HTML or custom parse results and report
+    a per-output error for screenshots, images, bytes, JSON, highlights or product
+    data. Requires at least one supported output. Other restrictions and
+    authenticated requests are unchanged.
+    """
+
     changes_params: Annotated[ChangesParams, PropertyInfo(alias="changesParams")]
     """Options for the `changes` output. Use with `formats.changes: true`."""
 

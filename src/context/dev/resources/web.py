@@ -383,6 +383,7 @@ class WebResource(SyncAPIResource):
         self,
         *,
         url: str,
+        allow_partial_formats: bool | Omit = omit,
         changes_params: web_scrape_params.ChangesParams | Omit = omit,
         formats: web_scrape_params.Formats | Omit = omit,
         highlights_params: web_scrape_params.HighlightsParams | Omit = omit,
@@ -414,6 +415,11 @@ class WebResource(SyncAPIResource):
 
         Args:
           url: Public HTTP or HTTPS URL to scrape.
+
+          allow_partial_formats: When keyless, return requested Markdown, HTML or custom parse results and report
+              a per-output error for screenshots, images, bytes, JSON, highlights or product
+              data. Requires at least one supported output. Other restrictions and
+              authenticated requests are unchanged.
 
           changes_params: Options for the `changes` output. Use with `formats.changes: true`.
 
@@ -467,6 +473,7 @@ class WebResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "url": url,
+                    "allow_partial_formats": allow_partial_formats,
                     "changes_params": changes_params,
                     "formats": formats,
                     "highlights_params": highlights_params,
@@ -1938,6 +1945,7 @@ class AsyncWebResource(AsyncAPIResource):
         self,
         *,
         url: str,
+        allow_partial_formats: bool | Omit = omit,
         changes_params: web_scrape_params.ChangesParams | Omit = omit,
         formats: web_scrape_params.Formats | Omit = omit,
         highlights_params: web_scrape_params.HighlightsParams | Omit = omit,
@@ -1969,6 +1977,11 @@ class AsyncWebResource(AsyncAPIResource):
 
         Args:
           url: Public HTTP or HTTPS URL to scrape.
+
+          allow_partial_formats: When keyless, return requested Markdown, HTML or custom parse results and report
+              a per-output error for screenshots, images, bytes, JSON, highlights or product
+              data. Requires at least one supported output. Other restrictions and
+              authenticated requests are unchanged.
 
           changes_params: Options for the `changes` output. Use with `formats.changes: true`.
 
@@ -2022,6 +2035,7 @@ class AsyncWebResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "url": url,
+                    "allow_partial_formats": allow_partial_formats,
                     "changes_params": changes_params,
                     "formats": formats,
                     "highlights_params": highlights_params,

@@ -263,6 +263,7 @@ class TestWeb:
     def test_method_scrape_with_all_params(self, client: ContextDev) -> None:
         web = client.web.scrape(
             url="https://example.com",
+            allow_partial_formats=True,
             changes_params={
                 "compare_by": ["content"],
                 "diff": True,
@@ -864,6 +865,7 @@ class TestAsyncWeb:
     async def test_method_scrape_with_all_params(self, async_client: AsyncContextDev) -> None:
         web = await async_client.web.scrape(
             url="https://example.com",
+            allow_partial_formats=True,
             changes_params={
                 "compare_by": ["content"],
                 "diff": True,
