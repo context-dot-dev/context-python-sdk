@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.68.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.67.0...v2.68.0) (2026-12-23)
+
+
+### Features
+
+* **swarm:** distribute search results and reuse equivalent scrapes across agents ([#4245](https://github.com/context-dot-dev/context-python-sdk/issues/4245)) ([6bc9332](https://github.com/context-dot-dev/context-python-sdk/commit/6bc93321b50dfe4413d41f08f0d18f1cdb547206))
+
 ## [2.67.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.66.0...v2.67.0) (2026-12-22)
 
 
