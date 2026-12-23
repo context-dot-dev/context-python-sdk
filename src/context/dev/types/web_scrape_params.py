@@ -40,6 +40,7 @@ __all__ = [
     "SharedParamsProfileExisting",
     "SharedParamsProfileNew",
     "SharedParamsViewport",
+    "Swarm",
     "TimeoutOpts",
 ]
 
@@ -111,6 +112,13 @@ class WebScrapeParams(TypedDict, total=False):
 
     shared_params: Annotated[SharedParams, PropertyInfo(alias="sharedParams")]
     """Browser and content settings for every output."""
+
+    swarm: Swarm
+    """
+    Reuse equivalent successful public scrapes at no additional charge for up to 24
+    hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR,
+    credentials, custom proxies, actions, network capture or change detection.
+    """
 
     tags: SequenceNotStr[str]
     """Labels for this request.
@@ -862,6 +870,21 @@ class SharedParams(TypedDict, total=False):
     Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
     `.xml`.
     """
+
+
+class Swarm(TypedDict, total=False):
+    """
+    Reuse equivalent successful public scrapes at no additional charge for up to 24 hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR, credentials, custom proxies, actions, network capture or change detection.
+    """
+
+    id: Required[str]
+    """Share this ID across agents in the same organization.
+
+    Use a new ID for each research run.
+    """
+
+    once: bool
+    """For a repeat, return only the swarm acknowledgment instead of the page."""
 
 
 class TimeoutOpts(TypedDict, total=False):

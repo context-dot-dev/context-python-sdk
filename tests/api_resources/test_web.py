@@ -368,6 +368,10 @@ class TestWeb:
                 },
                 "wait_for": 500,
             },
+            swarm={
+                "id": "market-research",
+                "once": True,
+            },
             tags=["production", "team-alpha"],
             timeout_opts={
                 "milliseconds": 1,
@@ -969,6 +973,10 @@ class TestAsyncWeb:
                     "width": 240,
                 },
                 "wait_for": 500,
+            },
+            swarm={
+                "id": "market-research",
+                "once": True,
             },
             tags=["production", "team-alpha"],
             timeout_opts={

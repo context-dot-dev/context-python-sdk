@@ -22,6 +22,7 @@ __all__ = [
     "IndexSearchScholarIndexDate",
     "IndexSearchPeopleIndex",
     "IndexSearchCompaniesIndex",
+    "Swarm",
     "TimeoutOpts",
 ]
 
@@ -54,6 +55,12 @@ class ClientSearchParams(TypedDict, total=False):
 
     A URL must pass all of them. Access policies must be enabled for your
     organization.
+    """
+
+    swarm: Swarm
+    """Return only results not yet claimed by this swarm in the last 24 hours.
+
+    Requires authentication and is unavailable with zero data retention.
     """
 
     tags: SequenceNotStr[str]
@@ -451,6 +458,19 @@ Index: TypeAlias = Union[
     IndexSearchPeopleIndex,
     IndexSearchCompaniesIndex,
 ]
+
+
+class Swarm(TypedDict, total=False):
+    """Return only results not yet claimed by this swarm in the last 24 hours.
+
+    Requires authentication and is unavailable with zero data retention.
+    """
+
+    id: Required[str]
+    """Share this ID across agents in the same organization.
+
+    Use a new ID for each research run.
+    """
 
 
 class TimeoutOpts(TypedDict, total=False):

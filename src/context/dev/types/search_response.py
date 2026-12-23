@@ -26,6 +26,7 @@ __all__ = [
     "ResultEntitySearchPersonEntityRoleCompany",
     "ResultEntitySearchPaperEntity",
     "KeyMetadata",
+    "Swarm",
 ]
 
 
@@ -395,6 +396,19 @@ class KeyMetadata(BaseModel):
     """
 
 
+class Swarm(BaseModel):
+    id: str
+    """Share this ID across agents in the same organization.
+
+    Use a new ID for each research run.
+    """
+
+    duplicates_skipped: int
+
+    exhausted: bool
+    """No remaining candidates in this retrieval window and no next page."""
+
+
 class SearchResponse(BaseModel):
     next_cursor: Optional[str] = None
     """Pass as `cursor` to fetch the next page.
@@ -413,3 +427,5 @@ class SearchResponse(BaseModel):
 
     key_metadata: Optional[KeyMetadata] = None
     """Credits this request used and your remaining balance."""
+
+    swarm: Optional[Swarm] = None

@@ -45,6 +45,7 @@ class TestClient:
             },
             limit=1,
             policies=["pol_3f9c2a7e5b8d4c1f9a6e0b2d7c4f8a1e"],
+            swarm={"id": "market-research"},
             tags=["production", "team-alpha"],
             timeout_opts={
                 "milliseconds": 1000,
@@ -113,6 +114,7 @@ class TestAsyncClient:
             },
             limit=1,
             policies=["pol_3f9c2a7e5b8d4c1f9a6e0b2d7c4f8a1e"],
+            swarm={"id": "market-research"},
             tags=["production", "team-alpha"],
             timeout_opts={
                 "milliseconds": 1000,

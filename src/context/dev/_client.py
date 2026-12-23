@@ -348,6 +348,7 @@ class ContextDev(SyncAPIClient):
         index: client_search_params.Index | Omit = omit,
         limit: int | Omit = omit,
         policies: SequenceNotStr[str] | Omit = omit,
+        swarm: client_search_params.Swarm | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         timeout_opts: client_search_params.TimeoutOpts | Omit = omit,
         zdr: Literal["enabled", "disabled"] | Omit = omit,
@@ -380,6 +381,9 @@ class ContextDev(SyncAPIClient):
           policies: IDs of access policies to apply. A URL must pass all of them. Access policies
               must be enabled for your organization.
 
+          swarm: Return only results not yet claimed by this swarm in the last 24 hours. Requires
+              authentication and is unavailable with zero data retention.
+
           tags: Labels for this request. Filter usage and logs by them in the dashboard or with
               `GET /org/logs`.
 
@@ -405,6 +409,7 @@ class ContextDev(SyncAPIClient):
                     "index": index,
                     "limit": limit,
                     "policies": policies,
+                    "swarm": swarm,
                     "tags": tags,
                     "timeout_opts": timeout_opts,
                     "zdr": zdr,
@@ -705,6 +710,7 @@ class AsyncContextDev(AsyncAPIClient):
         index: client_search_params.Index | Omit = omit,
         limit: int | Omit = omit,
         policies: SequenceNotStr[str] | Omit = omit,
+        swarm: client_search_params.Swarm | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         timeout_opts: client_search_params.TimeoutOpts | Omit = omit,
         zdr: Literal["enabled", "disabled"] | Omit = omit,
@@ -737,6 +743,9 @@ class AsyncContextDev(AsyncAPIClient):
           policies: IDs of access policies to apply. A URL must pass all of them. Access policies
               must be enabled for your organization.
 
+          swarm: Return only results not yet claimed by this swarm in the last 24 hours. Requires
+              authentication and is unavailable with zero data retention.
+
           tags: Labels for this request. Filter usage and logs by them in the dashboard or with
               `GET /org/logs`.
 
@@ -762,6 +771,7 @@ class AsyncContextDev(AsyncAPIClient):
                     "index": index,
                     "limit": limit,
                     "policies": policies,
+                    "swarm": swarm,
                     "tags": tags,
                     "timeout_opts": timeout_opts,
                     "zdr": zdr,

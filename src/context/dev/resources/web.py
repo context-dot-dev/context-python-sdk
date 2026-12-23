@@ -397,6 +397,7 @@ class WebResource(SyncAPIResource):
         product_params: web_scrape_params.ProductParams | Omit = omit,
         screenshot_params: web_scrape_params.ScreenshotParams | Omit = omit,
         shared_params: web_scrape_params.SharedParams | Omit = omit,
+        swarm: web_scrape_params.Swarm | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         timeout_opts: web_scrape_params.TimeoutOpts | Omit = omit,
         zdr: Literal["enabled", "disabled"] | Omit = omit,
@@ -452,6 +453,10 @@ class WebResource(SyncAPIResource):
 
           shared_params: Browser and content settings for every output.
 
+          swarm: Reuse equivalent successful public scrapes at no additional charge for up to 24
+              hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR,
+              credentials, custom proxies, actions, network capture or change detection.
+
           tags: Labels for this request. Filter usage and logs by them in the dashboard or with
               `GET /org/logs`.
 
@@ -487,6 +492,7 @@ class WebResource(SyncAPIResource):
                     "product_params": product_params,
                     "screenshot_params": screenshot_params,
                     "shared_params": shared_params,
+                    "swarm": swarm,
                     "tags": tags,
                     "timeout_opts": timeout_opts,
                     "zdr": zdr,
@@ -1959,6 +1965,7 @@ class AsyncWebResource(AsyncAPIResource):
         product_params: web_scrape_params.ProductParams | Omit = omit,
         screenshot_params: web_scrape_params.ScreenshotParams | Omit = omit,
         shared_params: web_scrape_params.SharedParams | Omit = omit,
+        swarm: web_scrape_params.Swarm | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
         timeout_opts: web_scrape_params.TimeoutOpts | Omit = omit,
         zdr: Literal["enabled", "disabled"] | Omit = omit,
@@ -2014,6 +2021,10 @@ class AsyncWebResource(AsyncAPIResource):
 
           shared_params: Browser and content settings for every output.
 
+          swarm: Reuse equivalent successful public scrapes at no additional charge for up to 24
+              hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR,
+              credentials, custom proxies, actions, network capture or change detection.
+
           tags: Labels for this request. Filter usage and logs by them in the dashboard or with
               `GET /org/logs`.
 
@@ -2049,6 +2060,7 @@ class AsyncWebResource(AsyncAPIResource):
                     "product_params": product_params,
                     "screenshot_params": screenshot_params,
                     "shared_params": shared_params,
+                    "swarm": swarm,
                     "tags": tags,
                     "timeout_opts": timeout_opts,
                     "zdr": zdr,
