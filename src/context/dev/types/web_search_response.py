@@ -1,6 +1,7 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 from typing import List, Optional
+from datetime import datetime
 from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
@@ -88,6 +89,9 @@ class Result(BaseModel):
 
     markdown: ResultMarkdown
     """Markdown scrape status and content for this result."""
+
+    published_at: Optional[datetime] = None
+    """Publish date, in ISO 8601. `null` when unknown."""
 
     relevance: Literal["high", "medium", "low"]
     """How relevant the result is to the query."""
