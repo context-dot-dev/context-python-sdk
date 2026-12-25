@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.69.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.68.0...v2.69.0) (2026-12-25)
+
+
+### Features
+
+* **web-search:** return each result's publication date as published_at ([#4468](https://github.com/context-dot-dev/context-python-sdk/issues/4468)) ([530d8dd](https://github.com/context-dot-dev/context-python-sdk/commit/530d8ddda778a669f779fac28e82d11dcbc40040))
+
+
+### Documentation
+
+* **scholar:** name the sources searched by abstract only ([#4031](https://github.com/context-dot-dev/context-python-sdk/issues/4031)) ([e53a9ca](https://github.com/context-dot-dev/context-python-sdk/commit/e53a9ca7080a3d490337fa040f3ae14f0b0d41c1))
+
 ## [2.68.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.67.0...v2.68.0) (2026-12-23)
 
 
