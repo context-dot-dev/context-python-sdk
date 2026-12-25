@@ -232,7 +232,9 @@ class ContextDev(SyncAPIClient):
 
     @cached_property
     def scholar(self) -> ScholarResource:
-        """Search the full text of research papers from arXiv and Europe PMC."""
+        """
+        Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed.
+        """
         from .resources.scholar import ScholarResource
 
         return ScholarResource(self)
@@ -594,7 +596,9 @@ class AsyncContextDev(AsyncAPIClient):
 
     @cached_property
     def scholar(self) -> AsyncScholarResource:
-        """Search the full text of research papers from arXiv and Europe PMC."""
+        """
+        Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed.
+        """
         from .resources.scholar import AsyncScholarResource
 
         return AsyncScholarResource(self)
@@ -906,7 +910,9 @@ class ContextDevWithRawResponse:
 
     @cached_property
     def scholar(self) -> scholar.ScholarResourceWithRawResponse:
-        """Search the full text of research papers from arXiv and Europe PMC."""
+        """
+        Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed.
+        """
         from .resources.scholar import ScholarResourceWithRawResponse
 
         return ScholarResourceWithRawResponse(self._client.scholar)
@@ -1022,7 +1028,9 @@ class AsyncContextDevWithRawResponse:
 
     @cached_property
     def scholar(self) -> scholar.AsyncScholarResourceWithRawResponse:
-        """Search the full text of research papers from arXiv and Europe PMC."""
+        """
+        Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed.
+        """
         from .resources.scholar import AsyncScholarResourceWithRawResponse
 
         return AsyncScholarResourceWithRawResponse(self._client.scholar)
@@ -1138,7 +1146,9 @@ class ContextDevWithStreamedResponse:
 
     @cached_property
     def scholar(self) -> scholar.ScholarResourceWithStreamingResponse:
-        """Search the full text of research papers from arXiv and Europe PMC."""
+        """
+        Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed.
+        """
         from .resources.scholar import ScholarResourceWithStreamingResponse
 
         return ScholarResourceWithStreamingResponse(self._client.scholar)
@@ -1254,7 +1264,9 @@ class AsyncContextDevWithStreamedResponse:
 
     @cached_property
     def scholar(self) -> scholar.AsyncScholarResourceWithStreamingResponse:
-        """Search the full text of research papers from arXiv and Europe PMC."""
+        """
+        Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed.
+        """
         from .resources.scholar import AsyncScholarResourceWithStreamingResponse
 
         return AsyncScholarResourceWithStreamingResponse(self._client.scholar)

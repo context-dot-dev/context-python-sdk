@@ -411,7 +411,10 @@ class IndexSearchScholarIndexDate(_IndexSearchScholarIndexDateReservedKeywords, 
 
 class IndexSearchScholarIndex(TypedDict, total=False):
     id: Required[Literal["scholar"]]
-    """Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results."""
+    """Research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed.
+
+    1 credit per 10 results.
+    """
 
     date: IndexSearchScholarIndexDate
     """Publication date range. Undated papers are left out."""

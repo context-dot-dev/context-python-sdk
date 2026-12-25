@@ -25,7 +25,9 @@ __all__ = ["ScholarResource", "AsyncScholarResource"]
 
 
 class ScholarResource(SyncAPIResource):
-    """Search the full text of research papers from arXiv and Europe PMC."""
+    """
+    Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed.
+    """
 
     @cached_property
     def with_raw_response(self) -> ScholarResourceWithRawResponse:
@@ -62,10 +64,10 @@ class ScholarResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ScholarSearchResponse:
-        """Search the full text of research papers from arXiv and Europe PMC.
-
-        Get the
-        passage that matches your question and a direct link to the full paper.
+        """
+        Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and
+        PubMed. Search covers the full text when available and the abstract otherwise.
+        Each result includes a matching passage and a link to the paper.
 
         Args:
           query: Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:`
@@ -113,7 +115,9 @@ class ScholarResource(SyncAPIResource):
 
 
 class AsyncScholarResource(AsyncAPIResource):
-    """Search the full text of research papers from arXiv and Europe PMC."""
+    """
+    Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed.
+    """
 
     @cached_property
     def with_raw_response(self) -> AsyncScholarResourceWithRawResponse:
@@ -150,10 +154,10 @@ class AsyncScholarResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ScholarSearchResponse:
-        """Search the full text of research papers from arXiv and Europe PMC.
-
-        Get the
-        passage that matches your question and a direct link to the full paper.
+        """
+        Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and
+        PubMed. Search covers the full text when available and the abstract otherwise.
+        Each result includes a matching passage and a link to the paper.
 
         Args:
           query: Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:`
