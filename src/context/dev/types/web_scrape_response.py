@@ -464,6 +464,8 @@ class Parsed(BaseModel):
         "amazon-bestsellers",
         "amazon-seller",
         "amazon-reviews",
+        "poshmark-listing",
+        "poshmark-search",
         "emails",
         "phone-numbers",
         "links",
