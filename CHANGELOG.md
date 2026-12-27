@@ -1,5 +1,27 @@
 # Changelog
 
+## [2.70.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.69.0...v2.70.0) (2026-12-27)
+
+
+### Features
+
+* **scrape:** add farfetch-product and farfetch-search prebuilt parsers ([29e5304](https://github.com/context-dot-dev/context-python-sdk/commit/29e5304f231c1af8ea91d7fd110b09515249af05))
+* **scrape:** add goat-product and goat-search prebuilt parsers ([bcd68be](https://github.com/context-dot-dev/context-python-sdk/commit/bcd68befba0c9297bc3e15cc76841b90016872be))
+* **scrape:** add poshmark-listing and poshmark-search prebuilt parsers ([4a273d4](https://github.com/context-dot-dev/context-python-sdk/commit/4a273d4699f4a25aab9b0061a122b5ea46b1de54))
+* **scrape:** add shopgoodwill-item and shopgoodwill-search prebuilt parsers ([bcd68be](https://github.com/context-dot-dev/context-python-sdk/commit/bcd68befba0c9297bc3e15cc76841b90016872be))
+* **scrape:** add stockx-product and stockx-search prebuilt parsers ([29e5304](https://github.com/context-dot-dev/context-python-sdk/commit/29e5304f231c1af8ea91d7fd110b09515249af05))
+* **scrape:** add the eBay listing parser after the other marketplace parsers ([29e5304](https://github.com/context-dot-dev/context-python-sdk/commit/29e5304f231c1af8ea91d7fd110b09515249af05))
+* **scrape:** add the ebay-search parser for eBay result pages ([1e3e3ef](https://github.com/context-dot-dev/context-python-sdk/commit/1e3e3efd2bcb2a06a6c15dedbb063893d53db2c4))
+* **scrape:** support amazon.co.jp in the Amazon search and product parsers ([#4823](https://github.com/context-dot-dev/context-python-sdk/issues/4823)) ([8d168b2](https://github.com/context-dot-dev/context-python-sdk/commit/8d168b2832b8f7e834265baeef37be287376afd7))
+
+
+### Refactors
+
+* **crawler:** preserve external link admission across scheduler partitions ([8d168b2](https://github.com/context-dot-dev/context-python-sdk/commit/8d168b2832b8f7e834265baeef37be287376afd7))
+* **crawler:** retain scheduler limits with playback transitions ([8d168b2](https://github.com/context-dot-dev/context-python-sdk/commit/8d168b2832b8f7e834265baeef37be287376afd7))
+* **infra:** integrate the crawler external link changes ([8d168b2](https://github.com/context-dot-dev/context-python-sdk/commit/8d168b2832b8f7e834265baeef37be287376afd7))
+* **infra:** read scheduler runs from the selected workload ([8d168b2](https://github.com/context-dot-dev/context-python-sdk/commit/8d168b2832b8f7e834265baeef37be287376afd7))
+
 ## [2.69.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.68.0...v2.69.0) (2026-12-25)
 
 
