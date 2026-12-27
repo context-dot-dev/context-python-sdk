@@ -475,6 +475,7 @@ class Parsed(BaseModel):
         "farfetch-product",
         "farfetch-search",
         "ebay-listing",
+        "ebay-search",
         "emails",
         "phone-numbers",
         "links",
