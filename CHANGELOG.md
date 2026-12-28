@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.71.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.71.0...v2.71.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **scrape:** report ShopGoodwill shipping quoted at checkout as null ([cdfd342](https://github.com/context-dot-dev/context-python-sdk/commit/cdfd34221728013bc3f2130bfe90225d9b213c91))
+
+
+### Refactors
+
+* **scrape:** reuse positiveOrNull for ShopGoodwill shipping ([cdfd342](https://github.com/context-dot-dev/context-python-sdk/commit/cdfd34221728013bc3f2130bfe90225d9b213c91))
+
 ## [2.71.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.70.0...v2.71.0) (2026-12-28)
 
 
