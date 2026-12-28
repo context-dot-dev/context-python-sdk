@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.71.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.70.0...v2.71.0) (2026-12-28)
+
+
+### Features
+
+* **scrape:** return and bill requested captures after failed actions ([#4862](https://github.com/context-dot-dev/context-python-sdk/issues/4862)) ([78d1022](https://github.com/context-dot-dev/context-python-sdk/commit/78d102283a51e357e66e329c05d3dc5369cc5d02))
+
+
+### Bug Fixes
+
+* **crawler:** apply split bandwidth bounds only to parallel Dev releases ([187462f](https://github.com/context-dot-dev/context-python-sdk/commit/187462f7ad074dc30b5b8c5b5afd8701368eacba))
+
+
+### Chores
+
+* **crawler:** integrate playback state changes from main ([187462f](https://github.com/context-dot-dev/context-python-sdk/commit/187462f7ad074dc30b5b8c5b5afd8701368eacba))
+
 ## [2.70.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.69.0...v2.70.0) (2026-12-27)
 
 
