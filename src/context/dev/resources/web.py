@@ -414,6 +414,11 @@ class WebResource(SyncAPIResource):
 
         Basic HTML and Markdown scrapes work without an API key, with rate limits.
 
+        If a browser action fails or is skipped, the server still returns and bills for
+        any requested `formats.html` or `formats.screenshot` capture it can deliver.
+        Normal burst pricing applies. Check `isPartial` and `actionsApplied` to confirm
+        what ran. Omit both formats to avoid receiving and paying for a partial capture.
+
         Args:
           url: Public HTTP or HTTPS URL to scrape.
 
@@ -1981,6 +1986,11 @@ class AsyncWebResource(AsyncAPIResource):
         request. PDFs, DOCX, Excel, and 40+ other file types supported.
 
         Basic HTML and Markdown scrapes work without an API key, with rate limits.
+
+        If a browser action fails or is skipped, the server still returns and bills for
+        any requested `formats.html` or `formats.screenshot` capture it can deliver.
+        Normal burst pricing applies. Check `isPartial` and `actionsApplied` to confirm
+        what ran. Omit both formats to avoid receiving and paying for a partial capture.
 
         Args:
           url: Public HTTP or HTTPS URL to scrape.

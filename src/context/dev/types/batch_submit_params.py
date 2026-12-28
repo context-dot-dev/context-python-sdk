@@ -1012,7 +1012,10 @@ class InputScrapeDataBatchUnifiedScrapeDataSharedParams(TypedDict, total=False):
     actions: Iterable[InputScrapeDataBatchUnifiedScrapeDataSharedParamsAction]
     """Browser steps to run, in order, before capture.
 
-    Requires pay as you go or a subscription. Skips the cache.
+    Requires pay as you go or a subscription. Skips the cache. On synchronous
+    scrapes, returning requested HTML, a screenshot, or both after a failed or
+    skipped step incurs a single 2-credit base charge. Normal burst pricing and
+    exemptions apply.
     """
 
     country: str
@@ -2880,7 +2883,10 @@ class InputCrawlDataBatchUnifiedCrawlDataSharedParams(TypedDict, total=False):
     actions: Iterable[InputCrawlDataBatchUnifiedCrawlDataSharedParamsAction]
     """Browser steps to run, in order, before capture.
 
-    Requires pay as you go or a subscription. Skips the cache.
+    Requires pay as you go or a subscription. Skips the cache. On synchronous
+    scrapes, returning requested HTML, a screenshot, or both after a failed or
+    skipped step incurs a single 2-credit base charge. Normal burst pricing and
+    exemptions apply.
     """
 
     country: str
