@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.71.2](https://github.com/context-dot-dev/context-python-sdk/compare/v2.71.1...v2.71.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **amazon:** fetch product pages on Amazon's mobile path and keep ZIP retries localized ([#4926](https://github.com/context-dot-dev/context-python-sdk/issues/4926)) ([db7784e](https://github.com/context-dot-dev/context-python-sdk/commit/db7784e8c2b369917ba3a0331839e24f663882b5))
+
 ## [2.71.1](https://github.com/context-dot-dev/context-python-sdk/compare/v2.71.0...v2.71.1) (2026-12-28)
 
 
