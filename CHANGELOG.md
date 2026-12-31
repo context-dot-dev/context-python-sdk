@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.72.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.71.2...v2.72.0) (2026-12-31)
+
+
+### Features
+
+* **scrape:** add opt-in Amazon product ad retries and a search keyword ([#5138](https://github.com/context-dot-dev/context-python-sdk/issues/5138)) ([54e7346](https://github.com/context-dot-dev/context-python-sdk/commit/54e734651d9c5cad98ba674efbe1a13af54aeef9))
+
 ## [2.71.2](https://github.com/context-dot-dev/context-python-sdk/compare/v2.71.1...v2.71.2) (2026-12-29)
 
 
