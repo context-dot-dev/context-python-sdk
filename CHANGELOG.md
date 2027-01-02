@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.73.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.72.0...v2.73.0) (2027-01-02)
+
+
+### Features
+
+* **agent:** publish the Agent API in OpenAPI and five SDKs ([#4912](https://github.com/context-dot-dev/context-python-sdk/issues/4912)) ([592c47c](https://github.com/context-dot-dev/context-python-sdk/commit/592c47c58eeb1fcd619465c84b5aedf9287e232c))
+* **scrape:** bill failed and timed-out requests whose perform action ran ([#5263](https://github.com/context-dot-dev/context-python-sdk/issues/5263)) ([592c47c](https://github.com/context-dot-dev/context-python-sdk/commit/592c47c58eeb1fcd619465c84b5aedf9287e232c))
+
+
+### Bug Fixes
+
+* **scrape:** bill failed scrapes whose cancelled browser attempt contained a perform ([#5283](https://github.com/context-dot-dev/context-python-sdk/issues/5283)) ([592c47c](https://github.com/context-dot-dev/context-python-sdk/commit/592c47c58eeb1fcd619465c84b5aedf9287e232c))
+
 ## [2.72.0](https://github.com/context-dot-dev/context-python-sdk/compare/v2.71.2...v2.72.0) (2026-12-31)
 
 
