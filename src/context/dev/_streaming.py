@@ -222,8 +222,6 @@ class SSEDecoder:
                 if data.endswith((b"\r\r", b"\n\n", b"\r\n\r\n")):
                     yield data
                     data = b""
-        if data:
-            yield data
 
     async def aiter_bytes(self, iterator: AsyncIterator[bytes]) -> AsyncIterator[ServerSentEvent]:
         """Given an iterator that yields raw binary data, iterate over it & yield every event encountered"""
@@ -244,14 +242,12 @@ class SSEDecoder:
                 if data.endswith((b"\r\r", b"\n\n", b"\r\n\r\n")):
                     yield data
                     data = b""
-        if data:
-            yield data
 
     def decode(self, line: str) -> ServerSentEvent | None:
         # See: https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation  # noqa: E501
 
         if not line:
-            if not self._event and not self._data and not self._last_event_id and self._retry is None:
+            if not self._event and not self._data and self._retry is None:
                 return None
 
             sse = ServerSentEvent(

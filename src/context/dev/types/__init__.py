@@ -6,6 +6,7 @@ from .intake import Intake as Intake
 from .failure import Failure as Failure
 from .storage import Storage as Storage
 from .logo_asset import LogoAsset as LogoAsset
+from .agent_event import AgentEvent as AgentEvent
 from .retry_config import RetryConfig as RetryConfig
 from .storage_param import StorageParam as StorageParam
 from .crawl_controls import CrawlControls as CrawlControls
@@ -13,6 +14,7 @@ from .log_list_params import LogListParams as LogListParams
 from .search_response import SearchResponse as SearchResponse
 from .page_error_count import PageErrorCount as PageErrorCount
 from .webhook_delivery import WebhookDelivery as WebhookDelivery
+from .agent_list_params import AgentListParams as AgentListParams
 from .batch_list_params import BatchListParams as BatchListParams
 from .log_list_response import LogListResponse as LogListResponse
 from .web_scrape_params import WebScrapeParams as WebScrapeParams
@@ -20,6 +22,9 @@ from .web_search_params import WebSearchParams as WebSearchParams
 from .news_search_params import NewsSearchParams as NewsSearchParams
 from .retry_config_param import RetryConfigParam as RetryConfigParam
 from .web_answers_params import WebAnswersParams as WebAnswersParams
+from .agent_create_params import AgentCreateParams as AgentCreateParams
+from .agent_events_params import AgentEventsParams as AgentEventsParams
+from .agent_list_response import AgentListResponse as AgentListResponse
 from .batch_list_response import BatchListResponse as BatchListResponse
 from .batch_submit_params import BatchSubmitParams as BatchSubmitParams
 from .brand_lookup_params import BrandLookupParams as BrandLookupParams
@@ -29,12 +34,17 @@ from .parse_handle_params import ParseHandleParams as ParseHandleParams
 from .web_map_urls_params import WebMapURLsParams as WebMapURLsParams
 from .web_scrape_response import WebScrapeResponse as WebScrapeResponse
 from .web_search_response import WebSearchResponse as WebSearchResponse
+from .agent_preview_params import AgentPreviewParams as AgentPreviewParams
 from .client_search_params import ClientSearchParams as ClientSearchParams
 from .monitor_run_response import MonitorRunResponse as MonitorRunResponse
 from .news_search_response import NewsSearchResponse as NewsSearchResponse
 from .person_enrich_params import PersonEnrichParams as PersonEnrichParams
 from .person_search_params import PersonSearchParams as PersonSearchParams
 from .web_answers_response import WebAnswersResponse as WebAnswersResponse
+from .agent_cancel_response import AgentCancelResponse as AgentCancelResponse
+from .agent_create_response import AgentCreateResponse as AgentCreateResponse
+from .agent_events_response import AgentEventsResponse as AgentEventsResponse
+from .agent_retrieve_params import AgentRetrieveParams as AgentRetrieveParams
 from .batch_cancel_response import BatchCancelResponse as BatchCancelResponse
 from .batch_delete_response import BatchDeleteResponse as BatchDeleteResponse
 from .batch_submit_response import BatchSubmitResponse as BatchSubmitResponse
@@ -49,9 +59,11 @@ from .parse_handle_response import ParseHandleResponse as ParseHandleResponse
 from .scholar_search_params import ScholarSearchParams as ScholarSearchParams
 from .web_map_urls_response import WebMapURLsResponse as WebMapURLsResponse
 from .web_screenshot_params import WebScreenshotParams as WebScreenshotParams
+from .agent_preview_response import AgentPreviewResponse as AgentPreviewResponse
 from .feedback_submit_params import FeedbackSubmitParams as FeedbackSubmitParams
 from .person_enrich_response import PersonEnrichResponse as PersonEnrichResponse
 from .person_search_response import PersonSearchResponse as PersonSearchResponse
+from .agent_retrieve_response import AgentRetrieveResponse as AgentRetrieveResponse
 from .batch_retrieve_response import BatchRetrieveResponse as BatchRetrieveResponse
 from .brand_retrieve_response import BrandRetrieveResponse as BrandRetrieveResponse
 from .monitor_create_response import MonitorCreateResponse as MonitorCreateResponse

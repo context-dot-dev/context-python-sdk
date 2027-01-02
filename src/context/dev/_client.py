@@ -55,6 +55,7 @@ if TYPE_CHECKING:
         web,
         logs,
         news,
+        agent,
         batch,
         brand,
         parse,
@@ -70,6 +71,7 @@ if TYPE_CHECKING:
     from .resources.web import WebResource, AsyncWebResource
     from .resources.logs import LogsResource, AsyncLogsResource
     from .resources.news import NewsResource, AsyncNewsResource
+    from .resources.agent import AgentResource, AsyncAgentResource
     from .resources.batch import BatchResource, AsyncBatchResource
     from .resources.brand import BrandResource, AsyncBrandResource
     from .resources.parse import ParseResource, AsyncParseResource
@@ -153,6 +155,13 @@ class ContextDev(SyncAPIClient):
             custom_query=default_query,
             _strict_response_validation=_strict_response_validation,
         )
+
+    @cached_property
+    def agent(self) -> AgentResource:
+        """Give an agent a task and collect an answer or a list as it researches the web."""
+        from .resources.agent import AgentResource
+
+        return AgentResource(self)
 
     @cached_property
     def parse(self) -> ParseResource:
@@ -519,6 +528,13 @@ class AsyncContextDev(AsyncAPIClient):
         )
 
     @cached_property
+    def agent(self) -> AsyncAgentResource:
+        """Give an agent a task and collect an answer or a list as it researches the web."""
+        from .resources.agent import AsyncAgentResource
+
+        return AsyncAgentResource(self)
+
+    @cached_property
     def parse(self) -> AsyncParseResource:
         """
         Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
@@ -833,6 +849,13 @@ class ContextDevWithRawResponse:
         )
 
     @cached_property
+    def agent(self) -> agent.AgentResourceWithRawResponse:
+        """Give an agent a task and collect an answer or a list as it researches the web."""
+        from .resources.agent import AgentResourceWithRawResponse
+
+        return AgentResourceWithRawResponse(self._client.agent)
+
+    @cached_property
     def parse(self) -> parse.ParseResourceWithRawResponse:
         """
         Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
@@ -949,6 +972,13 @@ class AsyncContextDevWithRawResponse:
         self.search = async_to_raw_response_wrapper(
             client.search,
         )
+
+    @cached_property
+    def agent(self) -> agent.AsyncAgentResourceWithRawResponse:
+        """Give an agent a task and collect an answer or a list as it researches the web."""
+        from .resources.agent import AsyncAgentResourceWithRawResponse
+
+        return AsyncAgentResourceWithRawResponse(self._client.agent)
 
     @cached_property
     def parse(self) -> parse.AsyncParseResourceWithRawResponse:
@@ -1069,6 +1099,13 @@ class ContextDevWithStreamedResponse:
         )
 
     @cached_property
+    def agent(self) -> agent.AgentResourceWithStreamingResponse:
+        """Give an agent a task and collect an answer or a list as it researches the web."""
+        from .resources.agent import AgentResourceWithStreamingResponse
+
+        return AgentResourceWithStreamingResponse(self._client.agent)
+
+    @cached_property
     def parse(self) -> parse.ParseResourceWithStreamingResponse:
         """
         Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
@@ -1185,6 +1222,13 @@ class AsyncContextDevWithStreamedResponse:
         self.search = async_to_streamed_response_wrapper(
             client.search,
         )
+
+    @cached_property
+    def agent(self) -> agent.AsyncAgentResourceWithStreamingResponse:
+        """Give an agent a task and collect an answer or a list as it researches the web."""
+        from .resources.agent import AsyncAgentResourceWithStreamingResponse
+
+        return AsyncAgentResourceWithStreamingResponse(self._client.agent)
 
     @cached_property
     def parse(self) -> parse.AsyncParseResourceWithStreamingResponse:

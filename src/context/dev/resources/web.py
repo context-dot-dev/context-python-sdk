@@ -417,7 +417,12 @@ class WebResource(SyncAPIResource):
         If a browser action fails or is skipped, the server still returns and bills for
         any requested `formats.html` or `formats.screenshot` capture it can deliver.
         Normal burst pricing applies. Check `isPartial` and `actionsApplied` to confirm
-        what ran. Omit both formats to avoid receiving and paying for a partial capture.
+        what ran. Even without a capture, the same charge applies if any step failed and
+        a `perform` step was applied or failed. On timeout, the same charge applies if a
+        `perform` step was applied or failed, or a browser request containing one was
+        still in flight. If the browser reports a page or action failure and no attempt
+        captures the page, the same charge applies when the API cancels another attempt
+        containing a `perform`, even before that step starts.
 
         Args:
           url: Public HTTP or HTTPS URL to scrape.
@@ -1990,7 +1995,12 @@ class AsyncWebResource(AsyncAPIResource):
         If a browser action fails or is skipped, the server still returns and bills for
         any requested `formats.html` or `formats.screenshot` capture it can deliver.
         Normal burst pricing applies. Check `isPartial` and `actionsApplied` to confirm
-        what ran. Omit both formats to avoid receiving and paying for a partial capture.
+        what ran. Even without a capture, the same charge applies if any step failed and
+        a `perform` step was applied or failed. On timeout, the same charge applies if a
+        `perform` step was applied or failed, or a browser request containing one was
+        still in flight. If the browser reports a page or action failure and no attempt
+        captures the page, the same charge applies when the API cancels another attempt
+        containing a `perform`, even before that step starts.
 
         Args:
           url: Public HTTP or HTTPS URL to scrape.

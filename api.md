@@ -10,6 +10,31 @@ Methods:
 
 - <code title="post /search">client.<a href="./src/context/dev/_client.py">search</a>(\*\*<a href="src/context/dev/types/client_search_params.py">params</a>) -> <a href="./src/context/dev/types/search_response.py">SearchResponse</a></code>
 
+# Agent
+
+Types:
+
+```python
+from context.dev.types import (
+    AgentEvent,
+    AgentCreateResponse,
+    AgentRetrieveResponse,
+    AgentListResponse,
+    AgentCancelResponse,
+    AgentEventsResponse,
+    AgentPreviewResponse,
+)
+```
+
+Methods:
+
+- <code title="post /agent">client.agent.<a href="./src/context/dev/resources/agent.py">create</a>(\*\*<a href="src/context/dev/types/agent_create_params.py">params</a>) -> <a href="./src/context/dev/types/agent_create_response.py">AgentCreateResponse</a></code>
+- <code title="get /agent/{run_id}">client.agent.<a href="./src/context/dev/resources/agent.py">retrieve</a>(run_id, \*\*<a href="src/context/dev/types/agent_retrieve_params.py">params</a>) -> <a href="./src/context/dev/types/agent_retrieve_response.py">AgentRetrieveResponse</a></code>
+- <code title="get /agent">client.agent.<a href="./src/context/dev/resources/agent.py">list</a>(\*\*<a href="src/context/dev/types/agent_list_params.py">params</a>) -> <a href="./src/context/dev/types/agent_list_response.py">AgentListResponse</a></code>
+- <code title="post /agent/{run_id}/cancel">client.agent.<a href="./src/context/dev/resources/agent.py">cancel</a>(run_id) -> <a href="./src/context/dev/types/agent_cancel_response.py">AgentCancelResponse</a></code>
+- <code title="get /agent/{run_id}/events">client.agent.<a href="./src/context/dev/resources/agent.py">events</a>(run_id, \*\*<a href="src/context/dev/types/agent_events_params.py">params</a>) -> <a href="./src/context/dev/types/agent_events_response.py">AgentEventsResponse</a></code>
+- <code title="post /agent/preview">client.agent.<a href="./src/context/dev/resources/agent.py">preview</a>(\*\*<a href="src/context/dev/types/agent_preview_params.py">params</a>) -> <a href="./src/context/dev/types/agent_preview_response.py">AgentPreviewResponse</a></code>
+
 # Parse
 
 Types:
